@@ -69,6 +69,7 @@ class TestDisclosureEdits(unittest.TestCase):
             now_t, now_s = release_allowlist.undo("data/treatments.json", now_t), release_allowlist.undo("data/studies.json", now_s)   # Release A
             import scheduled_changes
             now_t = scheduled_changes.undo_news(now_t, show("data/treatments.json"))   # news entries the scheduled update adds at the front; nothing else
+            now_s = scheduled_changes.undo_notices(now_s, show("data/studies.json"))   # integrity notices the retraction check writes; the rating lock guards the rest at run time
             for t in now_t:
                 for k in ("loudness", "distress"):
                     if t[k].pop("notMeasured", None) is not None: self.assertEqual(t[k]["level"], "none", t["id"])
