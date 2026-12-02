@@ -1,19 +1,19 @@
 {
   "schedule": "The 1st and 15th of every month, scheduled for 06:00 America/Los_Angeles (timezone-aware — stays 6 AM Pacific through PST/PDT); GitHub often starts scheduled runs hours late, so a run may begin any time that day, via GitHub Actions (.github/workflows/weekly.yml); local Task Scheduler task disabled",
-  "nextScheduled": "2026-12-01 06:00 America/Los_Angeles",
-  "lastAttempt": "2026-11-15T19:33:06",
+  "nextScheduled": "2026-12-15 06:00 America/Los_Angeles",
+  "lastAttempt": "2026-12-02T12:15:30",
   "sources": [
     {
       "name": "PubMed (title/abstract + MeSH)",
       "checked": true,
-      "count": 61,
+      "count": 60,
       "error": null,
       "lookbackDays": 20
     },
     {
       "name": "ClinicalTrials.gov (condition + full-text)",
       "checked": true,
-      "count": 20,
+      "count": 24,
       "error": null,
       "lookbackDays": 20
     },
@@ -32,7 +32,7 @@
     {
       "name": "News-wire intelligence (labeled, never evidence)",
       "checked": true,
-      "count": 0,
+      "count": 1,
       "error": null
     },
     {
@@ -42,22 +42,22 @@
       "error": null
     }
   ],
-  "examined": 82,
-  "newItems": 55,
+  "examined": 86,
+  "newItems": 74,
   "published": 0,
-  "rejectedDuplicates": 1,
+  "rejectedDuplicates": 0,
   "rejectedIrrelevant": 0,
   "held": 0,
   "publishedUnderEvaluation": 0,
-  "heldAwaitingEvaluation": 173,
+  "heldAwaitingEvaluation": 247,
   "trialStatusUpdates": 1,
   "errors": [],
   "listings": {
-    "listed": 22,
-    "screenedOut": 26,
+    "listed": 41,
+    "screenedOut": 30,
     "ownerHeld": 1,
-    "updated": 5,
-    "total": 78
+    "updated": 1,
+    "total": 119
   },
   "evaluation": {
     "state": "disabled",
@@ -69,13 +69,15 @@
       "spentUSD": 0.0,
       "fraction": 0.0
     },
-    "awaitingEvaluation": 162,
+    "awaitingEvaluation": 234,
     "paused": 8
   },
+  "retractionFindings": 3,
+  "retractionErrata": 3,
   "paused": 8,
   "staged": {
     "pending": 0,
     "new": 0
   },
-  "lastSuccess": "2026-11-15T19:33:06"
+  "lastSuccess": "2026-12-02T12:15:30"
 }

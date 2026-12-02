@@ -1,8 +1,900 @@
 {
   "version": 1,
-  "updated": "2026-11-15",
-  "count": 78,
+  "updated": "2026-12-02",
+  "count": 119,
   "items": [
+    {
+      "key": "PMID 43119819",
+      "kind": "study",
+      "title": "Neuroinflammation and Tinnitus: Human Evidence and Clinical Implications.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43119819/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43118809",
+      "kind": "study",
+      "title": "Early improvement of headache and pulsatile tinnitus after transverse sinus stenting for symptomatic stenosis.",
+      "source": "Journal of clinical neuroscience : official journal of the Neurosurgical Society of Australasia",
+      "date": "2026 Dec 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43118809/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43118205",
+      "kind": "study",
+      "title": "Auditory cortical hemodynamic responses and their relationship to subjective tinnitus distress measured by functional near-infrared spectroscopy.",
+      "source": "PloS one",
+      "date": "2026 Dec 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43118205/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43113859",
+      "kind": "study",
+      "title": "Military and Veteran Cohorts for the Next Phase of Tinnitus Research.",
+      "source": "Journal of the Association for Research in Otolaryngology : JARO",
+      "date": "2026 Nov 30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43113859/",
+      "tier": 2,
+      "articleTypes": [
+        "Editorial"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43110859",
+      "kind": "study",
+      "title": "Associations of coffee and tea consumption with the risk of tinnitus: A population-based study from the UK biobank.",
+      "source": "American journal of otolaryngology",
+      "date": "2026 Nov 20",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43110859/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43105973",
+      "kind": "study",
+      "title": "Pulsatile Tinnitus Associated With a Rare Congenital Vascular Anomaly: A Case Report.",
+      "source": "Cureus",
+      "date": "2026 Oct 28",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105973/",
+      "tier": 2,
+      "articleTypes": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43105840",
+      "kind": "study",
+      "title": "The impact of naringenin on social interaction deficits induced by a tinnitus model with respect to hippocampal BDNF and TrkB proteins expression.",
+      "source": "IBRO neuroscience reports",
+      "date": "2026 Nov 16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105840/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43103890",
+      "kind": "study",
+      "title": "A Clinician's Guide to Tinnitus and Sound Hypersensitivity Syndromes.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43103890/",
+      "tier": 2,
+      "articleTypes": [
+        "Editorial"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43103889",
+      "kind": "study",
+      "title": "Herbal Supplements and Nutraceuticals for Tinnitus Management.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43103889/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [
+        "supplements"
+      ],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43103888",
+      "kind": "study",
+      "title": "The Future of Tinnitus.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43103888/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43103887",
+      "kind": "study",
+      "title": "Electric Stimulation for Tinnitus: Current Evidence and Future Directions.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43103887/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43102899",
+      "kind": "study",
+      "title": "Effect of Steady Flow Amplitude on Hemodynamics at Transverse-Sigmoid Sinus Junction in Pulsatile Tinnitus.",
+      "source": "Otolaryngology--head and neck surgery : official journal of American Academy of Otolaryngology-Head and Neck Surgery",
+      "date": "2026 Nov 27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43102899/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43101906",
+      "kind": "study",
+      "title": "Structural Connectivity Differences in Tinnitus and Associations With Severity.",
+      "source": "The Laryngoscope",
+      "date": "2026 Nov 27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43101906/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43099541",
+      "kind": "study",
+      "title": "POU4F3 variants are prevalent in Chinese patients with autosomal dominant non-syndromic hearing loss and concurrent tinnitus.",
+      "source": "Journal of translational medicine",
+      "date": "2026 Sep 4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43099541/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43088323",
+      "kind": "study",
+      "title": "Behavioral and Neural Measures of Auditory Distraction Are Not Associated with Tinnitus Severity.",
+      "source": "Brain sciences",
+      "date": "2026 Nov 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43088323/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43079678",
+      "kind": "study",
+      "title": "The real-world analysis of tinnitus-related adverse events across systemic medications: a pharmacovigilance study based on the FAERS and WHO-VigiAccess databases.",
+      "source": "BMC pharmacology & toxicology",
+      "date": "2026 Sep 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43079678/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43078704",
+      "kind": "study",
+      "title": "Clinical Assessment of Tinnitus.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43078704/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43078703",
+      "kind": "study",
+      "title": "Functional Neuroimaging in Tinnitus: Review of Recent Advances.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43078703/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43078702",
+      "kind": "study",
+      "title": "Pulsatile Tinnitus: Diagnostic Evaluation, Otologic Management, and When to Refer.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43078702/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43078701",
+      "kind": "study",
+      "title": "Tinnitus and Psychiatry.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Nov 24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43078701/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43077426",
+      "kind": "study",
+      "title": "Audiological manifestations of Fabry disease in South Korea: A single-center cohort study on hearing impairment and tinnitus.",
+      "source": "PloS one",
+      "date": "2026 Nov 24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43077426/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43075205",
+      "kind": "study",
+      "title": "Relationship Between Gut Microbiota and Serum Metabolites in Patients With Tinnitus.",
+      "source": "OTO open",
+      "date": "2026 Nov 22",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43075205/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43074150",
+      "kind": "study",
+      "title": "Clinical and Demographic Factors Associated With Treatment Response in a Tinnitus Clinical Trial.",
+      "source": "Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology",
+      "date": "2026 Nov 19",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43074150/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43069175",
+      "kind": "study",
+      "title": "Cultural adaptation, expert validation, and mixed-methods pilot evaluation of a psychologically informed, audiologist-delivered, manualised intervention for tinnitus-related distress in Malaysia.",
+      "source": "BMC psychology",
+      "date": "2026 Aug 29",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43069175/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Validation Study"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43066750",
+      "kind": "study",
+      "title": "Sound-evoked facial movement and tinnitus distress: an exploratory secondary analysis.",
+      "source": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
+      "date": "2026 Nov 21",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43066750/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43061343",
+      "kind": "study",
+      "title": "Leisure Noise Effects on Tinnitus Occurrence in Adolescents and Young Adults: Influence of Exposure Duration and Exposure Environment.",
+      "source": "Journal of the American Academy of Audiology",
+      "date": "2026 Sep 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43061343/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43050753",
+      "kind": "study",
+      "title": "A state-of-the-art review of biosensor-based markers for tinnitus.",
+      "source": "Hearing research",
+      "date": "2026 Nov 4",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43050753/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43037541",
+      "kind": "study",
+      "title": "Mindfulness-Based Interventions for Tinnitus Distress: A Systematic Review, Meta-Analysis, and Appraisal of Intervention Reporting.",
+      "source": "Journal of speech, language, and hearing research : JSLHR",
+      "date": "2026 Nov 16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43037541/",
+      "tier": 2,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [
+        "mbct"
+      ],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "PMID 43037022",
+      "kind": "study",
+      "title": "Microenvironment Matters: Venue Setting, Listener Position, and Hearing Symptoms at Live Music Events.",
+      "source": "Otolaryngology--head and neck surgery : official journal of American Academy of Otolaryngology-Head and Neck Surgery",
+      "date": "2026 Nov 16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43037022/",
+      "tier": 3,
+      "articleTypes": [
+        "Journal Article"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      }
+    },
+    {
+      "key": "NCT07967843",
+      "kind": "trial",
+      "title": "Safety, Feasibility, and Preliminary Efficacy of a Topical Chinese Herbal Medicine as an Adjunctive Therapy for Sudden Sensorineural Hearing Loss",
+      "source": "China Medical University Hospital",
+      "date": "2026-12-01",
+      "url": "https://clinicaltrials.gov/study/NCT07967843",
+      "tier": 3,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "NOT_YET_RECRUITING"
+    },
+    {
+      "key": "NCT07961525",
+      "kind": "trial",
+      "title": "Comparison of Gingko Biloba Alone and Gingko Biloba Combined With Anti-oxidants in the Treatment of Tinnitus",
+      "source": "Pakistan Institute of Medical Sciences",
+      "date": "2026-11-27",
+      "url": "https://clinicaltrials.gov/study/NCT07961525",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "NOT_YET_RECRUITING"
+    },
+    {
+      "key": "NCT07960667",
+      "kind": "trial",
+      "title": "Temporal Interference (TI) Neuromodulation of Different Brain Regions for Chronic Subjective Tinnitus",
+      "source": "Ruijin Hospital",
+      "date": "2026-11-27",
+      "url": "https://clinicaltrials.gov/study/NCT07960667",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "NOT_YET_RECRUITING"
+    },
+    {
+      "key": "NCT07950033",
+      "kind": "trial",
+      "title": "A Study to Evaluate the Effects of the EMF Harmony Products on Health Parameters Associated With EMF Radiation Exposure",
+      "source": "Life Harmony Energies, Inc.",
+      "date": "2026-11-20",
+      "url": "https://clinicaltrials.gov/study/NCT07950033",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "ACTIVE_NOT_RECRUITING"
+    },
+    {
+      "key": "NCT07941648",
+      "kind": "trial",
+      "title": "Combined Treatments for Somatosensory Tinnitus",
+      "source": "Universidade Federal de Santa Maria",
+      "date": "2026-11-17",
+      "url": "https://clinicaltrials.gov/study/NCT07941648",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "RECRUITING"
+    },
+    {
+      "key": "NCT07558837",
+      "kind": "trial",
+      "title": "Fudan Tinnitus Doctor for Tinnitus Management",
+      "source": "Eye & ENT Hospital of Fudan University",
+      "date": "2026-11-25",
+      "url": "https://clinicaltrials.gov/study/NCT07558837",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "key": "NCT07393880",
+      "kind": "trial",
+      "title": "Bimodal Electrical-Sound Stimulation and Auditory Training for Chronic Tonal Tinnitus",
+      "source": "University of Dublin, Trinity College",
+      "date": "2026-11-30",
+      "url": "https://clinicaltrials.gov/study/NCT07393880",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "RECRUITING"
+    },
+    {
+      "key": "NCT07092033",
+      "kind": "trial",
+      "title": "Assessment of Customized Bimodal Stimulation for Tinnitus",
+      "source": "University of Minnesota",
+      "date": "2026-11-30",
+      "url": "https://clinicaltrials.gov/study/NCT07092033",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "key": "NCT06776705",
+      "kind": "trial",
+      "title": "Low-intensity TUS for Sleep Disturbances in Patients With Chronic Tinnitus",
+      "source": "Chinese University of Hong Kong",
+      "date": "2026-11-27",
+      "url": "https://clinicaltrials.gov/study/NCT06776705",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "ENROLLING_BY_INVITATION"
+    },
+    {
+      "key": "NCT05963542",
+      "kind": "trial",
+      "title": "Efficacy of Online Acceptance and Commitment Therapy and Sound Therapy for Patients With Tinnitus and Insomnia",
+      "source": "Eye & ENT Hospital of Fudan University",
+      "date": "2026-11-16",
+      "url": "https://clinicaltrials.gov/study/NCT05963542",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [
+        "act",
+        "sound-therapy"
+      ],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "key": "NCT05434637",
+      "kind": "trial",
+      "title": "Somatosensory Tinnitus RCT",
+      "source": "VA Office of Research and Development",
+      "date": "2026-11-18",
+      "url": "https://clinicaltrials.gov/study/NCT05434637",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "RECRUITING"
+    },
+    {
+      "key": "NCT03511807",
+      "kind": "trial",
+      "title": "Acoustic and Electrical Stimulation for the Treatment of Tinnitus",
+      "source": "University of California, Irvine",
+      "date": "2026-11-17",
+      "url": "https://clinicaltrials.gov/study/NCT03511807",
+      "tier": 2,
+      "articleTypes": [
+        "Registry record"
+      ],
+      "treatments": [],
+      "highImpact": false,
+      "listedOn": "2026-12-02",
+      "verification": {
+        "identifierMatchesRecord": true,
+        "titleMatchesRecord": true,
+        "notANotice": true,
+        "checkedOn": "2026-12-02"
+      },
+      "status": "ACTIVE_NOT_RECRUITING"
+    },
     {
       "key": "PMID 43034687",
       "kind": "study",
@@ -464,7 +1356,7 @@
       "kind": "trial",
       "title": "Apple Hearing Study",
       "source": "Apple Inc.",
-      "date": "2026-11-02",
+      "date": "2026-11-16",
       "url": "https://clinicaltrials.gov/study/NCT04172766",
       "tier": 2,
       "articleTypes": [
@@ -477,7 +1369,7 @@
         "identifierMatchesRecord": true,
         "titleMatchesRecord": true,
         "notANotice": true,
-        "checkedOn": "2026-11-15"
+        "checkedOn": "2026-12-02"
       },
       "status": "TERMINATED"
     },

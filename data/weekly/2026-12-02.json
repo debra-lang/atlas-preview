@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02",
+  "title": "Automated research scan — 2 update(s)",
+  "automated": true,
+  "items": [
+    {
+      "kind": "news",
+      "treatment": "",
+      "importance": "Not yet assessed",
+      "title": "41 new item(s) listed from this scan; automated AI evaluation is paused",
+      "whyMatters": "The scan checked the sources below. New items that could be verified against their source records appear in the research listings on this page: title, journal, date and link only. No AI has read them and none has been assessed for what it means for the evidence ratings, which are unchanged. This is not a finding that nothing important was published. 8 further item(s) are intentionally paused for owner review.",
+      "summary": "Sources checked: PubMed (title/abstract + MeSH), ClinicalTrials.gov (condition + full-text), Watched feeds (FDA press, NIH, journals), FDA databases (510k/PMA/MAUDE — openFDA), News-wire intelligence (labeled, never evidence), Guideline page watcher (AAO-HNSF, NICE). Items awaiting evaluation: 234.",
+      "url": "",
+      "detail": {
+        "changesAssessment": "Not assessed yet — the current evidence assessment is unchanged."
+      }
+    },
+    {
+      "kind": "trial",
+      "treatment": "",
+      "title": "Trial status change: NCT03511807 is now 'Active, not recruiting'",
+      "importance": "Does Not Change Current Evidence",
+      "whyMatters": "The registry entry for this trial moved from 'Recruiting' to 'Active, not recruiting'. Status changes are verified directly against ClinicalTrials.gov.",
+      "summary": "Acoustic + electrical stimulation for tinnitus — sponsor University of California, Irvine. Status verified at the registry on 2026-12-02.",
+      "url": "https://clinicaltrials.gov/study/NCT03511807",
+      "detail": {
+        "identifier": "NCT03511807",
+        "source": "ClinicalTrials.gov (authoritative registry)",
+        "changesAssessment": "No — trial status only."
+      }
+    }
+  ]
+}

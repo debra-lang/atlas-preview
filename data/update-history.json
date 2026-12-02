@@ -2,6 +2,24 @@
   "version": 1,
   "entries": [
     {
+      "date": "2026-12-02",
+      "scanned": 86,
+      "newItems": 74,
+      "listed": 41,
+      "listingsUpdated": 1,
+      "screenedOut": 30,
+      "waitingForVerification": 0,
+      "unverifiable": 0,
+      "failedVerification": 0,
+      "retractionNoticesFound": 3,
+      "trialStatusUpdates": 1,
+      "listingsTotal": 119,
+      "aiEvaluation": "disabled",
+      "aiAttempted": 0,
+      "aiUnusable": 0,
+      "estimatedCostUSD": 0.0
+    },
+    {
       "date": "2026-11-15",
       "scanned": 82,
       "newItems": 55,
