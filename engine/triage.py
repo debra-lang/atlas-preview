@@ -138,10 +138,22 @@ def classify(item):
     return {"lane": "catalogue", "tier": 3, "rule": "C1", "reasons": ["tinnitus is not in the title or MeSH headings and appears at most %d time(s) in the abstract; no trial, review, tracked-treatment or safety signal" % R["catalogueMaxAbstractMentions"]]}
 
 
+# Wording that may mean a safety matter, a guideline or a correction. Used ONLY to read a record sooner: it never lists, holds, archives or drops anything, so a false match costs nothing.
+FIRST = re.compile(r"guideline|consensus|position statement|recommendations? (?:for|on)|adverse|side[- ]effect|safety|toxic|harm|injur|worsen|death|died|fatal|mortality|suicid|seizure|hospitali[sz]|stroke"
+                   r"|recall|warning|withdraw|withdrawn|suspended|terminated|halted|clinical hold|retract|erratum|correction|expression of concern|\bFDA\b|\bEMA\b", re.I)
+
+
+def reads_first(item):
+    """True for a record whose own title, summary or scan-time facts suggest a safety matter, a guideline or a correction."""
+    facts = item.get("triage") if isinstance(item.get("triage"), dict) else {}
+    pts = " ".join(str(x) for x in item.get("pubtypes") or [])
+    return bool(FIRST.search(" ".join((item.get("title") or "", item.get("summary") or "", pts))) or facts.get("safety") or facts.get("safetyWeak"))
+
+
 def order(items):
-    """Stable order for the per-run limit: lowest tier first, then the OLDEST first within a tier (queue position 0 is the newest), so nothing starves behind a stream of newer records."""
+    """Stable order for the per-run limit: possible safety, guideline and correction records first, then lowest tier first, then the OLDEST first within a tier (queue position 0 is the newest), so nothing starves behind a stream of newer records."""
     idx = {id(it): i for i, it in enumerate(items)}
-    return sorted(items, key=lambda it: (classify(it)["tier"], -idx[id(it)]))
+    return sorted(items, key=lambda it: (0 if reads_first(it) else 1, classify(it)["tier"], -idx[id(it)]))
 
 
 def audit_pick(candidates, k, salt):

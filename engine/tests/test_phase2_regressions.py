@@ -401,17 +401,19 @@ class ProductionConfigTests(unittest.TestCase):
             import approved_changes
             main = lambda f: json.loads(subprocess.run(["git", "show", f"{base}:{f}"], cwd=REPO, capture_output=True, text=True, encoding="utf-8").stdout)
             now = lambda f: json.loads((REPO / f).read_text(encoding="utf-8"))
-            now_t, now_s, now_r = approved_changes.revert(now("data/treatments.json"), now("data/studies.json"), now("data/rankings.json"))
-            flags = 0
-            for t in now_t:
-                for k in ("loudness", "distress"):
-                    if t[k].pop("notMeasured", None) is not None:
-                        flags += 1
-                        self.assertEqual(t[k]["level"], "none", f"{t['id']} {k}: 'not measured' is only for outcomes rated none")
-            self.assertEqual(now_t, main("data/treatments.json"), "treatments.json may differ from main only by notMeasured flags and the approved held-review changes")
+            # Release P is in production, so main already carries the earlier approvals and the notMeasured flags: only approvals NOT yet on main are undone, and then
+            # every record must equal main exactly
+            on_main, full = main("engine/approved-record-changes.json"), approved_changes.load()
+
+            def pending(a, b):
+                self.assertEqual(a[:len(b)], b, "approvals already in production are never edited")
+                return a[len(b):]
+            todo = {"treatments": pending(full["treatments"], on_main["treatments"]), "studiesAdded": pending(full["studiesAdded"], on_main["studiesAdded"]),
+                    "rankings": {k: pending(full["rankings"][k], on_main["rankings"][k]) for k in ("top", "appendHistory")}}
+            now_t, now_s, now_r = approved_changes.revert(now("data/treatments.json"), now("data/studies.json"), now("data/rankings.json"), manifest=todo)
+            self.assertEqual(now_t, main("data/treatments.json"), "treatments.json may differ from main only by the approved record changes")
             self.assertEqual(now_s, main("data/studies.json"), "studies.json may differ from main only by the approved held-review study records")
             self.assertEqual(now_r, main("data/rankings.json"), "rankings.json may differ from main only by the approved held-review wording and history note")
-            self.assertGreater(flags, 0)
         if "data/safety.json" in out:
             saf = json.loads((REPO / "data" / "safety.json").read_text(encoding="utf-8"))
             self.assertEqual(sorted(saf), ["_comment", "crisis", "lastVerified", "organizations", "pending", "urgent", "verifyBy"], "safety.json holds safety guidance only")

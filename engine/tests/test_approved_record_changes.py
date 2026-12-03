@@ -58,17 +58,38 @@ class TestApprovedRecordChanges(unittest.TestCase):
             self.assertEqual(lf((ROOT / f).read_bytes().decode("utf-8")), lf(ac.dump(obj)), f)
 
     # ---- (2) the approval list is narrow and says what was approved
+    BATCH2 = {"rtms": [("regulatory", "detail"), ("limitations", 2), ("scoreRationale",)], "intratympanic": [("regulatory", "detail")], "off-label-drugs": [("regulatory", "detail")],
+              "supplements": [("regulatory", "detail")], "sound-therapy": [("regulatory", "detail")], "hearing-aids": [("regulatory", "detail")],
+              "lenire": [("safetyLevel",), ("safety",), ("limitations",), ("regulatory", "detail")]}
+
+    def test_a_second_batch_is_exactly_the_one_prepared_or_absent(self):
+        """December 2026: guideline citations and the Lenire safety review. All of it or none of it; the owner may keep the Lenire safety level."""
+        extra = self.m["treatments"][5:]
+        if not extra:
+            self.assertEqual((len(self.m["approvals"]), len(self.m["rankings"]["top"])), (5, 2))
+            return
+        want = {k: list(v) for k, v in self.BATCH2.items()}
+        got = {c["id"]: [tuple(f["path"]) for f in c["fields"]] for c in extra}
+        if ("safetyLevel",) not in got.get("lenire", []):
+            want["lenire"].remove(("safetyLevel",))
+        self.assertEqual(got, want)
+        for f in (f for c in extra for f in c["fields"] if f["path"] == ["safetyLevel"]):
+            self.assertEqual((f["from"], f["to"]), ("strong", "moderate"))
+        self.assertEqual([a["heldItem"][:-11] for a in self.m["approvals"][5:]], ["guideline-2026-citations", "lenire-safety-review"])
+        self.assertTrue(all(a["by"] == "site owner" and a["decision"].startswith("approved") for a in self.m["approvals"][5:]))
+        self.assertEqual([(c["id"], [tuple(f["path"]) for f in c["fields"]]) for c in self.m["rankings"]["top"][2:]], [("rtms", [("detail", "availability")])])
+
     def test_only_the_approved_reviews_are_listed(self):
-        self.assertEqual([a["heldItem"] for a in self.m["approvals"]],
+        self.assertEqual([a["heldItem"] for a in self.m["approvals"]][:5],
                          ["classification-review-spi-1005-loudness-2026-10-27", "classification-review-hearing-aids-loudness-2026-10-27",
                           "classification-review-spi-1005-distress-2026-10-27", "classification-review-hearing-aids-loudness-level-2026-10-27",
                           "classification-review-spi-1005-score-2026-10-27"])
-        self.assertEqual([(c["id"], [tuple(f["path"]) for f in c["fields"]]) for c in self.m["treatments"]],
+        self.assertEqual([(c["id"], [tuple(f["path"]) for f in c["fields"]]) for c in self.m["treatments"]][:5],
                          [("spi-1005", [("loudness", "level"), ("loudness", "summary"), ("studies",)]), ("hearing-aids", [("loudness", "summary")]),
                           ("spi-1005", [("distress", "level"), ("distress", "summary"), ("oneLiner",), ("scoreRationale",)]), ("hearing-aids", [("loudness", "summary")]),
                           ("spi-1005", [("limitations", 1)])])
-        self.assertIn("factual wording correction only", self.m["approvals"][-1]["decision"], "the score review stays open")
-        self.assertEqual([(c["id"], [tuple(f["path"]) for f in c["fields"]]) for c in self.m["rankings"]["top"]],
+        self.assertIn("factual wording correction only", self.m["approvals"][4]["decision"], "the score review stays open")
+        self.assertEqual([(c["id"], [tuple(f["path"]) for f in c["fields"]]) for c in self.m["rankings"]["top"]][:2],
                          [("hearing-aids", [("detail", "loudness")]), ("hearing-aids", [("detail", "loudness")])])
         # a later approval of the same field starts exactly where the earlier one ended
         ha = [c for c in self.m["treatments"] if c["id"] == "hearing-aids"]
@@ -141,7 +162,11 @@ class TestApprovedRecordChanges(unittest.TestCase):
             self.assertEqual(rec["history"][:len(base["history"])], base["history"], "earlier history untouched")
             self.assertEqual(rec["history"][len(base["history"]):], appended, "approved entries appended in approval order")
             for h in appended:
-                self.assertEqual(h["date"], "2026-10-27"); self.assertIn("Held review 2026-10-27", h["reason"]); self.assertIn("approved by the owner", h["reason"])
+                self.assertIn("approved by the owner", h["reason"])
+                if h["date"] == "2026-10-27":
+                    self.assertIn("Held review 2026-10-27", h["reason"])
+                else:
+                    self.assertIn(h["date"], {a["date"] for a in self.m["approvals"][5:]}, "a later batch's entries carry its own approval date")
         n = len(self.base[2]["history"])
         self.assertEqual(self.now[2]["history"][:n], self.base[2]["history"])
         self.assertEqual(self.now[2]["history"][n:], self.m["rankings"]["appendHistory"])

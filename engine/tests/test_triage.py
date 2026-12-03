@@ -109,6 +109,19 @@ class Ordering(unittest.TestCase):
         self.assertEqual(got, ["pubmed-5", "pubmed-4", "pubmed-3", "pubmed-1", "pubmed-2"])     # queue position 0 is the newest, so 3 (older) precedes 1
         self.assertEqual(sorted(got), sorted(i["id"] for i in q))
 
+    def test_possible_safety_guideline_and_correction_records_are_read_first_and_nothing_is_dropped(self):
+        quiet = [item(81000000 + i, f"Tinnitus prevalence survey {i}", ["Randomized Controlled Trial"], QUIET) for i in range(5)]      # tier 1, and newer in the queue
+        first = [item(82000001, "Adverse effects of a drug", None, QUIET), item(82000002, "Expert consensus 2026", None, QUIET), item(82000003, "Worsening after a device", None, QUIET),
+                 item(82000004, "Neurotoxicity of a solvent", None, QUIET), item(82000005, "Quiet title", None, dict(QUIET, safetyWeak=["died"])), item(82000006, "Quiet title", ["Published Erratum"], QUIET),
+                 {"id": "newsintel-a", "kind": "news", "title": "FDA places hold on a device"}, {"id": "ctgov-NCT1-2026-12-01", "kind": "trial", "title": "Quiet", "summary": "status: TERMINATED"},
+                 {"id": "pagewatch-a", "kind": "news", "title": "Guideline page changed"}]
+        out = triage.order(quiet + first)
+        self.assertEqual({i["id"] for i in out[:len(first)]}, {i["id"] for i in first})
+        self.assertEqual(sorted(i["id"] for i in out), sorted(i["id"] for i in quiet + first))
+        for word in ("adverse", "side effect", "toxicity", "worsening", "death", "recall", "halted", "retraction", "guideline", "consensus", "FDA", "EMA"):
+            self.assertTrue(triage.reads_first({"title": f"A {word} report"}), word)
+        self.assertFalse(triage.reads_first({"title": "Hearing aids and schemata in adults"}))                # EMA inside a word is not a match
+
     def test_settings_are_off_unless_exactly_true(self):
         self.assertEqual(triage.load_settings({}), {"order": False, "catalogue": False, "shadow": False, "auditSample": 2})
         self.assertEqual(triage.load_settings({"triage": {"order": "true", "catalogue": 1}}), {"order": False, "catalogue": False, "shadow": False, "auditSample": 2})
