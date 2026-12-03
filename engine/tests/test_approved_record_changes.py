@@ -54,7 +54,8 @@ class TestApprovedRecordChanges(unittest.TestCase):
 
     def test_files_keep_their_exact_serialisation(self):
         for f, obj in zip(("data/treatments.json", "data/studies.json", "data/rankings.json"), self.now):
-            self.assertEqual((ROOT / f).read_bytes().decode("utf-8"), ac.dump(obj), f)
+            lf = lambda s: s.replace("\r\n", "\n")      # line endings follow the checkout (CRLF on Windows, LF on Linux); everything else is exact
+            self.assertEqual(lf((ROOT / f).read_bytes().decode("utf-8")), lf(ac.dump(obj)), f)
 
     # ---- (2) the approval list is narrow and says what was approved
     def test_only_the_approved_reviews_are_listed(self):
