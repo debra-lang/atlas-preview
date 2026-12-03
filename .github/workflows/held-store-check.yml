@@ -1,0 +1,45 @@
+# One-time, read-only check, requested by the owner. Test branch only, never merged. The stored key is given to one step only, which has no network and prints one fixed word.
+name: Held store check
+on:
+  push:
+    branches: ["held-check/one-time-real-2"]
+permissions:
+  contents: read
+concurrency:
+  group: held-check
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.actor == 'debra-lang' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: This is the release, plus test files only
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 6f87fbd22c9aa3fd0d613bf0d2068a0c09463950
+          test "$(git rev-parse HEAD:engine)" = "$(git rev-parse HEAD^:engine)"
+          test "$(git rev-parse HEAD:data)" = "$(git rev-parse HEAD^:data)"
+          test "$(ls .github/workflows)" = held-store-check.yml
+          ! git config --get-regexp '^http\..*extraheader'
+          sha256sum data/review-queue/held.json.enc > "$RUNNER_TEMP/before"
+          echo "exact release, no other workflow, no push credentials"
+      - name: Rehearsal on made-up data, no key
+        run: python3 -I .github/held-check/rehearse.py
+      - name: The real file, sealed from the network, one word out
+        env:
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+        run: |
+          sudo --preserve-env=STATE_KEY unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups -- \
+            /usr/bin/python3 -I -S -B .github/held-check/held_check.py "$PWD/data/review-queue/held.json.enc" 2>/dev/null
+      - name: Nothing changed
+        if: always()
+        run: |
+          set -eu
+          sha256sum -c --status "$RUNNER_TEMP/before"
+          test -z "$(git status --porcelain)"
+          echo "the encrypted file and every other file are exactly as before"
