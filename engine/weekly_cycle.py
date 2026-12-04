@@ -838,11 +838,14 @@ class Cycle:
         self.status["evaluation"]["awaitingEvaluation"] = len(remaining) - self.status.get("paused", 0) - len(waiting_on_sibling)
         self.status["evaluation"]["paused"] = self.status.get("paused", 0)
         # how many records wait to be read, and for how long: engine/check_evaluation_health.py alerts before any of them can wait for ever. Records the owner holds or paused are not in this count
-        superseded_now = evaluate_queue.superseded_ids(remaining)
-        waiting = [i for i in remaining if not (i.get("evaluation") or i.get("notice") or i.get("topicHold") or i.get("languageHold") or i.get("id") in self.paused_ids or i.get("id") in superseded_now
-                                                or topic_holds.match_item(i, self.topic_hold_list, releases=self.hold_release_list))]
-        before = ((self.load("data/engine-status.json", {}) or {}).get("evaluation") or {}).get("backlog") or {}
-        self.status["evaluation"]["backlog"] = triage.backlog(waiting, date.today().isoformat(), enabled_since=(_settings or {}).get("enabledSince") if isinstance(_settings, dict) else None, before=before.get("waiting"))
+        try:
+            superseded_now = evaluate_queue.superseded_ids(remaining)
+            waiting = [i for i in remaining if not (i.get("evaluation") or i.get("notice") or i.get("topicHold") or i.get("languageHold") or i.get("id") in self.paused_ids or i.get("id") in superseded_now
+                                                    or topic_holds.match_item(i, self.topic_hold_list, releases=self.hold_release_list))]
+            before = ((self.load("data/engine-status.json", {}) or {}).get("evaluation") or {}).get("backlog") or {}
+            self.status["evaluation"]["backlog"] = triage.backlog(waiting, date.today().isoformat(), enabled_since=(_settings or {}).get("enabledSince") if isinstance(_settings, dict) else None, before=before.get("waiting"))
+        except Exception as e:      # a count that cannot be made never stops a run or loses a scan, but it is never silent either: an unlisted error makes the run red
+            self.status["errors"].append(f"the unread-record count could not be made ({type(e).__name__})")
         self.stage("data/review-queue/queue.json", queue)
         self.stage("data/review-queue/held.json", held)
         self.stage(staged_review.STAGED_REL, staged)   # always staged (even empty): the workflow encrypts it when it holds items and removes it otherwise

@@ -391,6 +391,15 @@ class Backlog(unittest.TestCase):
         self.assertEqual((b["waiting"], run["status"]["evaluation"]["paused"]), (2, 1))
 
 
+    def test_a_count_that_cannot_be_made_does_not_stop_the_run_and_is_red(self):
+        run = run_scenario({"queue": [pubmed_item(910031, "A routine tinnitus trial")], "settings": {"enabled": False}, "breakBacklog": True, "runs": [{}]})["runs"][0]
+        self.assertEqual((run["exitCode"], run["queue"]), (0, ["pubmed-910031"]))
+        errs = [e for e in run["status"]["errors"] if "unread-record count could not be made" in e]
+        self.assertEqual(len(errs), 1)
+        rc, out = Health().run_health({"state": "disabled", "disabledSince": "2999-01-01"}, errors=errs)
+        self.assertEqual(rc, 1, out)
+
+
 class NearMiss(unittest.TestCase):
     def test_answers_close_to_the_ceiling_are_counted_and_the_largest_is_reported(self):
         sb = Sandbox(SETTINGS, n_items=3)

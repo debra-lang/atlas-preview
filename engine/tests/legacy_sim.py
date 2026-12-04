@@ -67,14 +67,14 @@ class _Msgs:
             raise APIStatusError(401, "invalid x-api-key")
         if STATE["mode"] == "billing":
             raise APIStatusError(400, "Your credit balance is too low to access the Anthropic API.")
-        if STATE["mode"] == "flaky" and STATE["n"] % 5 == 0:
+        if STATE["mode"] == "flaky" and int(hashlib.sha256(iid.encode()).hexdigest(), 16) % 5 == 0:      # the same items fail on the retry too: a single hiccup is now retried within the run
             raise APIStatusError(500, "internal server error")
         if STATE["mode"] == "crash" and STATE["n"] == 21:
             raise RuntimeError("simulated unexpected client crash")
         SUCC[iid] = SUCC.get(iid, 0) + 1
         txt = _eval_for(iid)
         body = json.dumps(txt) if (STATE["mode"] == "allpublish" or int(hashlib.sha256(iid.encode()).hexdigest(), 16) % 31) else "not json at all"
-        return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text=body)])
+        return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text=body)], usage=types.SimpleNamespace(input_tokens=100, output_tokens=50))      # as the real API reports: an answer without usage is charged at its worst case
 class _Client:
     def __init__(self, *a, **k): self.messages = _Msgs()
 fake = types.ModuleType("anthropic"); fake.Anthropic = _Client; fake.APIStatusError = APIStatusError; fake.RateLimitError = RateLimitError
@@ -82,6 +82,7 @@ sys.modules["anthropic"] = fake
 os.environ["ANTHROPIC_API_KEY"] = "sk-ant-SIMULATED-not-a-real-key"
 
 import weekly_scan, evaluate_queue, weekly_cycle, check_retractions
+evaluate_queue.RETRY_WAIT_S = {k: 0 for k in evaluate_queue.RETRY_WAIT_S}      # tests never really wait
 for name in ("scan_pubmed", "scan_ctgov", "scan_feeds", "scan_fda", "scan_news_intel", "scan_pages"):
     setattr(weekly_scan, name, lambda: [])
 import registry_record

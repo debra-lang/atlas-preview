@@ -179,6 +179,8 @@ def fake_fetch(item):
 
 evaluate_queue.fetch_context = fake_fetch
 evaluate_queue.RETRY_WAIT_S = {k: 0 for k in evaluate_queue.RETRY_WAIT_S}      # tests never really wait
+if SPEC.get("breakBacklog"):
+    triage.backlog = lambda *a, **k: 1 / 0
 
 RATING_FIELDS = ("tier", "evidenceScore", "confidence", "replication", "independence", "safetyLevel", "category", "subtypeTags", "regulatory", "replicationNote", "scoreRationale")
 
