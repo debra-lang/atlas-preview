@@ -15,7 +15,7 @@ Applies when `engine/eval_settings.json` has `"enabled": true` and `"mode": "sta
 
 ```powershell
 git pull
-$env:STATE_KEY = Read-Host "STATE_KEY"        # the same passphrase as the STATE_KEY repository secret
+$env:STATE_KEY_2 = Read-Host "STATE_KEY_2"    # the owner's key
 python engine/staged_review.py export --out staged-review.md      # private: do not commit
 ```
 

@@ -33,9 +33,17 @@ jobs:
       - name: Install evaluator SDK
         run: pip install "anthropic==1.15.0"   # the SDK version every paid test used; a newer major is untested
       - name: Set this run's AI budget aside (before any paid call)
+        env:
+          OWNER_KEY_PRESENT: ${{ secrets.STATE_KEY_2 != '' }}   # true or false only, never the key
         run: |
           # Nothing private is on disk yet. A refused push drops the line again, and the evaluator then spends nothing.
-          RESERVED=$(python engine/budget_reserve.py) || RESERVED=none
+          # Without the owner's key the paid results could not be saved, so nothing is set aside and nothing is spent.
+          if [ "$OWNER_KEY_PRESENT" != "true" ]; then
+            RESERVED=none
+            echo "::warning::the STATE_KEY_2 secret is missing; the AI evaluation will not run"
+          else
+            RESERVED=$(python engine/budget_reserve.py) || RESERVED=none
+          fi
           echo "budget reservation: $RESERVED"
           if [ "$RESERVED" = "reserved" ]; then
             git config user.name "tinnitus-evidence-bot"
@@ -61,11 +69,11 @@ jobs:
           fi
       - name: Restore private staged-review store
         env:
-          STATE_KEY: ${{ secrets.STATE_KEY }}
+          STATE_KEY: ${{ secrets.STATE_KEY_2 }}   # the owner's key: AI results are read by the owner. held.json.enc keeps STATE_KEY
         run: |
           if [ -f data/review-queue/staged.json.enc ]; then
             if [ -z "$STATE_KEY" ]; then
-              echo "::error::staged.json.enc exists but the STATE_KEY secret is missing - cannot process staged items safely."
+              echo "::error::staged.json.enc exists but the STATE_KEY_2 secret is missing - cannot process staged items safely."
               exit 1
             fi
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in data/review-queue/staged.json.enc \
@@ -91,12 +99,12 @@ jobs:
           rm -f data/review-queue/held.json
       - name: Protect private staged-review store (never commit plaintext)
         env:
-          STATE_KEY: ${{ secrets.STATE_KEY }}
+          STATE_KEY: ${{ secrets.STATE_KEY_2 }}   # the owner's key: AI results are read by the owner. held.json.enc keeps STATE_KEY
         run: |
           ITEMS=$(python -c "import json;print(len(json.load(open('data/review-queue/staged.json'))['items']))" 2>/dev/null || echo 0)
           if [ "$ITEMS" != "0" ]; then
             if [ -z "$STATE_KEY" ]; then
-              echo "::error::$ITEMS staged item(s) exist but STATE_KEY secret is not set - refusing to commit unpublished AI evaluations to a public repo. Nothing was published or lost."
+              echo "::error::$ITEMS staged item(s) exist but the STATE_KEY_2 secret is not set - refusing to commit unpublished AI evaluations to a public repo. Nothing was published or lost."
               exit 1
             fi
             openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in data/review-queue/staged.json \

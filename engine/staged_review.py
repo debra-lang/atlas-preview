@@ -4,8 +4,8 @@
 In STAGED mode (the default whenever evaluation is enabled; see engine/eval_settings.json "mode") the weekly cycle evaluates items but publishes
 NOTHING from them. Each evaluated item is written to a private review store instead:
 
-  data/review-queue/staged.json.enc   AES-256 encrypted with the STATE_KEY repository secret (the repo is public, like held.json.enc; 600,000 PBKDF2 iterations).
-                                      Use a LONG RANDOM STATE_KEY: ciphertext in a public repository can be attacked offline, so passphrase strength is the only protection.
+  data/review-queue/staged.json.enc   AES-256 encrypted with the owner's key, the STATE_KEY_2 repository secret (the repo is public, like held.json.enc; 600,000 PBKDF2 iterations).
+                                      It must be LONG and RANDOM: ciphertext in a public repository can be attacked offline, so passphrase strength is the only protection.
   data/review-queue/decisions.json    the owner's decisions (public file: only ids, decisions, hash and any text the owner chooses to correct)
 
 The owner reads the staged items locally, then records one decision per item. A decision is bound to a hash of the exact evaluation that was
@@ -19,7 +19,7 @@ reviewed, so a later or different evaluation of the same item can never be publi
             can never override a Level 3 hold, a safety flag, an unsupported claim, inadequate evidence or any other mandatory hold
 
 Owner use (PowerShell, the key never leaves your machine):
-  $env:STATE_KEY = Read-Host "STATE_KEY"          # or set it however you set it before
+  $env:STATE_KEY_2 = Read-Host "STATE_KEY_2"      # the owner's key
   python engine/staged_review.py export --out staged-review.md
   python engine/staged_review.py decide <item-id> approve
   python engine/staged_review.py decide <item-id> correct --set weeklyTitle="..." --set whyMatters="..."
@@ -255,11 +255,11 @@ def release_block(e, tracked, settings):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    ex = sub.add_parser("export"); ex.add_argument("--out", required=True); ex.add_argument("--key-env", default="STATE_KEY"); ex.add_argument("--root", default=str(ROOT))
+    ex = sub.add_parser("export"); ex.add_argument("--out", required=True); ex.add_argument("--key-env", default="STATE_KEY_2" if os.environ.get("STATE_KEY_2") else "STATE_KEY"); ex.add_argument("--root", default=str(ROOT))
     de = sub.add_parser("decide"); de.add_argument("id"); de.add_argument("decision", choices=["approve", "correct", "reject", "requeue", "release"])
     de.add_argument("--pmid"); de.add_argument("--text-hash"); de.add_argument("--checked", action="append", default=[]); de.add_argument("--not-clinical-review", action="store_true"); de.add_argument("--reviewer", default="")
     de.add_argument("--hash"); de.add_argument("--set", action="append", default=[], metavar="field=value"); de.add_argument("--route", choices=["hold", "archive", "irrelevant"])
-    de.add_argument("--note", default=""); de.add_argument("--key-env", default="STATE_KEY"); de.add_argument("--root", default=str(ROOT))
+    de.add_argument("--note", default=""); de.add_argument("--key-env", default="STATE_KEY_2" if os.environ.get("STATE_KEY_2") else "STATE_KEY"); de.add_argument("--root", default=str(ROOT))
     a = ap.parse_args(argv)
     root = Path(a.root)
     staged = load_staged(root, a.key_env)

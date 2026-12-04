@@ -6,7 +6,7 @@ and writes ONE self-contained HTML page: a status line, the week's numbers, what
 Every number is computed here by code from the engine's own records; no AI writes any figure. All text from records is HTML-escaped. The page contains no script,
 makes no network request and has no form: decisions are made with the commands it shows (staged_review.py decide ...).
 
-  $env:STATE_KEY = Read-Host "STATE_KEY"        # hidden prompt, the same passphrase as the repository secret
+  $env:STATE_KEY_2 = Read-Host "STATE_KEY_2"    # the owner's key: opens the AI results. The older held records need STATE_KEY as well; without it the page says they were not opened
   python engine/weekly_digest.py --out weekly-digest.html          # private: contains unpublished AI output; do not commit or share it
 
 Definitions (week = the last 7 days):
@@ -51,8 +51,13 @@ def _read(root, rel, default):
 def load_inputs(root):
     root = Path(root)
     base = root / "data" / "review-queue"
-    staged = json.loads((base / "staged.json").read_text(encoding="utf-8")) if (base / "staged.json").exists() else _load_enc(base / "staged.json.enc", ITER["staged.json.enc"])
-    held = json.loads((base / "held.json").read_text(encoding="utf-8")) if (base / "held.json").exists() else _load_enc(base / "held.json.enc", ITER["held.json.enc"])
+    staged = json.loads((base / "staged.json").read_text(encoding="utf-8")) if (base / "staged.json").exists() else _load_enc(base / "staged.json.enc", ITER["staged.json.enc"], "STATE_KEY_2" if os.environ.get("STATE_KEY_2") else "STATE_KEY")
+    if (base / "held.json").exists():
+        held = json.loads((base / "held.json").read_text(encoding="utf-8"))
+    elif (base / "held.json.enc").exists() and os.environ.get("STATE_KEY_2") and not os.environ.get("STATE_KEY"):
+        held = {"items": [], "notOpened": True}      # the owner's key opens the AI results only. The page says so: it must never read as "nothing is held"
+    else:
+        held = _load_enc(base / "held.json.enc", ITER["held.json.enc"])
     return _read(root, "data/engine-status.json", {}), staged, held, _read(root, "engine/usage-ledger.json", {"runs": []})
 
 
@@ -87,7 +92,7 @@ def _age(ts, today):
 CLINICAL_STALE_DAYS = 30
 
 
-def build_digest(status, staged, held, ledger, today=None, budget_usd=10.0, release=None, catalogued=None, evidence=None):
+def build_digest(status, staged, held, ledger, today=None, budget_usd=20.0, release=None, catalogued=None, evidence=None):
     today = today or date.today()
     ev = status.get("evaluation") or {}
     notices = status.get("notices") or {"cited": 0, "uncited": 0, "unresolved": 0}
@@ -116,7 +121,7 @@ def build_digest(status, staged, held, ledger, today=None, budget_usd=10.0, rele
                          "level3": (["held for language (rule R4): the abstract is not in English; it needs a person who can read it, not a clinician"] if str(h.get("reason", "")).startswith("R4")
                                     else ["held (could change a conclusion or concerns a cited study)"]),
                          "importance": None, "confidence": None, "preview": None, "ageDays": _age(h.get("heldAt"), today)})
-    problems = []
+    problems = ["the older held records were not opened here (they need STATE_KEY): this page does not list them"] if held.get("notOpened") else []
     if ev.get("state") in ("failed", "degraded", "blocked-gate"):
         problems.append(f"AI evaluation is {ev['state']}: {ev.get('reason') or 'see the run log'}")
     if ev.get("recordUnavailable"):

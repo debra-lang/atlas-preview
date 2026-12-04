@@ -286,7 +286,7 @@ class WorkflowStep(unittest.TestCase):
 
     def step(self):
         y = (REPO / ".github/workflows/weekly.yml").read_text(encoding="utf-8")
-        m = re.search(r"- name: Set this run's AI budget aside[^\n]*\n        run: \|\n((?:          .*\n)+)", y)
+        m = re.search(r"- name: Set this run's AI budget aside[^\n]*\n(?:        env:\n(?:          .*\n)+)?        run: \|\n((?:          .*\n)+)", y)
         return "\n".join(l[10:] for l in m.group(1).splitlines()) + "\n", y
 
     def setUp(self):
@@ -313,12 +313,12 @@ class WorkflowStep(unittest.TestCase):
         self.git("clone", "-q", "--depth", "1", (self.d / "origin.git").as_uri(), name, cwd=self.d)
         return self.d / name
 
-    def run_step(self, repo, run="1"):
+    def run_step(self, repo, run="1", key="true"):
         shim = self.d / "bin"
         shim.mkdir(exist_ok=True)
         (shim / "python").write_text(f'#!/bin/bash\nexec "{Path(sys.executable).as_posix()}" "$@"\n', encoding="utf-8", newline="\n")
         (shim / "python").chmod(0o755)
-        e = {**os.environ, "GITHUB_RUN_ID": run, "GITHUB_RUN_ATTEMPT": "1", "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1"}
+        e = {**os.environ, "GITHUB_RUN_ID": run, "GITHUB_RUN_ATTEMPT": "1", "OWNER_KEY_PRESENT": key, "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1"}
         script = self.d / "step.sh"
         script.write_text(f'export PATH="$(cd "{shim.as_posix()}" && pwd):$PATH"\n' + self.step()[0], encoding="utf-8", newline="\n")
         return subprocess.run([shutil.which("bash"), "--noprofile", "--norc", "-eo", "pipefail", script.as_posix()], cwd=repo, env=e, capture_output=True, text=True, encoding="utf-8")
@@ -364,6 +364,13 @@ class WorkflowStep(unittest.TestCase):
         p = self.run_step(c)
         self.assertEqual((p.returncode, self.remote()), (0, []), p.stdout + p.stderr)
 
+    def test_without_the_owners_key_nothing_is_set_aside_and_the_run_goes_on(self):
+        for i, key in enumerate(("false", "")):
+            c = self.checkout(f"k{i}")
+            p = self.run_step(c, key=key)
+            self.assertEqual((p.returncode, self.remote()), (0, []), p.stdout + p.stderr)
+            self.assertIn("STATE_KEY_2 secret is missing", p.stdout)
+
     def test_only_the_ledger_is_committed(self):
         c = self.checkout("a")
         (c / "data" / "review-queue" / "held.json").write_text("private", encoding="utf-8")
@@ -372,9 +379,61 @@ class WorkflowStep(unittest.TestCase):
 
     def test_the_step_comes_before_any_key_or_private_file_and_holds_no_secret(self):
         text, y = self.step()
-        self.assertLess(y.index("Set this run's AI budget aside"), y.index("secrets."))
+        self.assertEqual(y.index("secrets."), y.index("secrets.STATE_KEY_2 != ''"))       # the first mention is a yes or no, never a key
         self.assertLess(y.index("Set this run's AI budget aside"), y.index("python engine/weekly_cycle.py"))
         self.assertNotIn("secrets", text)
+
+
+class OwnerKey(unittest.TestCase):
+    """AI results are locked with the owner's key; the older held records keep theirs. The exact shell text of the steps, with made-up keys."""
+
+    def steps(self):
+        y = (REPO / ".github/workflows/weekly.yml").read_text(encoding="utf-8")
+        return {n: (k, "\n".join(l[10:] for l in b.splitlines()) + "\n") for n, k, b in
+                re.findall(r"- name: ((?:Restore|Protect) private [^\n]*)\n        env:\n          STATE_KEY: \$\{\{ secrets\.(\w+) \}\}[^\n]*\n        run: \|\n((?:          .*\n)+)", y)}
+
+    def test_each_private_store_uses_its_own_key_in_both_directions(self):
+        self.assertEqual({n: k for n, (k, _) in self.steps().items()}, {
+            "Restore private held-state": "STATE_KEY", "Restore private staged-review store": "STATE_KEY_2",
+            "Protect private held-state (never commit plaintext)": "STATE_KEY", "Protect private staged-review store (never commit plaintext)": "STATE_KEY_2"})
+
+    @unittest.skipUnless(shutil.which("openssl") and shutil.which("bash"), "openssl or bash not available")
+    def test_the_owners_tools_open_what_the_workflow_locked(self):
+        import staged_review, weekly_digest
+        d = Path(tempfile.mkdtemp(prefix="te-owner-"))
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        q = d / "data" / "review-queue"
+        q.mkdir(parents=True)
+        keys = {"STATE_KEY": "made-up-held-key-0123456789abcdef", "STATE_KEY_2": "made-up-owner-key-0123456789abcdef"}
+        shim = d / "bin"
+        shim.mkdir()
+        (shim / "python").write_text(f'#!/bin/bash\nexec "{Path(sys.executable).as_posix()}" "$@"\n', encoding="utf-8", newline="\n")
+        (shim / "python").chmod(0o755)
+        for name in ("held", "staged"):
+            (q / f"{name}.json").write_text(json.dumps({"items": [{"id": name}]}), encoding="utf-8")
+
+        def run(name):
+            k, text = self.steps()[name]
+            (d / "s.sh").write_text(f'export PATH="$(cd "{shim.as_posix()}" && pwd):$PATH"\n' + text, encoding="utf-8", newline="\n")
+            p = subprocess.run([shutil.which("bash"), "--noprofile", "--norc", "-eo", "pipefail", (d / "s.sh").as_posix()], cwd=d, env={**os.environ, "STATE_KEY": keys[k]}, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        for n in self.steps():
+            if n.startswith("Protect"):
+                run(n)
+        self.assertEqual(sorted(p.name for p in q.iterdir()), ["held.json.enc", "staged.json.enc"])
+        with mock.patch.dict(os.environ, {"STATE_KEY_2": keys["STATE_KEY_2"]}):
+            os.environ.pop("STATE_KEY", None)
+            status, staged, held, ledger = weekly_digest.load_inputs(d)
+            self.assertEqual((staged["items"], held), ([{"id": "staged"}], {"items": [], "notOpened": True}))
+            self.assertIn("were not opened here", str(weekly_digest.build_digest({}, {"items": []}, held, {"runs": []})["problems"]))
+            self.assertEqual(staged_review.load_staged(d, "STATE_KEY_2")["items"], [{"id": "staged"}])
+        with mock.patch.dict(os.environ, {"STATE_KEY": keys["STATE_KEY"]}):      # the older key must not open the AI results
+            with self.assertRaises(RuntimeError):
+                staged_review.load_staged(d, "STATE_KEY")
+        for n in self.steps():
+            if n.startswith("Restore"):
+                run(n)
+        self.assertEqual([json.loads((q / f"{n}.json").read_text(encoding="utf-8")) for n in ("held", "staged")], [{"items": [{"id": n}]} for n in ("held", "staged")])
 
 
 class Shipped(unittest.TestCase):
