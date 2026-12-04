@@ -64,7 +64,7 @@ class TestApprovedRecordChanges(unittest.TestCase):
 
     def test_a_second_batch_is_exactly_the_one_prepared_or_absent(self):
         """December 2026: guideline citations and the Lenire safety review. All of it or none of it; the owner may keep the Lenire safety level."""
-        extra = self.m["treatments"][5:]
+        extra = self.m["treatments"][5:12]
         if not extra:
             self.assertEqual((len(self.m["approvals"]), len(self.m["rankings"]["top"])), (5, 2))
             return
@@ -75,9 +75,23 @@ class TestApprovedRecordChanges(unittest.TestCase):
         self.assertEqual(got, want)
         for f in (f for c in extra for f in c["fields"] if f["path"] == ["safetyLevel"]):
             self.assertEqual((f["from"], f["to"]), ("strong", "moderate"))
-        self.assertEqual([a["heldItem"][:-11] for a in self.m["approvals"][5:]], ["guideline-2026-citations", "lenire-safety-review"])
+        self.assertEqual([a["heldItem"][:-11] for a in self.m["approvals"][5:7]], ["guideline-2026-citations", "lenire-safety-review"])
         self.assertTrue(all(a["by"] == "site owner" and a["decision"].startswith("approved") for a in self.m["approvals"][5:]))
         self.assertEqual([(c["id"], [tuple(f["path"]) for f in c["fields"]]) for c in self.m["rankings"]["top"][2:]], [("rtms", [("detail", "availability")])])
+
+    def test_a_third_batch_is_exactly_the_four_safety_sentences_or_absent(self):
+        extra = self.m["treatments"][12:]
+        if not extra:
+            self.assertEqual(len(self.m["approvals"]), 7)
+            return
+        self.assertEqual([(c["id"], [tuple(f["path"]) for f in c["fields"]]) for c in extra], [(i, [("safetyLevel",), ("safety",)]) for i in ("lllt", "notched-sound", "neuromonics", "tavns")])
+        self.assertEqual([a["heldItem"][:-11] for a in self.m["approvals"][7:]], ["safety-wording"])
+        self.assertEqual([(c["fields"][0]["from"], c["fields"][0]["to"]) for c in extra], [("strong", "limited"), ("strong", "moderate"), ("strong", "limited"), ("strong", "moderate")])
+        by = {c["id"]: c["fields"][1]["to"] for c in extra}
+        for tid, words in {"lllt": ("does not show the laser caused it", "abstract, the only part we read", "PMID 11981384", "PMID 33276501"), "notched-sound": ("27 of 92", "12 with notched music and 15", "did not show that notched music caused them", "PMID 26987755"),
+                           "neuromonics": ("Seven FDA reports", "no link to it has been established", "cannot prove a cause", "not the full papers", "988"), "tavns": ("palpitations", "judged both unrelated", "no comparison group", "read only the abstract", "PMID 24996510")}.items():
+            for w in words:
+                self.assertIn(w, by[tid], tid)
 
     def test_only_the_approved_reviews_are_listed(self):
         self.assertEqual([a["heldItem"] for a in self.m["approvals"]][:5],

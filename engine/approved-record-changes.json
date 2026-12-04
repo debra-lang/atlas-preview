@@ -49,6 +49,13 @@
       "date": "2026-12-03",
       "by": "site owner",
       "summary": "Lenire safety text: trial side effects and post-market reports, risk stated separately from evidence strength; guideline option KAS 14B. General Lenire hold unchanged."
+    },
+    {
+      "heldItem": "safety-wording-2026-12-03",
+      "decision": "approved: safety sentences and safety evidence labels",
+      "date": "2026-12-03",
+      "by": "site owner",
+      "summary": "Safety sentences corrected on low-level laser, notched sound, Neuromonics and ear-clip nerve stimulation, which were wrong or left out a reported harm; their safety evidence labels move from strong to limited, moderate, limited and moderate. No score, tier or rank change."
     }
   ],
   "treatments": [
@@ -379,6 +386,110 @@
           "date": "2026-12-03",
           "change": "safetyLevel, safety, limitations, regulatory.detail updated",
           "reason": "Lenire safety review 2026-12-03, approved by the owner 2026-12-03: TENT-A1, TENT-A2 and TENT-A3 safety sections, FDA De Novo summary DEN210033, all 9 FDA MAUDE reports, and PMID 42992588 (abstract only). Safety evidence 'strong' -> 'moderate' (strength of the safety evidence, stated separately from the risk). No score, tier, rank or efficacy level changed. The general Lenire topic hold is unchanged."
+        }
+      ]
+    },
+    {
+      "id": "lllt",
+      "fields": [
+        {
+          "path": [
+            "safetyLevel"
+          ],
+          "from": "strong",
+          "to": "limited"
+        },
+        {
+          "path": [
+            "safety"
+          ],
+          "from": "Low physical risk at consumer powers; financial risk is the issue.",
+          "to": "The risk is not well known: a 2020 review found that only 4 of 11 trials mentioned side effects (PMID 33276501). In one trial of 45 people, one person given a 60-milliwatt ear laser had a sudden worsening of hearing after the third session. That does not show the laser caused it, and the abstract, the only part we read, does not say whether hearing came back (PMID 11981384). Home lasers may differ. If your hearing drops, stop and get medical help at once. Paying for something that has not been shown to work is another risk."
+        }
+      ],
+      "appendHistory": [
+        {
+          "date": "2026-12-03",
+          "change": "safety sentence corrected; safety evidence: strong → limited",
+          "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
+        }
+      ]
+    },
+    {
+      "id": "notched-sound",
+      "fields": [
+        {
+          "path": [
+            "safetyLevel"
+          ],
+          "from": "strong",
+          "to": "moderate"
+        },
+        {
+          "path": [
+            "safety"
+          ],
+          "from": "Safe at comfortable volume.",
+          "to": "Some users report side effects, but the trial that asked did not show that notched music caused them. There, 27 of 92 people (29%) reported some harm: 12 with notched music and 15 with the comparison music, not a significant difference. The most common was tinnitus that was louder all the time (5 people in each group). Nobody in the trial went without music, so it cannot show how often this would have happened anyway (PMID 26987755). Keep the volume comfortable, and stop if your tinnitus gets worse."
+        }
+      ],
+      "appendHistory": [
+        {
+          "date": "2026-12-03",
+          "change": "safety sentence corrected; safety evidence: strong → moderate",
+          "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
+        }
+      ]
+    },
+    {
+      "id": "neuromonics",
+      "fields": [
+        {
+          "path": [
+            "safetyLevel"
+          ],
+          "from": "strong",
+          "to": "limited"
+        },
+        {
+          "path": [
+            "safety"
+          ],
+          "from": "Benign.",
+          "to": "The risk is not well known: the trial abstracts we read, not the full papers, do not report side effects. Seven FDA reports name the Neuromonics device (FDA data to November 2026). Five describe worse tinnitus or sound sensitivity. One describes a battery that overheated, flamed and blistered a thumb. One describes a suicide attempt in 2007 by a patient who had stopped using the device; no link to it has been established. Such reports cannot prove a cause or show how often something happens. We did not review the other devices in this entry. If you feel hopeless or unsafe, call or text 988 (US) or your local emergency number. Source: FDA MAUDE reports (product code KLW)."
+        }
+      ],
+      "appendHistory": [
+        {
+          "date": "2026-12-03",
+          "change": "safety sentence corrected; safety evidence: strong → limited",
+          "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
+        }
+      ]
+    },
+    {
+      "id": "tavns",
+      "fields": [
+        {
+          "path": [
+            "safetyLevel"
+          ],
+          "from": "strong",
+          "to": "moderate"
+        },
+        {
+          "path": [
+            "safety"
+          ],
+          "from": "Generally well tolerated; local skin irritation; consumer devices vary in quality.",
+          "to": "Reported side effects include skin irritation, twitching and pressure where the electrode sits. In a tinnitus study of 50 people with no comparison group, one hospital stay for palpitations and one new problem in the heart's electrical signals (left bundle branch block) were reported. The researchers judged both unrelated to the treatment, and considered it safe for patients with no history of heart disease. We read only the abstract (PMID 24996510). If you have a heart condition, ask a doctor first. Consumer devices vary in quality."
+        }
+      ],
+      "appendHistory": [
+        {
+          "date": "2026-12-03",
+          "change": "safety sentence corrected; safety evidence: strong → moderate",
+          "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
         }
       ]
     }

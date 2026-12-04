@@ -2212,7 +2212,7 @@
     "subtypes": [
       "tonal tinnitus below ~8.5 kHz"
     ],
-    "safety": "Safe at comfortable volume.",
+    "safety": "Some users report side effects, but the trial that asked did not show that notched music caused them. There, 27 of 92 people (29%) reported some harm: 12 with notched music and 15 with the comparison music, not a significant difference. The most common was tinnitus that was louder all the time (5 people in each group). Nobody in the trial went without music, so it cannot show how often this would have happened anyway (PMID 26987755). Keep the volume comfortable, and stop if your tinnitus gets worse.",
     "bestSuitedFor": "Tonal tinnitus, patient people (months of daily listening)",
     "bestResult": "Modest loudness reduction in tonal tinnitus (Münster)",
     "limitations": [
@@ -2272,6 +2272,11 @@
         "date": "2026-10-19",
         "change": "Regulatory status label made precise (no worldwide \"unregulated\"/\"no regulator\" absolutes).",
         "reason": "Reviewer audit of 19 October 2026; sources re-read. Evidence score, tier and rank unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "safety sentence corrected; safety evidence: strong → moderate",
+        "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
       }
     ],
     "scoreRationale": "A plausible mechanism with mixed trials: 2/5.",
@@ -2286,7 +2291,7 @@
       "feature": "notched sound"
     },
     "replication": "conflicting",
-    "safetyLevel": "strong",
+    "safetyLevel": "moderate",
     "replicationNote": "Okamoto 2010 positive proof-of-concept vs later independent negative/negative-leaning RCTs (Atipas 2021, Stein 2016).",
     "independence": "primarily-independent"
   },
@@ -3257,7 +3262,7 @@
     "subtypes": [
       "chronic subjective tinnitus"
     ],
-    "safety": "Generally well tolerated; local skin irritation; consumer devices vary in quality.",
+    "safety": "Reported side effects include skin irritation, twitching and pressure where the electrode sits. In a tinnitus study of 50 people with no comparison group, one hospital stay for palpitations and one new problem in the heart's electrical signals (left bundle branch block) were reported. The researchers judged both unrelated to the treatment, and considered it safe for patients with no history of heart disease. We read only the abstract (PMID 24996510). If you have a heart condition, ask a doctor first. Consumer devices vary in quality.",
     "bestSuitedFor": "Research participation — consumer devices are unproven",
     "bestResult": "Pilot-level signals only",
     "limitations": [
@@ -3306,6 +3311,11 @@
         "date": "2026-09-04",
         "change": "replication: 'none' → 'limited-independent' (new 5-category independent-replication semantics); independence: 'primarily-independent' (new evidence-independence field)",
         "reason": "Research-quality audit: replication now means independent reproduction of positive findings (same-lab/sponsor repeats are 'same-group'; attempted-and-discordant is 'conflicting', never forced onto the positive scale); evidence independence made an explicit, visible dimension. Evidence scores unchanged by this relabeling."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "safety sentence corrected; safety evidence: strong → moderate",
+        "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
       }
     ],
     "scoreRationale": "Plausible mechanism, pilots only: 2/5 until a larger sham-controlled trial reports.",
@@ -3316,7 +3326,7 @@
       "general"
     ],
     "replication": "limited-independent",
-    "safetyLevel": "strong",
+    "safetyLevel": "moderate",
     "replicationNote": "Small pilots from different groups; pooled effect of low clinical relevance.",
     "independence": "primarily-independent"
   },
@@ -3858,7 +3868,7 @@
     "developer": "Multiple consumer vendors",
     "researchers": [],
     "subtypes": [],
-    "safety": "Low physical risk at consumer powers; financial risk is the issue.",
+    "safety": "The risk is not well known: a 2020 review found that only 4 of 11 trials mentioned side effects (PMID 33276501). In one trial of 45 people, one person given a 60-milliwatt ear laser had a sudden worsening of hearing after the third session. That does not show the laser caused it, and the abstract, the only part we read, does not say whether hearing came back (PMID 11981384). Home lasers may differ. If your hearing drops, stop and get medical help at once. Paying for something that has not been shown to work is another risk.",
     "bestSuitedFor": "Not supported",
     "bestResult": "Isolated small positive trials, not replicated in aggregate",
     "limitations": [
@@ -3904,6 +3914,11 @@
         "date": "2026-10-20",
         "change": "Guideline statement added to \"Latest developments\" (2024 VA/DoD, recommendation table and discussion).",
         "reason": "Guideline review of 19 October 2026. Text only: evidence score, tier, rank and levels unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "safety sentence corrected; safety evidence: strong → limited",
+        "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
       }
     ],
     "scoreRationale": "No significant benefit in the meta-analysis, with small samples leaving the question open, and marketing that outruns the evidence: Tier 5 on current evidence.",
@@ -3914,7 +3929,7 @@
       "general"
     ],
     "replication": "conflicting",
-    "safetyLevel": "strong",
+    "safetyLevel": "limited",
     "replicationNote": "Vendor-affiliated positive trials vs independent meta-analysis finding no benefit.",
     "independence": "mixed",
     "independenceNote": "Positive trials often vendor-affiliated; the null meta-analysis is independent."
@@ -4111,7 +4126,7 @@
     "developer": "Neuromonics Inc. (Paul Davis, Australia)",
     "researchers": [],
     "subtypes": [],
-    "safety": "Benign.",
+    "safety": "The risk is not well known: the trial abstracts we read, not the full papers, do not report side effects. Seven FDA reports name the Neuromonics device (FDA data to November 2026). Five describe worse tinnitus or sound sensitivity. One describes a battery that overheated, flamed and blistered a thumb. One describes a suicide attempt in 2007 by a patient who had stopped using the device; no link to it has been established. Such reports cannot prove a cause or show how often something happens. We did not review the other devices in this entry. If you feel hopeless or unsafe, call or text 988 (US) or your local emergency number. Source: FDA MAUDE reports (product code KLW).",
     "bestSuitedFor": "Nobody today — listed so nobody spends thousands on residual programs",
     "bestResult": "Company-sponsored trials only (~N=35, no adequate sham)",
     "limitations": [
@@ -4159,6 +4174,11 @@
         "date": "2026-09-04",
         "change": "Study records added: davis-2007-neuromonics.",
         "reason": "Audit-identified coverage gaps filled with verified extractions (see audit-improvement/acquisition-report.md). No score change from additions alone."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "safety sentence corrected; safety evidence: strong → limited",
+        "reason": "Safety wording review 2026-12-03, approved by the owner 2026-12-03: the earlier sentence was wrong or left out a reported harm; sources are named in the new text. The label says how strong the safety evidence is, not how risky the treatment is. No score, tier, rank or efficacy level changed."
       }
     ],
     "scoreRationale": "Weak sponsor-only evidence and a defunct delivery network: Tier 5.",
@@ -4169,7 +4189,7 @@
       "general"
     ],
     "replication": "same-group",
-    "safetyLevel": "strong",
+    "safetyLevel": "limited",
     "replicationNote": "All supporting evidence company-run (Davis et al.); no independent replication.",
     "independence": "primarily-sponsor"
   }
