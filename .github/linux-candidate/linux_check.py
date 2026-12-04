@@ -5,7 +5,7 @@ import json, os, shutil, stat, subprocess, sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-CANDIDATES = {"3": ("db67c5ede90da62de15fa8d18828661170378ab8", "35d4eb8c5fd029c9ab60508e6e6b0587b66df08e", 926)}   # Release 3 with the owner-approved records of 3 December
+CANDIDATES = {"4": ("db67c5ede90da62de15fa8d18828661170378ab8", "35d4eb8c5fd029c9ab60508e6e6b0587b66df08e", 926)}   # Release 3 with the owner-approved records of 3 December
 BASE = "6f87fbd22c9aa3fd0d613bf0d2068a0c09463950"
 HOLD = "lenire-neuromod"
 GROUPS = {"hold protections": {"1": ["test_hold_cycle", "test_hold_text", "test_listing_hold", "test_listing_paused", "test_trial_status_hold"],
