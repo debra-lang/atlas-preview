@@ -20,10 +20,14 @@ class Shipped(unittest.TestCase):
         self.assertTrue(set(allow) <= set(paused))
         self.assertEqual(sorted(i for i in paused if i.startswith("pubmed-")), allow)       # the pause list itself is unchanged: still all three, still paused
 
-    def test_the_ai_evaluation_switch_is_still_off(self):
+    def test_the_ai_evaluation_is_on_exactly_as_the_owner_approved(self):
+        """On only with these values: private results, most important first, nothing screened out, at most 75 records, $10 a run and $20 a month, money set aside first. Nothing published by it."""
         ev = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))
-        self.assertIs(ev["enabled"], False)
-        self.assertIs(ev.get("sourceVerifiedRelease"), False)
+        ev.pop("comment")
+        self.assertEqual(ev, {"enabled": True, "mode": "staged", "limitPerRun": 75, "promptCaching": False, "useBatch": False,
+                              "sourceVerifiedRelease": False, "sourceVerifiedReleaseMaxPerRun": 3,
+                              "triage": {"order": True, "catalogue": False, "shadow": False, "auditSample": 2},
+                              "budget": {"monthlyUSD": 20, "perRunUSD": 10, "requireReservation": True}, "enabledSince": "2026-12-15"})
 
 
 if __name__ == "__main__":

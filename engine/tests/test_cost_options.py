@@ -144,8 +144,7 @@ class Sandbox:
 
 class Shipped(unittest.TestCase):
     def test_both_options_are_off_in_the_shipped_settings(self):
-        s = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))
-        self.assertIs(s["enabled"], False)
+        s = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))     # the AI switch itself is pinned in test_activation_settings.py
         self.assertIs(s["promptCaching"], False)
         self.assertIs(s["useBatch"], False)
         self.assertEqual(s["mode"], "staged")

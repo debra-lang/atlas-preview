@@ -358,11 +358,9 @@ class PreflightTests(unittest.TestCase):
 
 
 class ProductionConfigTests(unittest.TestCase):
-    def test_evaluation_is_still_off_and_staged_by_default(self):
-        cfg = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))
-        self.assertIs(cfg["enabled"], False)
+    def test_evaluation_is_staged(self):
+        cfg = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))   # the switch and the limits are pinned in test_activation_settings.py
         self.assertEqual(cfg["mode"], "staged")
-        self.assertEqual(cfg["limitPerRun"], 10)
 
     def test_treatment_ratings_rankings_and_records_are_untouched_by_the_branch(self):
         import subprocess

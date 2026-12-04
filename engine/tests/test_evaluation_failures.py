@@ -112,20 +112,25 @@ class FailureModes(unittest.TestCase):
 
 
 class DeployedConfiguration(unittest.TestCase):
-    """The repository's own settings (evaluation OFF, four paused items) with a stub that counts EVERY API call."""
+    """The repository's own settings (four paused items) with a stub that counts EVERY API call. The switched-off case uses them with only the switch turned off."""
 
-    def run_repo_config(self):
+    def run_repo_config(self, repo=REPO):
         out = Path(tempfile.mkdtemp()) / "sim.json"
-        p = subprocess.run([sys.executable, str(SIM), str(REPO), "ok", str(out), "ok"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
+        p = subprocess.run([sys.executable, str(SIM), str(repo), "ok", str(out), "ok"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
                            env={**os.environ, "SIM_SETTINGS": "repo", "PYTHONIOENCODING": "utf-8"})
         self.assertEqual(p.returncode, 0, p.stdout[-500:] + p.stderr[-500:])
         return json.loads(out.read_text(encoding="utf-8"))
 
     def test_nothing_is_evaluated_published_or_lost_while_disabled(self):
+        """The owner can switch the AI off at any time: the repository's own settings with only the switch turned off."""
+        import shutil
+        sandbox = Path(tempfile.mkdtemp())
+        shutil.copytree(REPO / "data", sandbox / "data", ignore=shutil.ignore_patterns("*.enc")); shutil.copytree(ENGINE, sandbox / "engine")
+        (sandbox / "data" / "review-queue" / "held.json").write_text('{"items": []}', encoding="utf-8")
         cfg = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))
-        self.assertIs(cfg["enabled"], False)
-        self.assertEqual(cfg["limitPerRun"], 10)
-        r = self.run_repo_config()
+        cfg["enabled"] = False
+        (sandbox / "engine" / "eval_settings.json").write_text(json.dumps(cfg), encoding="utf-8")
+        r = self.run_repo_config(sandbox)
         for run in (r["run1"], r["run2"]):
             self.assertEqual(run["statusEvaluation"]["state"], "disabled")
             self.assertEqual(run["summary"]["totalApiCalls"], 0)                      # not even a preflight ping

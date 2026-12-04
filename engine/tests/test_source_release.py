@@ -219,7 +219,7 @@ def registry_record_text(body):
 class Shipped(unittest.TestCase):
     def test_the_path_ships_off_and_the_public_page_renders_the_note_as_escaped_text(self):
         s = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))
-        self.assertIs(s["sourceVerifiedRelease"], False); self.assertIs(s["enabled"], False); self.assertEqual(s["sourceVerifiedReleaseMaxPerRun"], 3)
+        self.assertIs(s["sourceVerifiedRelease"], False); self.assertEqual(s["mode"], "staged"); self.assertEqual(s["sourceVerifiedReleaseMaxPerRun"], 3)
         js = (REPO / "js" / "app.js").read_text(encoding="utf-8")
         self.assertIn("typeof it.reviewNote === 'string' && it.reviewNote ? `<div class=\"small muted review-note\">${esc(it.reviewNote)}</div>`", js)
 

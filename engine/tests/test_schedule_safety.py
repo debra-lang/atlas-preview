@@ -85,12 +85,13 @@ class LookbackCannotDuplicate(unittest.TestCase):
 
 
 class DeploymentTriggeredRun(unittest.TestCase):
-    """Deploying changes weekly.yml, which also triggers a run (push path). With evaluation off it must be free and publish no AI output."""
+    """Deploying changes weekly.yml, which also triggers a run (push path), unless the commit says [skip ci]. Such a run must publish no AI output: the AI is staged only, and its cost stays inside the per-run and monthly limits."""
     def test_workflow_triggers_and_the_secrets_it_can_reach(self):
         t = (REPO / ".github" / "workflows" / "weekly.yml").read_text(encoding="utf-8")
         self.assertIn('paths: [".github/workflows/weekly.yml"]', t)                     # the one push trigger: changes to this file only
         self.assertEqual(t.count("ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}"), 1)   # the key reaches exactly one step: the cycle
-        self.assertEqual(json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))["enabled"], False)
+        s = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))
+        self.assertTrue(s["enabled"] is False or (s["mode"] == "staged" and s["budget"]["perRunUSD"] <= 10 and s["budget"]["monthlyUSD"] <= 20 and s["budget"]["requireReservation"] is True))
 
     def test_two_runs_in_one_day_with_evaluation_off_cost_nothing_and_publish_nothing_from_the_ai(self):
         queue = [pubmed_item(90200001 + k) for k in range(4)]

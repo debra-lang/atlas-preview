@@ -129,7 +129,7 @@ class Ordering(unittest.TestCase):
         self.assertEqual(triage.load_settings({"triage": {"auditSample": "x"}})["auditSample"], 2)
         self.assertEqual(triage.load_settings(None), {"order": False, "catalogue": False, "shadow": False, "auditSample": 2})
         cfg = json.loads((ENGINE / "eval_settings.json").read_text(encoding="utf-8"))
-        self.assertEqual(any(triage.load_settings(cfg)[k] for k in ("order", "catalogue", "shadow")), False)      # shipped OFF
+        self.assertEqual(triage.load_settings(cfg), {"order": True, "catalogue": False, "shadow": False, "auditSample": 2})      # shipped: most important first, nothing screened out
         self.assertTrue(triage.load_settings({"triage": {"shadow": True}})["shadow"]); self.assertFalse(triage.load_settings({"triage": {"shadow": "yes"}})["shadow"])
 
     def test_audit_pick_is_deterministic_and_bounded(self):
