@@ -48,7 +48,7 @@ class Ceiling(unittest.TestCase):
             sb.run(sdk)
             self.assertEqual(sb.eq.MAX_OUTPUT_TOKENS, 8000)
             self.assertEqual([c["max_tokens"] for c in sdk.calls], [8000])
-            self.assertEqual(sdk.client_kwargs, [{"max_retries": 1, "timeout": 480.0}])      # the SDK default is 2 retries and no explicit timeout
+            self.assertEqual(sdk.client_kwargs, [{"max_retries": 0, "timeout": 480.0}])      # no hidden SDK retries: call_model() makes and charges its own single retry
         finally:
             sb.close()
 
@@ -212,7 +212,7 @@ class Attempts(unittest.TestCase):
 
     def test_a_rate_limit_or_a_key_problem_is_not_counted_against_the_item(self):
         RL = type("RateLimitError", (_Status,), {})
-        for exc in (lambda: RL(429, "slow down"), lambda: _Status(429, "slow down"), lambda: _Status(401, "invalid x-api-key"), lambda: _Status(400, "Your credit balance is too low to access the Anthropic API.")):
+        for exc, tries in ((lambda: RL(429, "slow down"), 2), (lambda: _Status(429, "slow down"), 2), (lambda: _Status(401, "invalid x-api-key"), 1), (lambda: _Status(400, "Your credit balance is too low to access the Anthropic API."), 1)):
             sb = Sandbox(SETTINGS, n_items=2)
             try:
                 def reply(kw, iid, n):
@@ -221,7 +221,9 @@ class Attempts(unittest.TestCase):
                 sdk.module = lambda sdk=sdk, RL=RL: self._module(sdk, RL)
                 sb.run(sdk)
                 self.assertEqual([i.get("evalAttempts") or 0 for i in sb.queue()["items"]], [0, 0])
-                self.assertEqual(len(sdk.calls), 1)                  # the run stops at once: no second doomed call
+                self.assertEqual(len(sdk.calls), tries)              # a rate limit gets one retry, a key or billing problem none; then the run stops
+                self.assertEqual(sb.eq.LAST_RUN["failedRequests"], tries)
+                self.assertAlmostEqual(sb.eq.LAST_RUN["costUSD"], sb.eq.LAST_RUN["failedChargeUSD"], places=3)
             finally:
                 sb.close()
 
@@ -243,6 +245,150 @@ class Attempts(unittest.TestCase):
             self.assertEqual(seen["attempts_on_disk"], 1)
         finally:
             sb.close()
+
+
+class EveryRequestCounts(unittest.TestCase):
+    """Retries and failed requests count toward the monthly budget, at their worst case."""
+    def worst(self, sb, sdk):
+        return sb.eq.worst_case_usd(len(_flat(sdk.calls[0]["messages"][0]["content"])))
+
+    def test_a_server_error_is_charged_and_retried_once_then_the_answer_is_charged_too(self):
+        sb = Sandbox(SETTINGS, n_items=1)
+        try:
+            def reply(kw, iid, n):
+                if n == 1:
+                    raise _Status(529, "overloaded")
+                return _msg(iid, _usage(1000, 500))
+            sdk = sdk_with(reply)
+            done, why = sb.run(sdk)
+            w = self.worst(sb, sdk)
+            self.assertEqual((done, why, len(sdk.calls)), (1, None, 2))
+            self.assertGreater(w, 0.2)                                             # the full 8,000-token ceiling is in it
+            self.assertAlmostEqual(sb.eq.LAST_RUN["failedChargeUSD"], w, places=3)
+            self.assertAlmostEqual(sb.eq.LAST_RUN["costUSD"], w + (1000 * 5 + 500 * 25) / 1e6, places=3)
+            self.assertEqual((sb.eq.LAST_RUN["failed"], sb.queue()["items"][0]["evalAttempts"]), (0, 1))
+        finally:
+            sb.close()
+
+    def test_a_timeout_is_charged_twice_and_the_run_stops(self):
+        sb = Sandbox(SETTINGS, n_items=2)
+        try:
+            Conn = type("APIConnectionError", (Exception,), {})
+
+            def reply(kw, iid, n):
+                raise Conn("timed out")
+            sdk = sdk_with(reply)
+            mod = sdk.module()
+            mod.APIConnectionError = Conn
+            sdk.module = lambda: mod
+            done, why = sb.run(sdk)
+            self.assertEqual((done, len(sdk.calls), sb.eq.LAST_RUN["failedRequests"]), (0, 2, 2))
+            self.assertAlmostEqual(sb.eq.LAST_RUN["costUSD"], 2 * self.worst(sb, sdk), places=2)
+            self.assertIn("evaluation error", why)
+        finally:
+            sb.close()
+
+    def test_no_retry_when_the_failed_try_already_used_the_budget(self):
+        probe = Sandbox(SETTINGS, n_items=1)
+        try:
+            sdk = sdk_with(priced(500)); probe.run(sdk); w = self.worst(probe, sdk)
+        finally:
+            probe.close()
+        sb = Sandbox({**SETTINGS, "budget": {"monthlyUSD": round(w * 1.5, 4)}}, n_items=2)
+        try:
+            def reply(kw, iid, n):
+                raise _Status(500, "boom")
+            sdk = sdk_with(reply)
+            sb.run(sdk)
+            self.assertEqual(len(sdk.calls), 1)                                    # no retry, and no second item: the month could not cover either
+            self.assertLessEqual(sb.eq.LAST_RUN["costUSD"], w * 1.5)
+            self.assertEqual(sb.eq.LAST_RUN["fatal"], "budget")
+        finally:
+            sb.close()
+
+    def test_a_storm_of_failures_can_never_pass_the_cap(self):
+        sb = Sandbox({**SETTINGS, "budget": {"monthlyUSD": 2.0}}, n_items=30)
+        try:
+            def reply(kw, iid, n):
+                raise _Status(503, "down")
+            sdk = sdk_with(reply)
+            sb.run(sdk, limit=30)
+            self.assertLessEqual(sb.eq.LAST_RUN["costUSD"], 2.0)
+            self.assertLess(len(sdk.calls), 10)
+        finally:
+            sb.close()
+
+    def test_an_answer_that_reports_no_usage_is_charged_at_its_worst_case(self):
+        sb = Sandbox(SETTINGS, n_items=1)
+        try:
+            sdk = sdk_with(lambda kw, iid, n: types.SimpleNamespace(content=_msg(iid).content, usage=None, stop_reason="end_turn"))
+            sb.run(sdk)
+            self.assertAlmostEqual(sb.eq.LAST_RUN["costUSD"], self.worst(sb, sdk), places=3)
+        finally:
+            sb.close()
+
+    def test_one_run_stops_at_its_own_share_and_that_is_not_a_failure(self):
+        sb = Sandbox({**SETTINGS, "budget": {"monthlyUSD": 20, "perRunUSD": 0.4}}, n_items=3)
+        try:
+            sdk = sdk_with(priced(8000))                                           # $0.205 an answer: the second call's worst case would pass 0.40
+            done, why = sb.run(sdk)
+            self.assertEqual((done, why, len(sdk.calls)), (1, None, 1))
+            self.assertEqual((sb.eq.LAST_RUN["fatal"], sb.eq.LAST_RUN["runShareUSD"]), (None, 0.4))
+        finally:
+            sb.close()
+
+    def test_a_wrong_run_share_tightens_and_never_loosens(self):
+        sb = Sandbox(SETTINGS, n_items=0)
+        try:
+            for b, want in (({"monthlyUSD": 20}, 20.0), ({"monthlyUSD": 20, "perRunUSD": 10}, 10.0), ({"monthlyUSD": 20, "perRunUSD": 500}, 20.0),
+                            ({"monthlyUSD": 20, "perRunUSD": "10"}, 10.0), ({"monthlyUSD": 20, "perRunUSD": 0}, 10.0), ({"monthlyUSD": 20, "perRunUSD": True}, 10.0), ({"monthlyUSD": 20, "perRunUSD": None}, 10.0)):
+                (sb.tmp / "engine" / "eval_settings.json").write_text(json.dumps({**SETTINGS, "budget": b}), encoding="utf-8")
+                self.assertEqual(sb.eq.load_run_share(sb.eq.load_budget()), want, b)
+        finally:
+            sb.close()
+
+    def test_failed_requests_reach_the_ledger_that_the_next_run_reads(self):
+        A = pubmed_item(910011, "A routine tinnitus trial A")
+        run = run_scenario({"queue": [A], "settings": {"enabled": True, "mode": "staged", "limitPerRun": 10}, "runs": [{}], "apiErrors": {"pubmed-910011": 529}})["runs"][0]
+        self.assertEqual(run["status"]["evaluation"]["failed"], 1)
+        line = run["ledger"]["runs"][-1]
+        self.assertEqual(line["failedRequests"], 2)
+        self.assertGreater(line["estimatedCostUSD"], 0.4)
+        self.assertEqual(run["status"]["evaluation"]["budget"]["spentUSD"], line["estimatedCostUSD"])
+
+
+class Backlog(unittest.TestCase):
+    def items(self):
+        return [pubmed_item(1, "Adverse events after a tinnitus device"), pubmed_item(2, "A routine trial", queuedSince="2026-11-01"), pubmed_item(3, "Another", listed={"on": "2026-12-02", "outcome": "listed"})]
+
+    def test_counts_ages_and_first_seen_dates(self):
+        import triage
+        xs = self.items()
+        b = triage.backlog(xs, "2027-01-15", enabled_since="2027-01-01", before=5)
+        self.assertEqual((b["waiting"], b["oldestDays"], b["oldestUnreadDays"], b["changeSinceLastRun"]), (3, 75, 14, -2))
+        self.assertEqual([x["queuedSince"] for x in xs], ["2027-01-15", "2026-11-01", "2026-12-02"])
+        self.assertGreaterEqual(b["priority"], 1)
+        again = triage.backlog(xs, "2027-02-01")
+        self.assertEqual(xs[0]["queuedSince"], "2027-01-15")                       # kept, never reset
+        self.assertNotIn("oldestUnreadDays", again)                                # AI off: waiting is not a failure to read
+        self.assertEqual(triage.backlog([], "2027-02-01")["oldestDays"], 0)
+
+    def test_health_is_red_before_anything_can_wait_for_ever(self):
+        h = Health().run_health
+        ok = {"waiting": 200, "priority": 60, "oldestDays": 90, "oldestPriorityDays": 90, "oldestUnreadDays": 31, "oldestPriorityUnreadDays": 31}
+        rc, out = h({"awaitingEvaluation": 200, "backlog": ok}); self.assertEqual(rc, 0, out); self.assertIn("Unread records: 200", out)
+        rc, out = h({"awaitingEvaluation": 200, "backlog": {**ok, "oldestPriorityUnreadDays": 46}}); self.assertEqual(rc, 1); self.assertIn("important record has waited", out)
+        rc, out = h({"awaitingEvaluation": 200, "backlog": {**ok, "oldestUnreadDays": 121}}); self.assertEqual(rc, 1); self.assertIn("Decide", out)
+        rc, out = h({"state": "idle", "awaitingEvaluation": 3, "backlog": {**ok, "waiting": 3}}); self.assertEqual(rc, 1); self.assertIn("none was read", out)
+        rc, out = h({"state": "disabled", "disabledSince": "2999-01-01", "awaitingEvaluation": 200, "backlog": {**ok, "oldestUnreadDays": 500}}); self.assertEqual(rc, 0, out)
+        rc, out = h({"backlog": {**ok, "changeSinceLastRun": 12}}); self.assertIn("+12 since the last run", out)
+
+    def test_the_cycle_counts_unread_records_and_leaves_held_ones_out(self):
+        A, B, P = pubmed_item(910021, "A routine tinnitus trial A"), pubmed_item(910022, "A routine tinnitus trial B"), pubmed_item(910023, "A paused trial")
+        run = run_scenario({"queue": [A, B, P], "settings": {"enabled": False}, "paused": [P["id"]], "runs": [{}]})["runs"][0]
+        b = run["status"]["evaluation"]["backlog"]
+        self.assertEqual(b["waiting"], run["status"]["evaluation"]["awaitingEvaluation"])
+        self.assertEqual((b["waiting"], run["status"]["evaluation"]["paused"]), (2, 1))
 
 
 class NearMiss(unittest.TestCase):

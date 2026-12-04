@@ -764,6 +764,10 @@ class Cycle:
                               "parseErrors": lr.get("parseErrors", 0), "failureKinds": lr.get("failureKinds", {}), "nearMisses": lr.get("nearMisses", 0), "maxOutputTokens": lr.get("maxOutputTokens", 0), "errorClasses": lr.get("errorClasses", {}), "fatal": lr.get("fatal"), "reason": lr.get("reason"),
                               "screenedWithoutAI": lr.get("screened", 0), "recordUnavailable": lr.get("recordUnavailable", 0),
                               "usage": {"inputTokens": lr.get("inputTokens", 0), "outputTokens": lr.get("outputTokens", 0), "estimatedCostUSD": lr.get("costUSD", 0.0), "model": evaluate_queue.MODEL}}
+                if lr.get("failedRequests"):
+                    evaluation["usage"].update({"failedRequests": lr["failedRequests"], "chargedForFailuresUSD": lr["failedChargeUSD"]})
+                if lr.get("runShareUSD"):
+                    evaluation["runShareUSD"] = lr["runShareUSD"]
                 if lr.get("batch"):   # only present when the useBatch option is on: submitted / pending / collected, with counts
                     evaluation["batch"] = lr["batch"]
                 if lr.get("batchCollected"):
@@ -779,6 +783,7 @@ class Cycle:
             ledger["runs"].append({"date": date.today().isoformat(), "model": evaluation["usage"].get("model"), "attempted": evaluation["attempted"], "inputTokens": evaluation["usage"]["inputTokens"],
                                    "outputTokens": evaluation["usage"]["outputTokens"], "estimatedCostUSD": evaluation["usage"]["estimatedCostUSD"],
                                    **({"cacheReadTokens": evaluation["usage"]["cacheReadTokens"], "cacheWriteTokens": evaluation["usage"]["cacheWriteTokens"]} if "cacheReadTokens" in evaluation["usage"] else {}),
+                                   **({k: evaluation["usage"][k] for k in ("failedRequests", "chargedForFailuresUSD") if k in evaluation["usage"]}),
                                    **({"batch": True} if evaluation.get("batchCollected") else {})})
             self.stage("engine/usage-ledger.json", ledger)
         ran = evaluation["usage"].get("estimatedCostUSD", 0.0) if (evaluation.get("usage") and evaluation.get("attempted")) else 0.0   # this run's cost is in the staged ledger but not on disk yet
@@ -832,6 +837,12 @@ class Cycle:
         waiting_on_sibling = {i for i in evaluate_queue.superseded_map(remaining) if i not in {x["id"] for x in remaining if x.get("topicHold")}}     # a marked entry is already counted as paused
         self.status["evaluation"]["awaitingEvaluation"] = len(remaining) - self.status.get("paused", 0) - len(waiting_on_sibling)
         self.status["evaluation"]["paused"] = self.status.get("paused", 0)
+        # how many records wait to be read, and for how long: engine/check_evaluation_health.py alerts before any of them can wait for ever. Records the owner holds or paused are not in this count
+        superseded_now = evaluate_queue.superseded_ids(remaining)
+        waiting = [i for i in remaining if not (i.get("evaluation") or i.get("notice") or i.get("topicHold") or i.get("languageHold") or i.get("id") in self.paused_ids or i.get("id") in superseded_now
+                                                or topic_holds.match_item(i, self.topic_hold_list, releases=self.hold_release_list))]
+        before = ((self.load("data/engine-status.json", {}) or {}).get("evaluation") or {}).get("backlog") or {}
+        self.status["evaluation"]["backlog"] = triage.backlog(waiting, date.today().isoformat(), enabled_since=(_settings or {}).get("enabledSince") if isinstance(_settings, dict) else None, before=before.get("waiting"))
         self.stage("data/review-queue/queue.json", queue)
         self.stage("data/review-queue/held.json", held)
         self.stage(staged_review.STAGED_REL, staged)   # always staged (even empty): the workflow encrypts it when it holds items and removes it otherwise

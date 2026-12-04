@@ -125,6 +125,8 @@ def build_digest(status, staged, held, ledger, today=None, budget_usd=10.0, rele
     problems += [str(x) for x in status.get("errors", []) if not str(x).startswith("AI evaluation")]
     if not status.get("lastSuccess"):
         problems.append("no successful run is recorded yet")
+    bl = ev.get("backlog") or {}
+    budget_usd = (ev.get("budget") or {}).get("monthlyUSD") or budget_usd      # the real cap, not the old default of 10
     auto = (status.get("rejectedDuplicates", 0) + status.get("rejectedIrrelevant", 0) + status.get("archived", 0) + notices.get("uncited", 0))
     month = today.strftime("%Y-%m")
     mtd = round(sum(r.get("estimatedCostUSD", 0) or 0 for r in ledger.get("runs", []) if str(r.get("date", "")).startswith(month)), 2)
@@ -136,12 +138,21 @@ def build_digest(status, staged, held, ledger, today=None, budget_usd=10.0, rele
     return {"date": today.isoformat(), "state": state, "discovered": status.get("newItems", 0), "screened": status.get("newItems", 0), "automatic": auto, "awaitingVerification": len(waiting),
             "needsYou": len(attention), "clinicalWaiting": clinical, "clinicalWaitingCount": len(clinical), "clinicalOldestDays": oldest, "onHold": status.get("paused", 0), "attention": attention, "waiting": waiting, "important": important, "problems": problems,
             "evaluation": {"state": ev.get("state"), "mode": ev.get("mode"), "attempted": ev.get("attempted", 0), "succeeded": ev.get("succeeded", 0), "failed": ev.get("failed", 0), "screenedWithoutAI": ev.get("screenedWithoutAI", 0)},
-            "costWeekUSD": round(usage.get("estimatedCostUSD", 0) or 0, 3), "costMonthToDateUSD": mtd, "budgetUSD": budget_usd, "lastScan": status.get("lastSuccess") or status.get("lastAttempt"),
+            "costWeekUSD": round(usage.get("estimatedCostUSD", 0) or 0, 3), "costMonthToDateUSD": mtd, "budgetUSD": budget_usd, "backlog": bl, "failedRequests": usage.get("failedRequests", 0), "lastScan": status.get("lastSuccess") or status.get("lastAttempt"),
             "notices": notices, "triage": status.get("triage") or {}, "catalogued": catalogued or [], "triageEvidence": evidence or {}, "notMeasuredYet": ["missed-research check against an independent query", "random audit of automatic decisions", "reviewer-vigilance test with seeded known-bad items"]}
 
 
 def _e(x):
     return html.escape(str(x if x is not None else ""))
+
+
+def backlog_html(d):
+    b = d.get("backlog") or {}
+    if not b:
+        return ""
+    change = b.get("changeSinceLastRun")
+    return (f"<p>Unread records: <b>{_e(b.get('waiting'))}</b>, of which {_e(b.get('priority'))} important. Oldest: {_e(b.get('oldestDays'))} days (important: {_e(b.get('oldestPriorityDays'))})."
+            + (f" Change since the last run: {change:+d}." if isinstance(change, int) else "") + (f" Failed requests charged to the budget: {_e(d['failedRequests'])}." if d.get("failedRequests") else "") + "</p>")
 
 
 def triage_html(d):
@@ -186,7 +197,7 @@ def render_html(d):
 {triage_html(d)}
 <h2>Cost and health</h2><ul><li>API cost this run: ${d['costWeekUSD']} (month to date ${d['costMonthToDateUSD']} of a ${d['budgetUSD']:.0f} budget); evaluations {ev['succeeded']}/{ev['attempted']} succeeded, {ev['failed']} failed; {ev['screenedWithoutAI']} handled without the AI.</li>
 <li>Correction/retraction notices: {d['notices'].get('cited', 0)} about cited studies, {d['notices'].get('uncited', 0)} archived, {d['notices'].get('unresolved', 0)} unresolved. Items on hold by you: {d['onHold']}.</li></ul>
-<h3>Problems</h3><ul>{prob}</ul><h3>Not measured yet</h3><ul>{''.join(f'<li>{_e(x)}</li>' for x in d['notMeasuredYet'])}</ul>
+{backlog_html(d)}<h3>Problems</h3><ul>{prob}</ul><h3>Not measured yet</h3><ul>{''.join(f'<li>{_e(x)}</li>' for x in d['notMeasuredYet'])}</ul>
 <p>Every number on this page is computed by code from the engine's own records.</p></body></html>"""
 
 

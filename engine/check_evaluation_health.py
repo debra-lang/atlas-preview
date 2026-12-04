@@ -2,13 +2,15 @@
 """Fail the CI job loudly when the weekly AI evaluation did not work. Run AFTER the cycle's results have been committed, so a red run can
 never cost scanned items (the cycle itself still exits 0 and commits). Reads data/engine-status.json only; changes nothing.
 
-Exit 1 when: evaluation state is 'failed' or 'blocked-gate'; or 'degraded' with at least half of the attempts failing; or the number of items
-awaiting evaluation is at least BACKLOG_LIMIT; or an error was recorded that is not on the NOT_RED list. Otherwise exit 0 (warnings are printed for milder problems).
+Exit 1 when: evaluation state is 'failed' or 'blocked-gate'; or 'degraded' with at least half of the attempts failing; or a record has waited
+too long to be read (PRIORITY_DAYS, ANY_DAYS, counted from the day the AI was switched on), or records wait and none was read; or an error was recorded that is not on the NOT_RED list. Otherwise exit 0 (warnings are printed for milder problems).
 """
 import json, os, sys
 from pathlib import Path
 
-BACKLOG_LIMIT = 25
+BACKLOG_LIMIT = 25       # used only for a status file without the 'backlog' block
+PRIORITY_DAYS = 45       # a possible safety, guideline, correction or top-tier record unread through three runs
+ANY_DAYS = 120           # any record at all: the backlog needs a decision, it may not simply grow
 MAX_DISABLED_DAYS = 45   # three missed runs on the 1st/15th schedule (was 21 days = three weekly runs)
 status = json.loads((Path(__file__).resolve().parent.parent / "data" / "engine-status.json").read_text(encoding="utf-8"))
 ev = status.get("evaluation")
@@ -47,6 +49,11 @@ elif others == 1:
 if ev.get("nearMisses"):
     warnings.append(f"{ev['nearMisses']} AI answer(s) used over 75 % of the output ceiling (largest {ev.get('maxOutputTokens')} tokens).")
 bud = ev.get("budget") or {}
+us = ev.get("usage") or {}
+if us.get("failedRequests"):
+    warnings.append(f"{us['failedRequests']} failed API request(s) were charged to the budget at their worst case (${us.get('chargedForFailuresUSD')}).")
+if ev.get("runShareUSD"):
+    warnings.append(f"This run used its share of the budget (${ev['runShareUSD']}); the rest of the queue waits for the next run.")
 if bud.get("fraction") is not None:
     if bud["fraction"] >= 1.0:
         problems.append(f"The monthly AI budget is used up: ${bud.get('spentUSD')} of ${bud.get('monthlyUSD')} estimated. Evaluation stays paused until next month or the budget is raised in eval_settings.json.")
@@ -69,7 +76,18 @@ for e in errors:
         warnings.append(e[:300])
 if sum("trial refresh" in e for e in errors) >= TRIAL_REFRESH_LIMIT:
     problems.append(f"{sum('trial refresh' in e for e in errors)} tracked trials could not be refreshed.")
-if awaiting >= BACKLOG_LIMIT:
+bl = ev.get("backlog") or {}
+if bl and state != "disabled":
+    if bl.get("oldestPriorityUnreadDays", 0) > PRIORITY_DAYS:
+        problems.append(f"An important record has waited {bl['oldestPriorityUnreadDays']} days to be read (limit {PRIORITY_DAYS}); {bl.get('priority')} important record(s) wait.")
+    if bl.get("oldestUnreadDays", 0) > ANY_DAYS:
+        problems.append(f"A record has waited {bl['oldestUnreadDays']} days to be read (limit {ANY_DAYS}); {bl.get('waiting')} wait in all. Decide: read more per run, or close the least important ones openly.")
+    if bl.get("waiting") and state == "idle":
+        problems.append(f"The AI evaluation is on and {bl['waiting']} record(s) wait, but none was read.")
+if bl:
+    change = bl.get("changeSinceLastRun")
+    warnings.append(f"Unread records: {bl.get('waiting')} ({bl.get('priority')} important), oldest {bl.get('oldestDays')} days" + (f", {change:+d} since the last run" if isinstance(change, int) else "") + ".")
+elif awaiting >= BACKLOG_LIMIT:
     problems.append(f"{awaiting} item(s) are awaiting evaluation (limit {BACKLOG_LIMIT}).")
 elif awaiting:
     warnings.append(f"{awaiting} item(s) awaiting evaluation.")

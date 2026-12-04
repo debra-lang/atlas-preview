@@ -114,6 +114,7 @@ class Sandbox:
         spec = importlib.util.spec_from_file_location("evaluate_queue_cost_sandbox", self.tmp / "engine" / "evaluate_queue.py")
         self.eq = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.eq)
+        self.eq.RETRY_WAIT_S = {k: 0 for k in self.eq.RETRY_WAIT_S}      # tests never really wait
         self.record_suffix = ""
 
         def fake_fetch(item):

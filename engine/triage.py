@@ -16,6 +16,7 @@ candidates is evaluated anyway every run, so the rule's miss rate is measured in
 Facts stored on a queue item are derived values only (counts, flags, treatment ids), never PubMed text: the queue file is public."""
 import hashlib, json, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
@@ -154,6 +155,29 @@ def order(items):
     """Stable order for the per-run limit: possible safety, guideline and correction records first, then lowest tier first, then the OLDEST first within a tier (queue position 0 is the newest), so nothing starves behind a stream of newer records."""
     idx = {id(it): i for i, it in enumerate(items)}
     return sorted(items, key=lambda it: (0 if reads_first(it) else 1, classify(it)["tier"], -idx[id(it)]))
+
+
+def backlog(items, today, enabled_since=None, before=None):
+    """Counts and ages (days) of records that wait to be read, for the status file and the health check. Each record gets 'queuedSince' once (its listing date, or today) and keeps it.
+    'priority' = possible safety, guideline and correction records plus tiers 0 and 1. The *UnreadDays count only from the day the AI was switched on: waiting while it is off is not a failure to read."""
+    def days(d, since=None):
+        try:
+            a = date.fromisoformat(str(d)[:10])
+            return max(0, (date.fromisoformat(today) - max(a, date.fromisoformat(str(since)[:10]) if since else a)).days)
+        except ValueError:
+            return 0
+    for it in items:
+        if not it.get("queuedSince"):
+            listed = it.get("listed") if isinstance(it.get("listed"), dict) else {}
+            it["queuedSince"] = listed.get("on") or today
+    top = [it for it in items if reads_first(it) or classify(it)["tier"] <= 1]
+    most = lambda xs, since=None: max((days(i["queuedSince"], since) for i in xs), default=0)
+    out = {"waiting": len(items), "priority": len(top), "oldestDays": most(items), "oldestPriorityDays": most(top)}
+    if enabled_since:
+        out.update({"oldestUnreadDays": most(items, enabled_since), "oldestPriorityUnreadDays": most(top, enabled_since)})
+    if isinstance(before, int) and not isinstance(before, bool):
+        out["changeSinceLastRun"] = len(items) - before
+    return out
 
 
 def audit_pick(candidates, k, salt):

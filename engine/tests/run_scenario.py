@@ -116,6 +116,8 @@ class _Msgs:
         iid = meta["id"]
         CALLS[iid] = CALLS.get(iid, 0) + 1
         PROMPTS[iid] = {"meta": meta, "recordHead": m.group(2)[:400], "comparisonTypeLine": next((l for l in prompt.splitlines() if '"comparisonType"' in l), "")}
+        if iid in SPEC.get("apiErrors", {}):          # {item id: HTTP status}: every request for this item fails
+            raise APIStatusError(SPEC["apiErrors"][iid], "simulated")
         raw = SPEC.get("rawAnswers", {}).get(iid)     # {text, stopReason, outputTokens}: a model answer served as-is (for example cut off at the output limit)
         if raw:
             return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text=raw["text"])] if raw["text"] else [],
@@ -176,6 +178,7 @@ def fake_fetch(item):
 
 
 evaluate_queue.fetch_context = fake_fetch
+evaluate_queue.RETRY_WAIT_S = {k: 0 for k in evaluate_queue.RETRY_WAIT_S}      # tests never really wait
 
 RATING_FIELDS = ("tier", "evidenceScore", "confidence", "replication", "independence", "safetyLevel", "category", "subtypeTags", "regulatory", "replicationNote", "scoreRationale")
 

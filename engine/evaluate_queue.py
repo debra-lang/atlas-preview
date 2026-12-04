@@ -110,7 +110,8 @@ MAX_OUTPUT_TOKENS = 8000   # per-answer ceiling; adaptive-thinking tokens count 
                            # Was 4,000 until 23 Oct 2026 (1 of 18 pilot answers hit it). Raise once to 16,000 only on the evidence in docs: a truncation at this ceiling, or two answers over NEAR_MISS_FRACTION of it within three cycles.
 NEAR_MISS_FRACTION = 0.75  # an answer using more than this share of the ceiling is counted as a near miss (an early warning, shown in the run summary)
 # ---- Cost controls (all enforced in code, before any paid call) ----
-CLIENT_MAX_RETRIES = 1     # SDK-level retries per request (the SDK default is 2). Our own loops never retry a request.
+CLIENT_MAX_RETRIES = 0     # no hidden SDK retries: the SDK would not report what a lost first try cost. call_model() makes at most one retry itself, and every try counts toward the budget.
+RETRY_WAIT_S = {"rate_limit": 60, "server": 10, "connection": 10}   # the only failures worth one retry; anything else is not retried
 CLIENT_TIMEOUT_S = 480.0   # one request must finish within this; explicit, so a hung connection cannot hold a cycle
 MAX_ITEM_ATTEMPTS = 2      # paid attempts on one item that end in an API error; then the item is given up (listed without AI), never retried forever
 DEFAULT_MONTHLY_BUDGET_USD = 20.0   # used when eval_settings.json has no valid budget.monthlyUSD; there is no way to switch the cap off
@@ -181,6 +182,20 @@ def worst_case_usd(prompt_chars):
     """Upper bound for one call: the whole prompt at 3 characters per token (English runs about 4) plus the full output ceiling, at the model's list prices."""
     pin, pout = PRICES.get(MODEL, PRICES["claude-opus-5"])
     return (prompt_chars / 3.0 * pin + MAX_OUTPUT_TOKENS * pout) / 1e6
+
+
+def load_run_share(monthly):
+    """The most one run may spend (USD): budget.perRunUSD. Absent = no share of its own, only the monthly cap. Present but not a sensible number = half the month, so a typo can never loosen it. Never above the monthly cap."""
+    try:
+        b = state_files.read(ROOT / "engine" / "eval_settings.json").get("budget", {})
+    except Exception:
+        return monthly
+    if not isinstance(b, dict) or "perRunUSD" not in b:
+        return monthly
+    v = b["perRunUSD"]
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not (0 < v <= 10000):
+        return monthly / 2
+    return min(float(v), monthly)
 
 
 def budget_status(extra=0.0, today=None):
@@ -283,7 +298,8 @@ def preflight(client, anthropic):
     """One 1-token request before any real work. Returns None when usable, or (class, short message) for a fatal credential/billing/permission
     problem. Non-fatal problems (rate limit, 5xx, network) return None so the normal per-item handling applies. Never logs the key."""
     try:
-        client.messages.create(model=MODEL, max_tokens=1, messages=[{"role": "user", "content": "ping"}])
+        r = client.messages.create(model=MODEL, max_tokens=1, messages=[{"role": "user", "content": "ping"}])
+        _account(getattr(r, "usage", None))
         return None
     except anthropic.APIStatusError as e:
         cls = classify_error(e)
@@ -381,9 +397,40 @@ def superseded_ids(items):
     return set(superseded_map(items))
 
 
-def _account(usage, batch=False):
-    """Add one response's tokens and estimated cost to LAST_RUN (cache reads/writes and the batch discount are priced by usage_cost)."""
+def _charge_failure(worst):
+    """A request that failed is charged at its worst case: we cannot see whether it was billed, so the budget assumes it was."""
+    LAST_RUN["failedRequests"] = LAST_RUN.get("failedRequests", 0) + 1
+    LAST_RUN["failedChargeUSD"] = round(LAST_RUN.get("failedChargeUSD", 0.0) + worst, 4)
+    LAST_RUN["costUSD"] = round(LAST_RUN["costUSD"] + worst, 4)
+
+
+def _failure_kind(e, anthropic):
+    if isinstance(e, anthropic.APIStatusError):
+        return classify_error(e)
+    conn = getattr(anthropic, "APIConnectionError", None)      # a timeout is one of these too
+    return "connection" if isinstance(conn, type) and isinstance(e, conn) else "exception"
+
+
+def call_model(client, anthropic, request, worst, over):
+    """One paid request, with at most one retry after a rate limit, a server error or a lost connection. Every failed try is charged (see _charge_failure), and the retry is made only if the budget
+    still covers it (`over()` is the same check as before any call). The last error is raised for the caller's normal handling."""
+    for attempt in (0, 1):
+        try:
+            return client.messages.create(**request)
+        except Exception as e:
+            _charge_failure(worst)
+            wait = RETRY_WAIT_S.get(_failure_kind(e, anthropic))
+            if attempt or wait is None or over():
+                raise
+            print(f"  {_failure_kind(e, anthropic)} error; one retry in {wait} s (both tries count toward the budget).", flush=True)
+            time.sleep(wait)
+
+
+def _account(usage, batch=False, worst=0.0):
+    """Add one response's tokens and estimated cost to LAST_RUN (cache reads/writes and the batch discount are priced by usage_cost). An answer that reports no usage is charged at `worst`, never at nothing."""
     tin, tout, usd = usage_cost(MODEL, usage, batch)
+    if not tout and worst:
+        usd = max(usd, worst)
     LAST_RUN["inputTokens"] += tin
     LAST_RUN["outputTokens"] += tout
     LAST_RUN["cacheReadTokens"] += (getattr(usage, "cache_read_input_tokens", 0) or 0) if usage is not None else 0
@@ -661,9 +708,15 @@ def main(limit=None):
         _record(fatal="budget", preflight="ok", reason=msg, screened=LAST_RUN.get("screened", 0))
         return 0, msg
 
+    share = load_run_share(monthly)
+
     def over_budget(prompt_chars, extra=0.0):
         """True when this call's worst case would take the month past the budget (spend so far + this run so far + calls already planned + this call)."""
         return spent0 + LAST_RUN["costUSD"] + extra + worst_case_usd(prompt_chars) > monthly
+
+    def over_share(prompt_chars):
+        """True when this call's worst case would take THIS RUN past its own share, so one run can never use up the month (budget.perRunUSD)."""
+        return LAST_RUN["costUSD"] + worst_case_usd(prompt_chars) > share
 
     def prepare(it):
         """The free screens that run BEFORE any paid call, then the prompt. None = the item is not sent (screened out, or its record is unavailable; it stays queued)."""
@@ -769,16 +822,18 @@ def main(limit=None):
             LAST_RUN["reason"] = f"monthly evaluation budget would be exceeded (${monthly:.2f}); stopped after {done} item(s), the rest stay queued"
             print("  " + LAST_RUN["reason"], file=sys.stderr)
             break
+        if over_share(len(prefix) + len(suffix)):      # a normal stop, not a failure: the rest of the queue waits for the next run
+            LAST_RUN["runShareUSD"] = share
+            print(f"  this run's share (${share:.2f}) is used; stopped after {done} item(s), the rest stay queued.", flush=True)
+            break
         LAST_RUN["attempted"] += 1
         it["evalAttempts"] = (it.get("evalAttempts") or 0) + 1
         QUEUE.write_text(json.dumps(queue, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")   # the attempt is on record even if this process dies mid-call
         try:
-            response = client.messages.create(
-                model=MODEL,
-                max_tokens=MAX_OUTPUT_TOKENS,
-                thinking={"type": "adaptive"},
-                messages=[{"role": "user", "content": request_content(prefix, suffix, caching)}],
-            )
+            chars = len(prefix) + len(suffix)
+            response = call_model(client, anthropic, {"model": MODEL, "max_tokens": MAX_OUTPUT_TOKENS, "thinking": {"type": "adaptive"},
+                                                      "messages": [{"role": "user", "content": request_content(prefix, suffix, caching)}]},
+                                  worst_case_usd(chars), lambda: over_budget(chars) or over_share(chars))
         except anthropic.RateLimitError:
             it["evalAttempts"] -= 1          # a rate limit is not the item's fault
             QUEUE.write_text(json.dumps(queue, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
@@ -810,7 +865,7 @@ def main(limit=None):
             LAST_RUN["reason"] = f"evaluation error: {e}"
             return done, f"evaluation error: {e}"
 
-        _account(getattr(response, "usage", None))
+        _account(getattr(response, "usage", None), worst=worst_case_usd(len(prefix) + len(suffix)))
         text = next((b.text for b in response.content if b.type == "text"), "")
         _finish_item(it, text, context, meta, item_meta, treatments, known_words, {"promptCaching": True} if caching else None,
                      stop_reason=getattr(response, "stop_reason", None), output_tokens=getattr(getattr(response, "usage", None), "output_tokens", None))
