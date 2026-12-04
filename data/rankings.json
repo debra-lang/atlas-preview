@@ -183,7 +183,7 @@
         "replication": "Extensively replicated for the short-term effect; that is exactly why it earns the slot.",
         "loudness": "None — loudness/psychoacoustic effects inconsistent.",
         "distress": "Limited — real but small and possibly transient.",
-        "availability": "Off-label at some centers; research settings; AAO-HNSF recommends against routine use.",
+        "availability": "Off-label at some centers; research settings; AAO-HNSF recommends against it (2026 update).",
         "uncertainty": "Whether navigated/personalized targeting (trials now recruiting) fixes the durability problem."
       },
       "couldChange": "A navigated-rTMS trial with durable 6-month benefit would move it up; another null durability meta would drop it out.",
@@ -356,6 +356,22 @@
     {
       "date": "2026-10-27",
       "note": "Editorial correction (held review 2026-10-27, owner-approved): the hearing-aid loudness line now separates self-rated from tone-matched loudness and makes no comparison claim. NO rank, order, or stability changes.",
+      "top": [
+        "cbt",
+        "lenire",
+        "shore-bimodal",
+        "digital-cbt",
+        "cochlear-implants",
+        "hearing-aids",
+        "cbt-i",
+        "act",
+        "mbct",
+        "rtms"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "note": "Editorial correction (Guideline review 2026-12-03, owner-approved): rTMS availability line cites the 2026 AAO-HNSF update. NO rank, order, or stability changes.",
       "top": [
         "cbt",
         "lenire",

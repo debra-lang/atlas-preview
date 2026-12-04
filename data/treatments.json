@@ -287,7 +287,7 @@
     },
     "regulatory": {
       "status": "FDA De Novo authorized",
-      "detail": "De Novo DEN210033 granted March 6, 2023 — the only device in FDA's bimodal tinnitus-treatment classification (21 CFR 874.3410, product code QVN). Precision matters: dozens of tinnitus MASKERS (Neuromonics, Levo, Widex Zen, SilentCloud…) hold 510(k) clearances under the separate masker regulation 874.3400, so 'only FDA-authorized tinnitus device' would be wrong. This is also not a PMA 'approval' — company marketing that says 'FDA approved' overstates the pathway. Also CE-marked in Europe.",
+      "detail": "De Novo DEN210033 granted March 6, 2023 — the only device in FDA's bimodal tinnitus-treatment classification (21 CFR 874.3410, product code QVN). Precision matters: dozens of tinnitus MASKERS (Neuromonics, Levo, Widex Zen, SilentCloud…) hold 510(k) clearances under the separate masker regulation 874.3400, so 'only FDA-authorized tinnitus device' would be wrong. This is also not a PMA 'approval' — company marketing that says 'FDA approved' overstates the pathway. Also CE-marked in Europe. The 2026 AAO-HNSF guideline update says clinicians may offer bimodal neuromodulation to people with persistent, bothersome tinnitus (key action statement 14B, an option, not a recommendation; it names no product).",
       "sourceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN210033"
     },
     "availability": {
@@ -306,14 +306,15 @@
     "subtypes": [
       "chronic subjective tinnitus, moderate or worse severity (best-supported group)"
     ],
-    "safety": "96.8% of device-related adverse events in the pivotal trial were mild; no serious device-related events.",
+    "safety": "Three company-run studies (629 people) found no serious harm judged to be caused by Lenire. But louder or more bothersome tinnitus was common: 52 of 326 people (16%) in one study and 71 of 191 (37%) in another. Many cases were mild or went away, but not all had by the study's end, and nobody knows how often worsening lasts. No study had an untreated group, so nobody can say how much of this Lenire caused. Two studies checked people a year later: 272 of 517 (53%) came back. The third did not check after treatment ended. Nine US safety reports exist (FDA data to November 2026): most describe worse tinnitus, some of it lasting. One reports a death; no causal link to the device has been established. Such reports cannot prove a cause or show how often something happens. If your tinnitus worsens, contact the clinic that fitted the device. If you feel hopeless or unsafe, call or text 988 (US) or your local emergency number. Ask first about implants, epilepsy, pregnancy or piercings. Sources: TENT-A1 (PMID 33028707), TENT-A2 (PMID 35773272), TENT-A3 (PMID 39160146), FDA MAUDE reports (product code QVN).",
     "bestSuitedFor": "Moderate-to-severe tinnitus (THI ≥ 38) — the subgroup where bimodal beat sound-only",
     "bestResult": "TENT-A3 severe subgroup: 58.6% vs 43.2% responders (p=0.022); TENT-A2 within-arm THI −18.5 at end of treatment; real-world mean THI −23.8 at 12 weeks (uncontrolled, 66/104 analyzed)",
     "limitations": [
       "No trial has ever included a sham/no-treatment arm — within-arm improvements can't be separated from placebo/natural course",
       "TENT-A3's full-cohort primary endpoint was NOT achieved; the authorization rests on the severe subgroup",
       "Every study is manufacturer-funded or manufacturer-linked",
-      "Expensive and rarely covered by insurance"
+      "Expensive and rarely covered by insurance",
+      "Worsening tinnitus is the most common side effect, and nobody knows how often it lasts"
     ],
     "conflicts": "All trials funded by Neuromod; key author Hubert Lim is Neuromod's CSO with a financial interest.",
     "studies": [
@@ -372,6 +373,11 @@
         "date": "2026-09-04",
         "change": "replication: 'limited' → 'same-group' (new 5-category independent-replication semantics); independence: 'primarily-sponsor' (new evidence-independence field)",
         "reason": "Research-quality audit: replication now means independent reproduction of positive findings (same-lab/sponsor repeats are 'same-group'; attempted-and-discordant is 'conflicting', never forced onto the positive scale); evidence independence made an explicit, visible dimension. Evidence scores unchanged by this relabeling."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "safetyLevel, safety, limitations, regulatory.detail updated",
+        "reason": "Lenire safety review 2026-12-03, approved by the owner 2026-12-03: TENT-A1, TENT-A2 and TENT-A3 safety sections, FDA De Novo summary DEN210033, all 9 FDA MAUDE reports, and PMID 42992588 (abstract only). Safety evidence 'strong' -> 'moderate' (strength of the safety evidence, stated separately from the risk). No score, tier, rank or efficacy level changed. The general Lenire topic hold is unchanged."
       }
     ],
     "scoreRationale": "Three large trials, regulatory authorization and real-world consistency earn 3/5 — capped there because no sham-controlled arm exists, the pivotal full-cohort endpoint was missed (severe-subgroup benefit only), and there is no independent replication.",
@@ -382,7 +388,7 @@
       "general"
     ],
     "replication": "same-group",
-    "safetyLevel": "strong",
+    "safetyLevel": "moderate",
     "replicationNote": "TENT-A1/A2/A3 and the real-world cohort are all sponsor-run (Neuromod); no independent replication.",
     "independence": "primarily-sponsor",
     "independenceNote": "Every efficacy trial to date was funded and run by Neuromod Devices; a key author is Neuromod's CSO."
@@ -667,7 +673,7 @@
     },
     "regulatory": {
       "status": "FDA regulated (hearing aids); OTC category exists",
-      "detail": "Regulated as hearing devices, not tinnitus treatments. AAO-HNSF 2014 guideline strength: 'Recommendation' (the middle tier — same as CBT; sound therapy gets only 'Option'). Since Sept 2024, Apple's AirPods Pro Hearing Aid Feature holds its own FDA De Novo authorization as OTC hearing-aid software — a $249 route to amplification for mild-moderate loss (no tinnitus-specific RCT of it exists).",
+      "detail": "Regulated as hearing devices, not tinnitus treatments. AAO-HNSF guideline strength: 'Recommendation' in 2014 and in the 2026 update (key action statement 8, now for people with hearing difficulties), the same as CBT; sound therapy gets only 'Option'. Since Sept 2024, Apple's AirPods Pro Hearing Aid Feature holds its own FDA De Novo authorization as OTC hearing-aid software — a $249 route to amplification for mild-moderate loss (no tinnitus-specific RCT of it exists).",
       "sourceUrl": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/tinnitus/"
     },
     "availability": {
@@ -772,6 +778,11 @@
         "date": "2026-10-27",
         "change": "loudness.summary corrected: separates UNITI's self-rated loudness reduction from unchanged tone-matched loudness; no claim of superiority over other treatments (wording only)",
         "reason": "Held review 2026-10-27 (classification-review-hearing-aids-loudness-level-2026-10-27), approved by the owner 27 Oct 2026: the earlier wording said UNITI's hearing-aid arm showed no loudness change, which is true only of tone-matched loudness (Schiele 2025); self-rated loudness fell 1.4 points (Schoisswohl 2025, Nat Commun). UNITI reports no statistical loudness comparison between treatments (supplement Table S17). Loudness level 'Limited', score, tier and rank unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "regulatory.detail updated to cite the 2026 guideline (wording only)",
+        "reason": "Guideline review 2026-12-03, approved by the owner 2026-12-03: the 2026 AAO-HNSF tinnitus guideline update (executive summary abstract, PMID 42861486) cited beside 2014. No score, tier, level, rank or safety rating changed."
       }
     ],
     "scoreRationale": "Guideline recommendation and the UNITI head-to-head result earn 3/5; a trial isolating the tinnitus effect from the hearing benefit would settle it. Amplification-SPECIFIC randomized evidence is thin: Cochrane CD010151 found one RCT (N=91) and concluded there is no evidence to support or refute hearing aids as a routine tinnitus intervention; the rating rests on guideline consensus (all three major guidelines recommend aids with hearing loss), UNITI results and observational data.",
@@ -1418,7 +1429,7 @@
     },
     "regulatory": {
       "status": "Guideline 'option'; some tinnitus maskers are FDA-cleared, other consumer sound products are not specifically authorized for tinnitus",
-      "detail": "AAO-HNSF 2014 lists sound therapy as an option (benefit/harm balance, medium-quality evidence).",
+      "detail": "The AAO-HNSF guideline lists sound therapy as an option: in 2014 (benefit/harm balance, medium-quality evidence), and in the 2026 update clinicians may recommend sound enrichment (key action statement 10, an option).",
       "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/30589445/"
     },
     "availability": {
@@ -1514,6 +1525,11 @@
         "date": "2026-10-19",
         "change": "Regulatory status label made precise (no worldwide \"unregulated\"/\"no regulator\" absolutes).",
         "reason": "Reviewer audit of 19 October 2026; sources re-read. Evidence score, tier and rank unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "regulatory.detail updated to cite the 2026 guideline (wording only)",
+        "reason": "Guideline review 2026-12-03, approved by the owner 2026-12-03: the 2026 AAO-HNSF tinnitus guideline update (executive summary abstract, PMID 42861486) cited beside 2014. No score, tier, level, rank or safety rating changed."
       }
     ],
     "scoreRationale": "Score 2/5 CONFIRMED after formal re-evaluation of the MOST trial (N=440, the largest double-blind sound-therapy RCT, eClinicalMedicine 2025): all four active sound arms improved similarly; the customized (DFCRS) arm beat unmodified music by only ~4 THI points (statistically significant, clinically small, no multiplicity adjustment) and the trial has no no-sound arm, so placebo effects cannot be excluded — the authors say so themselves. This is consistent with Cochrane 2018 (no strong evidence) and the guideline split (AAO-HNSF: option; NICE/EU: research-only; German S3: against sound generators). A large trial does not raise a rating by size alone; what it shows is modest, possibly non-specific benefit.",
@@ -1645,7 +1661,7 @@
     },
     "regulatory": {
       "status": "Investigational for tinnitus (off-label)",
-      "detail": "No TMS system carries a tinnitus indication; AAO-HNSF 2014 recommends against routine TMS for tinnitus.",
+      "detail": "No TMS system carries a tinnitus indication. The AAO-HNSF guideline advises against it: in 2014 against routine use, and in the 2026 update clinicians should not recommend rTMS for persistent, bothersome tinnitus (key action statement 14A, a recommendation against).",
       "sourceUrl": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2025.1579846/full"
     },
     "availability": {
@@ -1669,7 +1685,7 @@
     "limitations": [
       "6-month durability disputed between meta-analyses; the 6-month estimates are small and uncertain",
       "Huge protocol heterogeneity",
-      "Guideline recommends against routine use"
+      "The AAO-HNSF guideline recommends against it (2026 update)"
     ],
     "conflicts": "",
     "studies": [
@@ -1734,9 +1750,14 @@
         "date": "2026-10-19",
         "change": "Wording corrected: the short-term pooled estimates (−11.5 and −11.0 THI) are not at or below the ~7-point figure; denominators and the 6-month disagreement stated. Score (2/5) is unchanged and flagged for owner review.",
         "reason": "Reviewer audit of 19 October 2026; sources re-read. Evidence score, tier and rank unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "regulatory.detail, limitations.2, scoreRationale updated to cite the 2026 guideline (wording only)",
+        "reason": "Guideline review 2026-12-03, approved by the owner 2026-12-03: the 2026 AAO-HNSF tinnitus guideline update (executive summary abstract, PMID 42861486) cited beside 2014. No score, tier, level, rank or safety rating changed."
       }
     ],
-    "scoreRationale": "Many RCTs with short-term benefit over sham, but disputed durability, heterogeneous protocols and guideline advice against routine use: 2/5.",
+    "scoreRationale": "Many RCTs with short-term benefit over sham, but disputed durability, heterogeneous protocols and guideline advice against it (AAO-HNSF 2014 and 2026): 2/5.",
     "lastReviewed": "2026-09-04",
     "evidenceThrough": "2026-09-04",
     "confidence": "high",
@@ -2477,7 +2498,7 @@
     },
     "regulatory": {
       "status": "Off-label (steroids); investigational (others)",
-      "detail": "AAO-HNSF 2014 recommends against routine intratympanic drugs for tinnitus.",
+      "detail": "The AAO-HNSF guideline recommends against routinely using intratympanic medications to treat persistent, bothersome tinnitus (2014; reaffirmed in the 2026 update, key action statement 12, a recommendation against).",
       "sourceUrl": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10620247/"
     },
     "availability": {
@@ -2576,6 +2597,11 @@
         "date": "2026-10-20",
         "change": "Guideline statements added to \"Latest developments\" (2026 AAO-HNSF update, abstract only; 2024 VA/DoD, recommendation table and discussion).",
         "reason": "Guideline review of 19 October 2026. Text only: evidence score, tier, rank and levels unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "regulatory.detail updated to cite the 2026 guideline (wording only)",
+        "reason": "Guideline review 2026-12-03, approved by the owner 2026-12-03: the 2026 AAO-HNSF tinnitus guideline update (executive summary abstract, PMID 42861486) cited beside 2014. No score, tier, level, rank or safety rating changed."
       }
     ],
     "scoreRationale": "The best-controlled data in the field are negative: 1/5, Tier 5.",
@@ -2624,7 +2650,7 @@
     },
     "regulatory": {
       "status": "No FDA-approved drug for tinnitus (use is off-label)",
-      "detail": "AAO-HNSF 2014 recommends against routine antidepressants, anticonvulsants, anxiolytics and intratympanic drugs for tinnitus. A few drugs are licensed for tinnitus in other countries (Stomin A in Japan; caroverine in India, approved 2006), but the evidence that they work is limited or inconsistent.",
+      "detail": "The AAO-HNSF guideline recommends against routinely using antidepressants, anticonvulsants, anxiolytics or intratympanic medications to treat persistent, bothersome tinnitus (2014; reaffirmed in the 2026 update, key action statement 12, a recommendation against). This concerns tinnitus itself, not treating depression or anxiety. A few drugs are licensed for tinnitus in other countries (Stomin A in Japan; caroverine in India, approved 2006), but the evidence that they work is limited or inconsistent.",
       "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121590/"
     },
     "availability": {
@@ -2737,6 +2763,11 @@
         "date": "2026-10-20",
         "change": "Guideline statements added to \"Latest developments\" (2026 AAO-HNSF update, abstract only; 2024 VA/DoD, recommendation table and discussion).",
         "reason": "Guideline review of 19 October 2026. Text only: evidence score, tier, rank and levels unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "regulatory.detail updated to cite the 2026 guideline (wording only)",
+        "reason": "Guideline review 2026-12-03, approved by the owner 2026-12-03: the 2026 AAO-HNSF tinnitus guideline update (executive summary abstract, PMID 42861486) cited beside 2014. No score, tier, level, rank or safety rating changed."
       }
     ],
     "scoreRationale": "Half a century of trials without a single confirmatory win: 1/5 for tinnitus itself (comorbidity treatment is a separate, legitimate decision).",
@@ -2770,7 +2801,7 @@
     },
     "regulatory": {
       "status": "Sold as supplements (no pre-sale approval for tinnitus)",
-      "detail": "AAO-HNSF 2014 recommends against dietary supplements for tinnitus. Marketing claims on these products routinely exceed all evidence.",
+      "detail": "The AAO-HNSF guideline recommends against dietary supplements for persistent, bothersome tinnitus (2014; reaffirmed in the 2026 update, key action statement 13, a recommendation against). Marketing claims on these products routinely exceed all evidence.",
       "sourceUrl": "https://doi.org/10.1002/14651858.CD013514.pub2"
     },
     "availability": {
@@ -2864,6 +2895,11 @@
         "date": "2026-10-20",
         "change": "Guideline statements added to \"Latest developments\" (2026 AAO-HNSF update, abstract only; 2024 VA/DoD, recommendation table and discussion).",
         "reason": "Guideline review of 19 October 2026. Text only: evidence score, tier, rank and levels unchanged."
+      },
+      {
+        "date": "2026-12-03",
+        "change": "regulatory.detail updated to cite the 2026 guideline (wording only)",
+        "reason": "Guideline review 2026-12-03, approved by the owner 2026-12-03: the 2026 AAO-HNSF tinnitus guideline update (executive summary abstract, PMID 42861486) cited beside 2014. No score, tier, level, rank or safety rating changed."
       }
     ],
     "scoreRationale": "Multiple Cochrane reviews found nothing: 1/5, Tier 5 — the clearest marketing-vs-evidence gap on the site.",
