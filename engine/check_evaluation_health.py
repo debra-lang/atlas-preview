@@ -50,6 +50,8 @@ if ev.get("nearMisses"):
     warnings.append(f"{ev['nearMisses']} AI answer(s) used over 75 % of the output ceiling (largest {ev.get('maxOutputTokens')} tokens).")
 bud = ev.get("budget") or {}
 us = ev.get("usage") or {}
+if bud.get("unsettledUSD"):
+    warnings.append(f"${bud['unsettledUSD']} set aside by an interrupted run stays counted as spent this month. The real cost is in the Anthropic console.")
 if us.get("failedRequests"):
     warnings.append(f"{us['failedRequests']} failed API request(s) were charged to the budget at their worst case (${us.get('chargedForFailuresUSD')}).")
 if ev.get("runShareUSD"):

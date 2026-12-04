@@ -11,7 +11,7 @@ first. Requires:  pip install anthropic   and an ANTHROPIC_API_KEY (or `ant auth
 
 Usage:  python engine/evaluate_queue.py [--limit 10] [--model claude-opus-5]
 """
-import hashlib, json, re, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -164,8 +164,38 @@ def load_budget():
     return float(v)
 
 
+def run_key():
+    """This run attempt's name in the ledger, or None outside GitHub Actions."""
+    run, attempt = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    return f"{run}.{attempt}" if run and attempt else None
+
+
+def is_reservation(line, key=None):
+    """True for a line that only sets money aside (engine/budget_reserve.py); with `key`, only for that run's own line."""
+    return line.get("state") == "reserved" and (key is None or line.get("runId") == key)
+
+
+def my_reservation():
+    """What this run set aside before it started (USD), or None. A ledger that cannot be read has no reservation."""
+    key = run_key()
+    try:
+        own = [float(r["estimatedCostUSD"]) for r in json.loads((ROOT / "engine" / "usage-ledger.json").read_text(encoding="utf-8"))["runs"] if key and is_reservation(r, key)]
+    except Exception:
+        return None
+    return min(own) if own and 0 < min(own) <= 10000 else None
+
+
+def reservation_required():
+    """budget.requireReservation. Absent = not required; present and anything but exactly false = required, so a typo can never loosen it."""
+    try:
+        b = state_files.read(ROOT / "engine" / "eval_settings.json").get("budget", {})
+    except Exception:
+        return True
+    return isinstance(b, dict) and "requireReservation" in b and b["requireReservation"] is not False
+
+
 def month_spent_usd(today=None):
-    """Estimated spend so far this calendar month, from the usage ledger the cycle writes after each run that called the model. No ledger yet = 0.0. A ledger that exists but cannot be read = None
+    """Estimated spend so far this calendar month, from the usage ledger: finished runs at their cost, interrupted runs at everything they had set aside, and not this run's own reservation. No ledger yet = 0.0. A ledger that exists but cannot be read = None
     (callers treat that as 'budget exhausted': never spend blind)."""
     month = (today or time.strftime("%Y-%m-%d"))[:7]
     path = ROOT / "engine" / "usage-ledger.json"
@@ -173,7 +203,7 @@ def month_spent_usd(today=None):
         return 0.0
     try:
         runs = json.loads(path.read_text(encoding="utf-8"))["runs"]
-        return round(sum(float(r.get("estimatedCostUSD", 0) or 0) for r in runs if str(r.get("date", ""))[:7] == month), 4)
+        return round(sum(float(r.get("estimatedCostUSD", 0) or 0) for r in runs if str(r.get("date", ""))[:7] == month and not (run_key() and is_reservation(r, run_key()))), 4)
     except Exception:
         return None
 
@@ -204,7 +234,21 @@ def budget_status(extra=0.0, today=None):
     if spent is None:
         return {"monthlyUSD": monthly, "spentUSD": None, "fraction": 1.0}
     spent = round(spent + extra, 4)
-    return {"monthlyUSD": monthly, "spentUSD": spent, "fraction": round(spent / monthly, 3)}
+    out = {"monthlyUSD": monthly, "spentUSD": spent, "fraction": round(spent / monthly, 3)}
+    unsettled = unsettled_usd(today)
+    if unsettled:
+        out["unsettledUSD"] = unsettled
+    return out
+
+
+def unsettled_usd(today=None):
+    """Money set aside this month by earlier runs that never reported their cost (they were interrupted). It stays counted as spent."""
+    month = (today or time.strftime("%Y-%m-%d"))[:7]
+    try:
+        runs = json.loads((ROOT / "engine" / "usage-ledger.json").read_text(encoding="utf-8"))["runs"]
+        return round(sum(float(r.get("estimatedCostUSD", 0) or 0) for r in runs if is_reservation(r) and str(r.get("date", ""))[:7] == month and r.get("runId") != run_key()), 4)
+    except Exception:
+        return 0.0
 
 
 def prompt_hash():
@@ -692,6 +736,23 @@ def main(limit=None):
         if flags["useBatch"]:
             LAST_RUN.update(keep)
         return done, None
+    monthly, spent0 = load_budget(), month_spent_usd()
+    if spent0 is None or spent0 >= monthly:
+        msg = (f"monthly evaluation budget reached (${spent0:.2f} of ${monthly:.2f} estimated)" if spent0 is not None
+               else "usage ledger could not be read; evaluation paused rather than spend blind")
+        print(f"evaluate_queue: {msg} — no items attempted, all {len(todo)} remain queued.", file=sys.stderr)
+        _record(fatal="budget", preflight="not-run", reason=msg, screened=LAST_RUN.get("screened", 0))
+        return 0, msg
+
+    share = load_run_share(monthly)
+    reserved = my_reservation()
+    if reserved is None and reservation_required():
+        msg = "the budget reservation for this run was not saved, so nothing was spent"
+        print(f"evaluate_queue: {msg} — no items attempted, all {len(todo)} remain queued.", file=sys.stderr)
+        _record(fatal="budget", preflight="not-run", reason=msg, screened=LAST_RUN.get("screened", 0))
+        return 0, msg
+    if reserved is not None:
+        share = min(share, reserved)       # a run can never spend more than it set aside
     pf = preflight(client, anthropic)
     if pf:
         cls, detail = pf
@@ -700,16 +761,6 @@ def main(limit=None):
         _record(fatal=cls, preflight="failed", reason=msg, screened=LAST_RUN.get("screened", 0))
         return 0, msg
     LAST_RUN["preflight"] = "ok"
-    monthly, spent0 = load_budget(), month_spent_usd()
-    if spent0 is None or spent0 >= monthly:
-        msg = (f"monthly evaluation budget reached (${spent0:.2f} of ${monthly:.2f} estimated)" if spent0 is not None
-               else "usage ledger could not be read; evaluation paused rather than spend blind")
-        print(f"evaluate_queue: {msg} — no items attempted, all {len(todo)} remain queued.", file=sys.stderr)
-        _record(fatal="budget", preflight="ok", reason=msg, screened=LAST_RUN.get("screened", 0))
-        return 0, msg
-
-    share = load_run_share(monthly)
-
     def over_budget(prompt_chars, extra=0.0):
         """True when this call's worst case would take the month past the budget (spend so far + this run so far + calls already planned + this call)."""
         return spent0 + LAST_RUN["costUSD"] + extra + worst_case_usd(prompt_chars) > monthly

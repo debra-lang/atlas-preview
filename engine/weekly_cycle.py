@@ -778,13 +778,18 @@ class Cycle:
                     self.status["errors"].append(f"AI evaluation {state}: " + (lr.get("reason") or (f"{lr.get('parseErrors')} AI answer(s) unusable {lr.get('failureKinds') or ''}; those items are held for a person" if lr.get("parseErrors") else "no reason recorded")))
         evaluation["mode"] = "staged" if staged_mode else "publish"
         self.status["evaluation"] = evaluation
-        if evaluation.get("usage") and evaluation.get("attempted"):   # cost ledger: one line per run that called the model (public: dates, token counts, estimated dollars)
-            ledger = self.load("engine/usage-ledger.json", {"runs": []})
+        key, paid = evaluate_queue.run_key(), bool(evaluation.get("usage") and evaluation.get("attempted"))
+        ledger = self.load("engine/usage-ledger.json", {"runs": []}) if paid or evaluate_queue.my_reservation() is not None else None
+        if ledger is not None:                # the reservation made before the run (engine/budget_reserve.py) gives way to what the run really cost
+            ledger["runs"] = [r for r in ledger["runs"] if not (key and evaluate_queue.is_reservation(r, key))]
+        if paid:                              # cost ledger: one line per run that called the model (public: dates, token counts, estimated dollars)
             ledger["runs"].append({"date": date.today().isoformat(), "model": evaluation["usage"].get("model"), "attempted": evaluation["attempted"], "inputTokens": evaluation["usage"]["inputTokens"],
                                    "outputTokens": evaluation["usage"]["outputTokens"], "estimatedCostUSD": evaluation["usage"]["estimatedCostUSD"],
                                    **({"cacheReadTokens": evaluation["usage"]["cacheReadTokens"], "cacheWriteTokens": evaluation["usage"]["cacheWriteTokens"]} if "cacheReadTokens" in evaluation["usage"] else {}),
                                    **({k: evaluation["usage"][k] for k in ("failedRequests", "chargedForFailuresUSD") if k in evaluation["usage"]}),
-                                   **({"batch": True} if evaluation.get("batchCollected") else {})})
+                                   **({"batch": True} if evaluation.get("batchCollected") else {}),
+                                   **({"runId": key} if key else {})})
+        if ledger is not None:
             self.stage("engine/usage-ledger.json", ledger)
         ran = evaluation["usage"].get("estimatedCostUSD", 0.0) if (evaluation.get("usage") and evaluation.get("attempted")) else 0.0   # this run's cost is in the staged ledger but not on disk yet
         evaluation["budget"] = evaluate_queue.budget_status(extra=ran)

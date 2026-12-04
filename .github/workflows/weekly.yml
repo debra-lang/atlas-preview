@@ -32,6 +32,21 @@ jobs:
           python-version: "3.12"
       - name: Install evaluator SDK
         run: pip install "anthropic==1.15.0"   # the SDK version every paid test used; a newer major is untested
+      - name: Set this run's AI budget aside (before any paid call)
+        run: |
+          # Nothing private is on disk yet. A refused push drops the line again, and the evaluator then spends nothing.
+          RESERVED=$(python engine/budget_reserve.py) || RESERVED=none
+          echo "budget reservation: $RESERVED"
+          if [ "$RESERVED" = "reserved" ]; then
+            git config user.name "tinnitus-evidence-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add engine/usage-ledger.json
+            git commit -q -m "Set this run's AI budget aside" -- engine/usage-ledger.json
+            if ! git push origin HEAD:main; then
+              echo "::warning::the budget reservation could not be saved; the AI evaluation will not run"
+              git reset -q --hard HEAD~1
+            fi
+          fi
       - name: Restore private held-state
         env:
           STATE_KEY: ${{ secrets.STATE_KEY }}
