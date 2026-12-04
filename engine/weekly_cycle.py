@@ -566,7 +566,10 @@ class Cycle:
     def stage_item(self, staged, item, r, reason):
         import copy
         ev = item["evaluation"]
-        preview = self.weekly_item(item, ev, under_eval=(r == "publish-under-eval")) if r in ("publish", "publish-under-eval") else None
+        try:
+            preview = self.weekly_item(item, ev, under_eval=(r == "publish-under-eval")) if r in ("publish", "publish-under-eval") else None
+        except Exception as e:
+            r, reason, preview = "hold", f"the text for this AI answer could not be made ({type(e).__name__}) - held for a person", None
         staged["items"] = [x for x in staged["items"] if x["id"] != item["id"]]
         staged["items"].insert(0, staged_review.make_entry(copy.deepcopy(item), r, reason, preview))
         self.status.setdefault("staged", {}).setdefault("new", 0)
@@ -592,7 +595,7 @@ class Cycle:
         for d in todo:
             e = next((x for x in staged["items"] if x["id"] == d.get("id")), None)
             blocked = None
-            if e and (e["item"]["id"] in self.paused_ids or topic_holds.match_item(e["item"], self.topic_hold_list, releases=self.hold_release_list)):
+            if e and (e["item"]["id"] in self.paused_ids or e["item"].get("topicHold") or topic_holds.match_item(e["item"], self.topic_hold_list, releases=self.hold_release_list)):
                 blocked = "the item is paused or topic-held: release the pause first"
             if d.get("decision") == "release" and e and released[0] >= source_release.max_per_run(rel_settings):
                 out["blocked"] += 1          # over the per-run limit: the decision is kept for the next run, not dropped
@@ -713,6 +716,7 @@ class Cycle:
         trial_items = self.refresh_trials(fixture=trial_fixture if self.simulate else None)
         self.phase1(queue)
 
+        read_before = {it["id"] for it in queue["items"] if it.get("evaluation")}
         evaluation = {"state": "not-run"}   # recorded in engine-status.json so a failed evaluation can never look like a successful one
         # MASTER SWITCH (fail-closed): the scheduled cycle sends items to the AI evaluator ONLY when engine/eval_settings.json says "enabled": true.
         # A missing file means OFF, and scanning, trial-status refresh, retraction checks and queue preservation all continue, and the run ends red. A file that is present but damaged has already stopped the run (engine/state_files.py).
@@ -810,8 +814,15 @@ class Cycle:
         staged = self.load_staged()
         self.apply_decisions(staged, queue, register, held, publish, remember)
         for item in queue["items"]:
-            r, reason = self.route(item, register, study_ids)
             ev = item.get("evaluation", {})
+            try:
+                r, reason = self.route(item, register, study_ids)
+            except Exception as e:
+                if not (staged_mode and ev):
+                    raise
+                r, reason = "hold", f"the checks could not finish on this AI answer ({type(e).__name__}) - held for a person"      # one odd answer never loses the others
+            if staged_mode and ev and r == "paused" and item["id"] not in read_before:       # the AI's own words, from this run, can name a hold that the record does not. Its answer is private: it never stays in the public queue
+                r, reason = "hold", reason + " - found after the AI read it, so the record and the AI's answer are kept privately"
             if (item.get("triageAudit") or item.get("triageShadow")) and ev:      # a catalogue candidate that was evaluated anyway: would the AI have recommended it for the feed?
                 t = self.status.setdefault("triage", {})
                 t["auditEvaluated"] = t.get("auditEvaluated", 0) + 1

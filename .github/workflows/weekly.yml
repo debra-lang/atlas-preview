@@ -32,29 +32,6 @@ jobs:
           python-version: "3.12"
       - name: Install evaluator SDK
         run: pip install "anthropic==1.15.0"   # the SDK version every paid test used; a newer major is untested
-      - name: Set this run's AI budget aside (before any paid call)
-        env:
-          OWNER_KEY_PRESENT: ${{ secrets.STATE_KEY_2 != '' }}   # true or false only, never the key
-        run: |
-          # Nothing private is on disk yet. A refused push drops the line again, and the evaluator then spends nothing.
-          # Without the owner's key the paid results could not be saved, so nothing is set aside and nothing is spent.
-          if [ "$OWNER_KEY_PRESENT" != "true" ]; then
-            RESERVED=none
-            echo "::warning::the STATE_KEY_2 secret is missing; the AI evaluation will not run"
-          else
-            RESERVED=$(python engine/budget_reserve.py) || RESERVED=none
-          fi
-          echo "budget reservation: $RESERVED"
-          if [ "$RESERVED" = "reserved" ]; then
-            git config user.name "tinnitus-evidence-bot"
-            git config user.email "actions@users.noreply.github.com"
-            git add engine/usage-ledger.json
-            git commit -q -m "Set this run's AI budget aside" -- engine/usage-ledger.json
-            if ! git push origin HEAD:main; then
-              echo "::warning::the budget reservation could not be saved; the AI evaluation will not run"
-              git reset -q --hard HEAD~1
-            fi
-          fi
       - name: Restore private held-state
         env:
           STATE_KEY: ${{ secrets.STATE_KEY }}
@@ -79,6 +56,29 @@ jobs:
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in data/review-queue/staged.json.enc \
               -out data/review-queue/staged.json -pass env:STATE_KEY
           fi
+      - name: Set this run's AI budget aside (before any paid call)
+        env:
+          OWNER_KEY_PRESENT: ${{ secrets.STATE_KEY_2 != '' }}   # true or false only, never the key
+        run: |
+          # After the restore steps: a key that does not open the private files stops the run before any money is set aside. Only the ledger is committed. A refused push drops the line again.
+          # Without the owner's key the paid results could not be saved, so nothing is set aside and nothing is spent.
+          if [ "$OWNER_KEY_PRESENT" != "true" ]; then
+            RESERVED=none
+            echo "::warning::the STATE_KEY_2 secret is missing; the AI evaluation will not run"
+          else
+            RESERVED=$(python engine/budget_reserve.py) || RESERVED=none
+          fi
+          echo "budget reservation: $RESERVED"
+          if [ "$RESERVED" = "reserved" ]; then
+            git config user.name "tinnitus-evidence-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add engine/usage-ledger.json
+            git commit -q -m "Set this run's AI budget aside" -- engine/usage-ledger.json
+            if ! git push origin HEAD:main; then
+              echo "::warning::the budget reservation could not be saved; the AI evaluation will not run"
+              git reset -q --hard HEAD~1
+            fi
+          fi
       - name: Run weekly cycle
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -101,7 +101,15 @@ jobs:
         env:
           STATE_KEY: ${{ secrets.STATE_KEY_2 }}   # the owner's key: AI results are read by the owner. held.json.enc keeps STATE_KEY
         run: |
-          ITEMS=$(python -c "import json;print(len(json.load(open('data/review-queue/staged.json'))['items']))" 2>/dev/null || echo 0)
+          python -c "import json,sys;sys.exit(any('evaluation' in i or 'evalInput' in i for i in json.load(open('data/review-queue/queue.json',encoding='utf-8'))['items']))" || { echo "::error::an AI answer is in the public queue, or the queue cannot be read - refusing to commit."; exit 1; }
+          if [ ! -f data/review-queue/staged.json ] && [ -f data/review-queue/staged.json.enc ]; then
+            echo "::error::the private AI results were not written back - refusing to remove the saved ones."
+            exit 1
+          fi
+          ITEMS=0
+          if [ -f data/review-queue/staged.json ]; then      # a file that cannot be read stops here; it never counts as empty
+            ITEMS=$(python -c "import json;print(len(json.load(open('data/review-queue/staged.json',encoding='utf-8'))['items']))")
+          fi
           if [ "$ITEMS" != "0" ]; then
             if [ -z "$STATE_KEY" ]; then
               echo "::error::$ITEMS staged item(s) exist but the STATE_KEY_2 secret is not set - refusing to commit unpublished AI evaluations to a public repo. Nothing was published or lost."

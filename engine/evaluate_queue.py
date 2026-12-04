@@ -150,6 +150,7 @@ def _give_up(it):
 FAILURE_NOTE = {"truncated": "The AI answer was cut off at the output-token limit, so it is incomplete and was not used.",
                 "refused": "The AI declined to answer.", "unexpected-stop": "The AI stopped for an unexpected reason.",
                 "empty": "The AI returned no text.", "unparseable": "The AI answer was not valid JSON.",
+                "malformed": "The AI answer did not have the required form.",
                 "attempts-exhausted": "The AI could not be reached for this item after repeated attempts."}
 
 
@@ -487,6 +488,22 @@ def _account(usage, batch=False, worst=0.0):
     LAST_RUN["costUSD"] = round(LAST_RUN["costUSD"] + usd, 4)
 
 
+def well_formed(ev):
+    """The answer is an object, a proposed change is an object or absent, the limitations are a list, and every other value is plain. 'none' written as text counts as absent."""
+    if not isinstance(ev, dict):
+        return False
+    for k in ("proposedScoreChange", "proposedRankChange"):
+        if isinstance(ev.get(k), str) and ev[k].strip().lower() in ("", "none", "null", "no", "n/a"):
+            ev[k] = None
+        if not (ev.get(k) is None or ev[k] is False or isinstance(ev[k], dict)):
+            return False
+    if isinstance(ev.get("mainLimitations"), str):
+        ev["mainLimitations"] = [ev["mainLimitations"]]
+    if not (ev.get("mainLimitations") is None or isinstance(ev["mainLimitations"], list) and all(isinstance(x, str) for x in ev["mainLimitations"])):
+        return False
+    return not any(isinstance(v, (list, dict)) for k, v in ev.items() if k not in ("proposedScoreChange", "proposedRankChange", "mainLimitations"))
+
+
 def _finish_item(it, text, context, meta, item_meta, treatments, known_words, extra_eval_input=None, stop_reason=None, output_tokens=None):
     """Everything that happens to a model answer: parse, deterministic checks, escalation triggers, fields written back into the queue item. Shared by the
     one-request-at-a-time path and the batch collector, so both apply identical checks."""
@@ -503,6 +520,21 @@ def _finish_item(it, text, context, meta, item_meta, treatments, known_words, ex
         except (ValueError, json.JSONDecodeError) as e:
             kind = "unparseable"
             print(f"  could not parse evaluation JSON ({type(e).__name__}); storing raw text for admin.")
+        if ev is not None and not well_formed(ev):
+            ev, kind = None, "malformed"
+    if ev is not None:
+        # deterministic checks: the model's own factuallyVerified / confidence are self-assessments, so code records what it can verify itself
+        try:
+            fixes = grounding.normalise_enums(ev)
+            sc = grounding.source_checks(it, ev, context, meta, known_words)
+            sc["enumFixes"] = fixes
+            ev["sourceChecks"] = sc
+            grounding.clamp_confidence(ev, sc)
+            grounding.apply_adequacy(ev, sc)   # fail closed: a record that cannot support the study's own claim overrides the model's 'verified'
+            ev["escalation"] = escalation.triggers(it, context, ev, {t["id"] for t in treatments})
+        except Exception as e:      # one odd answer holds its own record; it never loses the others this run has paid for
+            print(f"  the checks could not finish on this answer ({type(e).__name__}); item held.")
+            ev, kind = None, "malformed"
     if ev is None:
         # No usable evaluation. 'parseError' stays True (weekly_cycle and older readers hold on it); failureKind says WHY, so the record is never blamed for a model-side failure.
         print(f"  evaluation unusable ({kind}, stop_reason={stop_reason}); stored for admin, item held.")
@@ -512,15 +544,6 @@ def _finish_item(it, text, context, meta, item_meta, treatments, known_words, ex
         fk = LAST_RUN.setdefault("failureKinds", {})
         fk[kind] = fk.get(kind, 0) + 1
 
-    if not ev.get("parseError"):
-        # deterministic checks: the model's own factuallyVerified / confidence are self-assessments, so code records what it can verify itself
-        fixes = grounding.normalise_enums(ev)
-        sc = grounding.source_checks(it, ev, context, meta, known_words)
-        sc["enumFixes"] = fixes
-        ev["sourceChecks"] = sc
-        grounding.clamp_confidence(ev, sc)
-        grounding.apply_adequacy(ev, sc)   # fail closed: a record that cannot support the study's own claim overrides the model's 'verified'
-        ev["escalation"] = escalation.triggers(it, context, ev, {t["id"] for t in treatments})
     it["evalInput"] = {"sourceKind": meta.get("sourceKind"), "completeness": meta.get("completeness"), "truncated": bool(meta.get("truncated")),
                        "criticalOmitted": bool(meta.get("criticalOmitted")), "hasResults": meta.get("hasResults"), "chars": len(context),
                        "omitted": meta.get("omitted", []), "shortened": meta.get("shortened", []),

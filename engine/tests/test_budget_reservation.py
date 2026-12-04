@@ -377,9 +377,10 @@ class WorkflowStep(unittest.TestCase):
         self.run_step(c)
         self.assertEqual(self.git("show", "--name-only", "--format=", "HEAD", cwd=c).split(), ["engine/usage-ledger.json"])
 
-    def test_the_step_comes_before_any_key_or_private_file_and_holds_no_secret(self):
+    def test_the_step_comes_after_the_keys_are_proven_and_before_the_cycle_and_holds_no_secret(self):
         text, y = self.step()
-        self.assertEqual(y.index("secrets."), y.index("secrets.STATE_KEY_2 != ''"))       # the first mention is a yes or no, never a key
+        self.assertEqual(y.count("secrets.STATE_KEY_2 != ''"), 1)                          # a yes or no, never a key
+        self.assertLess(y.index("Restore private staged-review store"), y.index("Set this run's AI budget aside"))     # a key that does not open the file stops the run before money is set aside
         self.assertLess(y.index("Set this run's AI budget aside"), y.index("python engine/weekly_cycle.py"))
         self.assertNotIn("secrets", text)
 
@@ -391,6 +392,37 @@ class OwnerKey(unittest.TestCase):
         y = (REPO / ".github/workflows/weekly.yml").read_text(encoding="utf-8")
         return {n: (k, "\n".join(l[10:] for l in b.splitlines()) + "\n") for n, k, b in
                 re.findall(r"- name: ((?:Restore|Protect) private [^\n]*)\n        env:\n          STATE_KEY: \$\{\{ secrets\.(\w+) \}\}[^\n]*\n        run: \|\n((?:          .*\n)+)", y)}
+
+    KEYS = {"STATE_KEY": "made-up-held-key-0123456789abcdef", "STATE_KEY_2": "made-up-owner-key-0123456789abcdef"}
+
+    def run_step(self, d, name):
+        shim = d / "bin"
+        shim.mkdir(exist_ok=True)
+        (shim / "python").write_text(f'#!/bin/bash\nexec "{Path(sys.executable).as_posix()}" "$@"\n', encoding="utf-8", newline="\n")
+        (shim / "python").chmod(0o755)
+        k, text = self.steps()[name]
+        (d / "s.sh").write_text(f'export PATH="$(cd "{shim.as_posix()}" && pwd):$PATH"\n' + text, encoding="utf-8", newline="\n")
+        return subprocess.run([shutil.which("bash"), "--noprofile", "--norc", "-eo", "pipefail", (d / "s.sh").as_posix()], cwd=d, env={**os.environ, "STATE_KEY": self.KEYS[k]}, capture_output=True, text=True)
+
+    @unittest.skipUnless(shutil.which("openssl") and shutil.which("bash"), "openssl or bash not available")
+    def test_the_last_guard_refuses_a_public_ai_answer_and_never_drops_saved_results(self):
+        name, good = "Protect private staged-review store (never commit plaintext)", '{"items": []}'
+        for label, queue, staged, passes in (("clean", good, good, True), ("no AI file, none saved", good, None, True), ("AI answer in the queue", '{"items": [{"id": "x", "evaluation": {}}]}', good, False),
+                                             ("AI input in the queue", '{"items": [{"id": "x", "evalInput": {}}]}', good, False), ("queue unreadable", "{", good, False), ("AI file unreadable", good, "{", False), ("saved results not written back", good, "absent", False)):
+            d = Path(tempfile.mkdtemp(prefix="te-guard-"))
+            self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+            q = d / "data" / "review-queue"
+            q.mkdir(parents=True)
+            (q / "queue.json").write_text(queue, encoding="utf-8")
+            saved = label not in ("clean", "no AI file, none saved")
+            if saved:
+                (q / "staged.json.enc").write_text("saved results", encoding="utf-8")
+            if staged not in (None, "absent"):
+                (q / "staged.json").write_text(staged, encoding="utf-8")
+            p = self.run_step(d, name)
+            self.assertEqual(p.returncode == 0, passes, label + p.stdout + p.stderr)
+            if saved:
+                self.assertEqual((q / "staged.json.enc").read_text(encoding="utf-8"), "saved results", label)
 
     def test_each_private_store_uses_its_own_key_in_both_directions(self):
         self.assertEqual({n: k for n, (k, _) in self.steps().items()}, {
@@ -404,23 +436,18 @@ class OwnerKey(unittest.TestCase):
         self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         q = d / "data" / "review-queue"
         q.mkdir(parents=True)
-        keys = {"STATE_KEY": "made-up-held-key-0123456789abcdef", "STATE_KEY_2": "made-up-owner-key-0123456789abcdef"}
-        shim = d / "bin"
-        shim.mkdir()
-        (shim / "python").write_text(f'#!/bin/bash\nexec "{Path(sys.executable).as_posix()}" "$@"\n', encoding="utf-8", newline="\n")
-        (shim / "python").chmod(0o755)
         for name in ("held", "staged"):
             (q / f"{name}.json").write_text(json.dumps({"items": [{"id": name}]}), encoding="utf-8")
+        (q / "queue.json").write_text('{"items": [{"id": "x"}]}', encoding="utf-8")
+        keys = self.KEYS
 
         def run(name):
-            k, text = self.steps()[name]
-            (d / "s.sh").write_text(f'export PATH="$(cd "{shim.as_posix()}" && pwd):$PATH"\n' + text, encoding="utf-8", newline="\n")
-            p = subprocess.run([shutil.which("bash"), "--noprofile", "--norc", "-eo", "pipefail", (d / "s.sh").as_posix()], cwd=d, env={**os.environ, "STATE_KEY": keys[k]}, capture_output=True, text=True)
+            p = self.run_step(d, name)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         for n in self.steps():
             if n.startswith("Protect"):
                 run(n)
-        self.assertEqual(sorted(p.name for p in q.iterdir()), ["held.json.enc", "staged.json.enc"])
+        self.assertEqual(sorted(p.name for p in q.iterdir()), ["held.json.enc", "queue.json", "staged.json.enc"])
         with mock.patch.dict(os.environ, {"STATE_KEY_2": keys["STATE_KEY_2"]}):
             os.environ.pop("STATE_KEY", None)
             status, staged, held, ledger = weekly_digest.load_inputs(d)
@@ -434,6 +461,54 @@ class OwnerKey(unittest.TestCase):
             if n.startswith("Restore"):
                 run(n)
         self.assertEqual([json.loads((q / f"{n}.json").read_text(encoding="utf-8")) for n in ("held", "staged")], [{"items": [{"id": n}]} for n in ("held", "staged")])
+
+
+class OddAnswers(unittest.TestCase):
+    """One odd AI answer holds its own record. It never becomes public, and it never loses the other answers the run has paid for."""
+
+    def go(self, evaluations, **kw):
+        q = [pubmed_item(920000 + i, f"A routine tinnitus trial {i}") for i in range(3)]
+        return run_scenario({"queue": q, "evaluations": {f"pubmed-{920000 + k}": v for k, v in evaluations.items()}, "settings": {"enabled": True, "mode": "staged", "limitPerRun": 10}, "runs": [{}, {}], **kw})["runs"]
+
+    def test_an_answer_that_names_a_hold_stays_private_and_cannot_be_approved(self):
+        import topic_holds
+        holds = json.loads((ENGINE / "topic_holds.json").read_text(encoding="utf-8"))["holds"]
+        for field in ("summaryForAdmin", "weeklyTitle"):
+            runs = self.go({1: {field: "SECRETMARK compared with Lenire"}}, topicHolds=holds)
+            for r in runs:
+                self.assertEqual((r["leaks"], [i for i in r["queue"] if i.startswith("pubmed-92")]), ([], []))
+            self.assertEqual(set(runs[0]["staged"]), {"pubmed-920000", "pubmed-920001", "pubmed-920002"})
+        runs = self.go({1: {"summaryForAdmin": "compared with Lenire"}}, topicHolds=holds)
+        self.assertEqual(runs[0]["staged"]["pubmed-920001"]["route"], "hold")
+        self.assertIn("kept privately", runs[0]["staged"]["pubmed-920001"]["reason"])
+        self.assertEqual(runs[1]["totalApiCalls"], 0)                                      # and it is not read and paid for again
+        runs = self.go({1: {"summaryForAdmin": "compared with Lenire"}}, topicHolds=holds, runs=[{}, {"decisions": {"decisions": [{"id": "pubmed-920001", "decision": "approve", "evalHash": "@HASH:pubmed-920001"}]}}])
+        self.assertIn("pubmed-920001", runs[1]["staged"])
+        self.assertEqual(runs[1]["status"]["staged"]["decisions"]["blocked"], 1)
+
+    def test_odd_values_hold_one_record_only(self):
+        for odd in ({"proposedScoreChange": "raise it"}, {"proposedRankChange": ["x"]}, {"affectedTreatment": ["cbt"]}, {"mainLimitations": [{"a": 1}]}, {"studyType": {}}, {"whatIsNew": None, "numericalResult": 4}, {"whatIsNew": 7}, {"relevanceCategory": [1]}):
+            r = self.go({1: odd})[0]
+            self.assertEqual((r["exitCode"], r["leaks"], r["totalApiCalls"]), (0, [], 3), odd)
+            self.assertEqual(set(r["staged"]), {"pubmed-920000", "pubmed-920001", "pubmed-920002"}, odd)
+            self.assertEqual(r["staged"]["pubmed-920001"]["route"], "hold", odd)
+            self.assertNotEqual(r["staged"]["pubmed-920000"]["route"], "hold", odd)
+
+    def test_a_check_that_crashes_holds_one_record_only(self):
+        for where, words in (("route", "could not finish"), ("text", "could not be made")):
+            r = self.go({}, breakRoute={"pubmed-920001": where})[0]
+            self.assertEqual((r["exitCode"], set(r["staged"])), (0, {"pubmed-920000", "pubmed-920001", "pubmed-920002"}), where)
+            self.assertEqual(r["staged"]["pubmed-920001"]["route"], "hold")
+            self.assertIn(words, r["staged"]["pubmed-920001"]["reason"])
+
+    def test_the_word_none_is_no_proposal(self):
+        for word in ("none", "None", "null", "n/a", ""):
+            r = self.go({1: {"proposedScoreChange": word, "proposedRankChange": word, "mainLimitations": "one limitation"}})[0]
+            self.assertEqual(r["staged"]["pubmed-920001"]["route"], r["staged"]["pubmed-920000"]["route"], word)
+
+    def test_an_answer_that_is_not_an_object(self):
+        r = self.go({}, rawAnswers={"pubmed-920001": {"text": "[{}]"}, "pubmed-920002": {"text": '"{}"'}})[0]
+        self.assertEqual((r["exitCode"], len(r["staged"]), r["leaks"]), (0, 3, []))
 
 
 class Shipped(unittest.TestCase):

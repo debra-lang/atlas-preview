@@ -181,6 +181,10 @@ def fake_fetch(item):
 
 evaluate_queue.fetch_context = fake_fetch
 evaluate_queue.RETRY_WAIT_S = {k: 0 for k in evaluate_queue.RETRY_WAIT_S}      # tests never really wait
+if SPEC.get("breakRoute"):                     # {item id: "route" | "text"}: the checks, or the text for an AI answer, fail on this record
+    _route, _text = weekly_cycle.Cycle.route, weekly_cycle.Cycle.weekly_item
+    weekly_cycle.Cycle.route = lambda self, item, *a: 1 / 0 if SPEC["breakRoute"].get(item["id"]) == "route" else (("publish", "r") if SPEC["breakRoute"].get(item["id"]) == "text" else _route(self, item, *a))
+    weekly_cycle.Cycle.weekly_item = lambda self, item, *a, **k: 1 / 0 if SPEC["breakRoute"].get(item["id"]) == "text" else _text(self, item, *a, **k)
 if SPEC.get("breakBacklog"):
     triage.backlog = lambda *a, **k: 1 / 0
 
