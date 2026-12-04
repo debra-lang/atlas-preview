@@ -81,19 +81,19 @@ def _results_text(res, cx):
         lines.append(head + (f" ({meta})" if meta else ""))
         if m.get("description"):
             lines.append("   what: " + cx.clip(m["description"], 300, "results.outcomeDescription"))
-        for d in (m.get("denoms") or [])[:1]:
+        for d in cx.cap(m.get("denoms") or [], 2, "results.denominators", floor=2):
             cnt = ", ".join(f"{_group_label(groups, c.get('groupId'))}={c.get('value')}" for c in (d.get("counts") or []))
             if cnt:
                 lines.append(f"   analysed ({_s(d.get('units')) or 'participants'}): {cnt}")
-        for c in (m.get("classes") or [])[:4]:
-            for cat in (c.get("categories") or [])[:4]:
+        for c in cx.cap(m.get("classes") or [], 24, "results.values", floor=4):          # every cut is recorded: results are critical, so a cut record is never called complete
+            for cat in cx.cap(c.get("categories") or [], 24, "results.values", floor=4):
                 vals = "; ".join(
                     f"{_group_label(groups, x.get('groupId'))}: {x.get('value')}" + (f" (spread {x['spread']})" if x.get("spread") else "")
                     + (f" [{x['lowerLimit']} to {x['upperLimit']}]" if x.get("lowerLimit") else "")
                     for x in (cat.get("measurements") or []))
                 label = " / ".join(z for z in (_ws(c.get("title")), _ws(cat.get("title"))) if z)
                 lines.append("   values" + (f" ({label})" if label else "") + ": " + cx.clip(vals, 400, "results.values"))
-        for a in (m.get("analyses") or [])[:3]:
+        for a in cx.cap(m.get("analyses") or [], 4, "results.analyses", floor=3):
             bits = [f"{k}={_s(a.get(k))}" for k in ("statisticalMethod", "paramType", "paramValue", "pValue", "ciPctValue", "ciLowerLimit", "ciUpperLimit", "nonInferiorityType") if a.get(k)]
             if bits:
                 lines.append("   analysis: " + "; ".join(bits))
@@ -102,7 +102,7 @@ def _results_text(res, cx):
         evg = ae.get("eventGroups") or []
         lines.append("ADVERSE EVENTS (registry): " + cx.clip(_s(ae.get("description")), 300, "results.adverseEvents") +
                      (f" Frequency threshold {ae.get('frequencyThreshold')}%." if ae.get("frequencyThreshold") else ""))
-        for g in evg[:6]:
+        for g in cx.cap(evg, 8, "results.adverseEventGroups", floor=6):
             lines.append(f"   {_ws(g.get('title'))[:60]}: serious {g.get('seriousNumAffected')}/{g.get('seriousNumAtRisk')}, other {g.get('otherNumAffected')}/{g.get('otherNumAtRisk')}")
         ser = ae.get("seriousEvents") or []
         terms = cx.cap(ser, 10, "results.seriousEventTerms", floor=3)
@@ -118,12 +118,12 @@ def _results_text(res, cx):
     pf = _g(res, "participantFlowModule", "periods", default=[]) or []
     if pf:
         done = []
-        for p in pf[:2]:
+        for p in cx.cap(pf, 2, "results.participantFlow", floor=2):
             for ms in (p.get("milestones") or []):
                 if _s(ms.get("type")).upper() in ("STARTED", "COMPLETED"):
                     done.append(f"{_ws(p.get('title'))[:30]} {_s(ms.get('type')).lower()}: " + ", ".join(f"{c.get('groupId')}={c.get('numSubjects')}" for c in (ms.get("achievements") or [])))
         if done:
-            lines.insert(0, "PARTICIPANT FLOW: " + " | ".join(done)[:600])
+            lines.insert(0, "PARTICIPANT FLOW: " + cx.clip(" | ".join(done), 600, "results.participantFlow"))
     return lines
 
 
