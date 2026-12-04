@@ -161,6 +161,30 @@ class Evaluator(Case):
         self.assertEqual(sb.eq.LAST_RUN["runShareUSD"], 1.0)
 
 
+class SpendLimit(Case):
+    LIMIT = "You have reached your specified API usage limits. You will regain access on 2027-02-01 at 00:00 UTC."
+
+    def test_the_anthropic_limit_stops_the_run_at_once_and_no_record_is_blamed(self):
+        sb = self.box({**SETTINGS, "limitPerRun": 100}, n=5)
+        Status = sys.modules["test_cost_options"]._Status
+
+        def reply(kw, iid, n):
+            if n >= 3:
+                raise Status(400, self.LIMIT)
+            return _msg(iid, _usage(1000, 500))
+        sdk = sdk_with(reply)
+        n, why = sb.run(sdk)
+        self.assertEqual((n, len(sdk.calls), sb.eq.LAST_RUN["fatal"]), (2, 3, "billing"))
+        self.assertEqual([i.get("evalAttempts") or 0 for i in sb.queue()["items"] if not i.get("evaluation")], [0, 0, 0])
+
+    def test_a_connection_test_that_fails_is_charged_too(self):
+        sb = self.box({**SETTINGS}, n=0)
+        sb.eq._record()
+        sdk = types.SimpleNamespace(messages=types.SimpleNamespace(create=lambda **k: (_ for _ in ()).throw(OSError("lost"))))
+        self.assertIsNone(sb.eq.preflight(sdk, types.SimpleNamespace(APIStatusError=ValueError)))
+        self.assertEqual(sb.eq.LAST_RUN["costUSD"], sb.eq.PREFLIGHT_WORST_USD)
+
+
 class Cycle(unittest.TestCase):
     """The real weekly cycle: what the ledger holds afterwards."""
     LINE = {"date": time_month(), "runId": "1.1", "state": "reserved", "estimatedCostUSD": 10.0}

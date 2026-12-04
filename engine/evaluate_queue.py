@@ -116,6 +116,7 @@ CLIENT_TIMEOUT_S = 480.0   # one request must finish within this; explicit, so a
 MAX_ITEM_ATTEMPTS = 2      # paid attempts on one item that end in an API error; then the item is given up (listed without AI), never retried forever
 DEFAULT_MONTHLY_BUDGET_USD = 20.0   # used when eval_settings.json has no valid budget.monthlyUSD; there is no way to switch the cap off
 BUDGET_WARN_FRACTION = 0.6
+PREFLIGHT_WORST_USD = 0.001      # the one-token connection test, rounded far up
 
 
 def response_failure(stop_reason, text):
@@ -322,6 +323,8 @@ def classify_error(e):
         return "auth"
     if code == 403:
         return "permission"
+    if code in (400, 429) and "usage limit" in msg:      # the Anthropic spend limit is reached (400 for a limit the owner set, 429 for the account's own cap): nothing more can succeed this month
+        return "billing"
     if code == 400 and ("credit balance" in msg or "billing" in msg):
         return "billing"
     if code == 429:
@@ -349,8 +352,10 @@ def preflight(client, anthropic):
         cls = classify_error(e)
         if cls in FATAL_CLASSES:
             return cls, f"HTTP {getattr(e, 'status_code', '?')}: {str(getattr(e, 'message', e))[:160]}"
+        LAST_RUN["costUSD"] = round(LAST_RUN["costUSD"] + PREFLIGHT_WORST_USD, 4)      # it may have been billed
         return None
     except Exception:
+        LAST_RUN["costUSD"] = round(LAST_RUN["costUSD"] + PREFLIGHT_WORST_USD, 4)
         return None
 
 

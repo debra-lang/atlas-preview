@@ -778,7 +778,7 @@ class Cycle:
                     self.status["errors"].append(f"AI evaluation {state}: " + (lr.get("reason") or (f"{lr.get('parseErrors')} AI answer(s) unusable {lr.get('failureKinds') or ''}; those items are held for a person" if lr.get("parseErrors") else "no reason recorded")))
         evaluation["mode"] = "staged" if staged_mode else "publish"
         self.status["evaluation"] = evaluation
-        key, paid = evaluate_queue.run_key(), bool(evaluation.get("usage") and evaluation.get("attempted"))
+        key, paid = evaluate_queue.run_key(), bool(evaluation.get("usage") and (evaluation.get("attempted") or evaluation["usage"].get("estimatedCostUSD")))
         ledger = self.load("engine/usage-ledger.json", {"runs": []}) if paid or evaluate_queue.my_reservation() is not None else None
         if ledger is not None:                # the reservation made before the run (engine/budget_reserve.py) gives way to what the run really cost
             ledger["runs"] = [r for r in ledger["runs"] if not (key and evaluate_queue.is_reservation(r, key))]
@@ -791,7 +791,7 @@ class Cycle:
                                    **({"runId": key} if key else {})})
         if ledger is not None:
             self.stage("engine/usage-ledger.json", ledger)
-        ran = evaluation["usage"].get("estimatedCostUSD", 0.0) if (evaluation.get("usage") and evaluation.get("attempted")) else 0.0   # this run's cost is in the staged ledger but not on disk yet
+        ran = evaluation["usage"].get("estimatedCostUSD", 0.0) if paid else 0.0   # this run's cost is in the staged ledger but not on disk yet
         evaluation["budget"] = evaluate_queue.budget_status(extra=ran)
 
         register = self.published_register()

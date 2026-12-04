@@ -44,6 +44,9 @@ class ClassifyErrors(unittest.TestCase):
         self.assertEqual(eq.classify_error(_Err(401, "API key is invalid.")), "auth")
         self.assertEqual(eq.classify_error(_Err(400, "Your credit balance is too low to access the Anthropic API.")), "billing")
         self.assertEqual(eq.classify_error(_Err(403, "forbidden")), "permission")
+        for code, msg in ((400, "You have reached your specified API usage limits. You will regain access on 2027-02-01 at 00:00 UTC."), (400, "You have reached your specified workspace API usage limits."),
+                          (429, "You have reached your API usage limits: your organization has crossed its monthly API usage threshold")):
+            self.assertEqual(eq.classify_error(_Err(code, msg)), "billing", "the Anthropic spend limit stops the run at once")
         self.assertEqual(eq.classify_error(_Err(429, "slow down")), "rate_limit")
         self.assertEqual(eq.classify_error(_Err(529, "overloaded")), "server")
         self.assertEqual(eq.classify_error(_Err(400, "bad request")), "other")
