@@ -1332,6 +1332,22 @@ body[data-page="treatments"] .tfilter-n{background:var(--grad-brand-aa,var(--gra
   .help-urgent{font-size:.84rem;line-height:1.5;margin-top:10px}
   .help-explore{font-size:.82rem;line-height:1.6}
 }
+/* homepage (owner request, 4 Dec 2026): the chooser becomes one compact card that opens /living/; the six choices live there */
+.help-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h ." "p go";column-gap:24px;align-items:end;
+  padding:16px 20px 15px;color:var(--text);text-decoration:none}
+.help-card h2{grid-area:h;margin:0 0 4px;padding-right:170px}
+.help-card .help-sub{grid-area:p;margin:0}
+.hc-go{grid-area:go;white-space:nowrap;font-weight:600;font-size:.9rem;color:color-mix(in srgb,var(--c-strong) 70%,var(--text))}
+.help-card:hover,.help-card:focus-visible{text-decoration:none;border-color:var(--c-strong)}
+.help-card:focus-visible{outline:2px solid var(--c-promising);outline-offset:2px}
+.help-card:hover .hc-go span{display:inline-block;transform:translateX(3px);transition:transform .15s}
+.hc-urgent{margin:10px 2px 0}
+@media(max-width:639px){
+  .help-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "p" "go";padding:14px 14px 13px}
+  .help-card h2{padding-right:0}
+  .hc-go{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.help-card:hover .hc-go span{transform:none}}
 /* /living/ hub */
 .lw-hub .help-entry{margin-top:10px}
 .lw-hub .help-entry .help-q{font-size:1.05rem}

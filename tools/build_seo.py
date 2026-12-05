@@ -919,13 +919,25 @@ def chooser_html(hid, with_intro=True):
             + (f'  <p class="help-explore">Explore the research: {explore}</p>\n' if with_intro else "")
             + '</section>')
 
-# homepage: the section sits in the hero, after the lead (replaces the three research path cards; their destinations are the
-# "Explore the research" row). Rewritten between markers on every build, so the hand-authored page stays in sync with the data.
+def home_card_html():
+    """Homepage (owner request, 4 Dec 2026): one compact card that opens /living/, where the six choices live, so the
+    treatments stay in view. The urgent-help line stays on the homepage, just below the card."""
+    C = PG["chooser"]
+    shield = f'<svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{guide_art.ICONS["shield"]}</svg>'
+    return (f'<a class="help-entry help-card f-help" href="living/">\n'
+            f'  <h2 id="help-h">{E(C["title"])}</h2>\n'
+            f'  <p class="help-sub">{E(C["sub"])}</p>\n'
+            f'  <span class="hc-go">Find practical help <span aria-hidden="true">→</span></span>\n'
+            f'</a>\n'
+            f'    <p class="help-urgent f-urgent hc-urgent">{shield}<span>{PG["urgentLine"]}</span></p>')
+
+# homepage: a compact card in the hero, after the lead. Rewritten between markers on every build, so the hand-authored page
+# stays in sync with the data. The full chooser is on /living/ (below).
 _ip = ROOT / "index.html"
 _ih = _ip.read_text(encoding="utf-8")
 _m = re.search(r"(<!-- help-entry:start[^>]*-->\n)[\s\S]*?(\s*<!-- help-entry:end -->)", _ih)
 assert _m, "index.html: help-entry markers missing"
-_new = _ih[:_m.end(1)] + "    " + chooser_html("help") + _ih[_m.start(2):]
+_new = _ih[:_m.end(1)] + "    " + home_card_html() + _ih[_m.start(2):]
 if _new != _ih:
     _ip.write_text(_new, encoding="utf-8")
 
