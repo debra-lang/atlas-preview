@@ -321,6 +321,8 @@ a.drow{color:var(--text)} a.drow:hover{text-decoration:none;background:var(--sur
 .hero-jump:focus-visible{outline:2px solid var(--c-promising);outline-offset:2px}
 :root{--hj-ink:color-mix(in srgb,var(--c-strong) 82%,var(--text))}
 :root[data-theme="light"]{--hj-ink:color-mix(in srgb,var(--c-strong) 62%,var(--text))}
+/* owner request, 5 Dec 2026: "Top 10 Tinnitus Treatments" (only those words) in the same green as "Explore the Top 10 treatments" */
+#top10-rankings .t10-em{color:var(--hj-ink)}
 @media(prefers-reduced-motion:reduce){.hero-jump,.hero-jump .hj-ic{transition:none}.hero-jump:hover .hj-ic{transform:none}}
 @media print{.hero-jump{display:none}}
 .section{padding:22px 0 4px}
