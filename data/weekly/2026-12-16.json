@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "title": "Automated research scan — 3 update(s)",
+  "automated": true,
+  "items": [
+    {
+      "kind": "news",
+      "treatment": "",
+      "importance": "Not yet assessed",
+      "title": "72 new item(s) were evaluated automatically and are awaiting editorial review",
+      "whyMatters": "Automated evaluation of new research is running in a review phase: an editor checks its results before anything is published. The scan collected and evaluated the items it found, but none of them has been published yet. This is not a finding that nothing important was published. The evidence assessment shown on this site is unchanged until the items are reviewed.",
+      "summary": "Sources checked: PubMed (title/abstract + MeSH), ClinicalTrials.gov (condition + full-text), Watched feeds (FDA press, NIH, journals), FDA databases (510k/PMA/MAUDE — openFDA), News-wire intelligence (labeled, never evidence), Guideline page watcher (AAO-HNSF, NICE). Items awaiting editorial review: 72.",
+      "url": "",
+      "detail": {
+        "changesAssessment": "Not assessed yet — the current evidence assessment is unchanged."
+      }
+    },
+    {
+      "kind": "trial",
+      "treatment": "trtl-913",
+      "title": "Trial status change: NCT07777549 is now 'Recruiting'",
+      "importance": "Does Not Change Current Evidence",
+      "whyMatters": "The registry entry for this trial moved from 'Not yet recruiting (est. start Sept 2026)' to 'Recruiting'. Status changes are verified directly against ClinicalTrials.gov.",
+      "summary": "TRTL-913 (GABA-A positive allosteric modulator) Phase 2a for tinnitus — sponsor Tortugas Neuroscience. Status verified at the registry on 2026-12-16.",
+      "url": "https://clinicaltrials.gov/study/NCT07777549",
+      "detail": {
+        "identifier": "NCT07777549",
+        "source": "ClinicalTrials.gov (authoritative registry)",
+        "changesAssessment": "No — trial status only."
+      }
+    },
+    {
+      "kind": "trial",
+      "treatment": "cochlear-implants",
+      "title": "Trial status change: NCT06641999 is now 'Active, not recruiting'",
+      "importance": "Does Not Change Current Evidence",
+      "whyMatters": "The registry entry for this trial moved from 'Recruiting (verified at ClinicalTrials.gov 2026-09-25)' to 'Active, not recruiting'. Status changes are verified directly against ClinicalTrials.gov.",
+      "summary": "Dedicated tinnitus implant evaluation — sponsor Cochlear Ltd. Status verified at the registry on 2026-12-16.",
+      "url": "https://clinicaltrials.gov/study/NCT06641999",
+      "detail": {
+        "identifier": "NCT06641999",
+        "source": "ClinicalTrials.gov (authoritative registry)",
+        "changesAssessment": "No — trial status only."
+      }
+    }
+  ]
+}

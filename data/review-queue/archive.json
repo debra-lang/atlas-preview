@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "archivedAt": "2026-12-16T07:37:10",
+      "reason": "correction notice: concerns an article we do not cite - archived as context",
+      "relevanceCategory": null,
+      "item": {
+        "id": "pubmed-42821511",
+        "kind": "study",
+        "title": "Correction: Objective measurement of tinnitus using functional near-infrared spectroscopy and machine learning.",
+        "source": "PloS one",
+        "date": "2026 Oct 1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42821511/"
+      },
+      "notice": {
+        "kind": "correction",
+        "detectedBy": "title",
+        "targetDois": [
+          "10.1371/journal.pone.0241695"
+        ],
+        "targetPmids": [],
+        "resolution": "uncited",
+        "studyIds": [],
+        "matchedByTitle": false
+      }
+    },
+    {
       "archivedAt": "2026-09-26T06:09:12",
       "reason": "relevance category 4 (secondary-outcome/adjacent context) — archived as context; never treated as tinnitus treatment evidence",
       "relevanceCategory": 4,

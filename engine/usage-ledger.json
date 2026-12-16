@@ -2,9 +2,12 @@
   "runs": [
     {
       "date": "2026-12-16",
-      "runId": "49738760996.1",
-      "state": "reserved",
-      "estimatedCostUSD": 10.0
+      "model": "claude-opus-5",
+      "attempted": 72,
+      "inputTokens": 886604,
+      "outputTokens": 214786,
+      "estimatedCostUSD": 9.803,
+      "runId": "49738760996.1"
     }
   ]
 }

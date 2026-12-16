@@ -1,19 +1,19 @@
 {
   "schedule": "The 1st and 15th of every month, scheduled for 06:00 America/Los_Angeles (timezone-aware — stays 6 AM Pacific through PST/PDT); GitHub often starts scheduled runs hours late, so a run may begin any time that day, via GitHub Actions (.github/workflows/weekly.yml); local Task Scheduler task disabled",
-  "nextScheduled": "2026-12-15 06:00 America/Los_Angeles",
-  "lastAttempt": "2026-12-02T12:15:30",
+  "nextScheduled": "2027-01-01 06:00 America/Los_Angeles",
+  "lastAttempt": "2026-12-16T06:53:24",
   "sources": [
     {
       "name": "PubMed (title/abstract + MeSH)",
       "checked": true,
-      "count": 60,
+      "count": 76,
       "error": null,
       "lookbackDays": 20
     },
     {
       "name": "ClinicalTrials.gov (condition + full-text)",
       "checked": true,
-      "count": 24,
+      "count": 30,
       "error": null,
       "lookbackDays": 20
     },
@@ -21,7 +21,39 @@
       "name": "Watched feeds (FDA press, NIH, journals)",
       "checked": true,
       "count": 0,
-      "error": null
+      "error": null,
+      "feeds": [
+        {
+          "name": "FDA press announcements",
+          "entries": 20,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "FDA MedWatch safety alerts",
+          "entries": 20,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "NIH news releases",
+          "entries": 10,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "Nature Communications",
+          "entries": 8,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "Scientific Reports",
+          "entries": 8,
+          "kept": 0,
+          "error": null
+        }
+      ]
     },
     {
       "name": "FDA databases (510k/PMA/MAUDE — openFDA)",
@@ -32,52 +64,83 @@
     {
       "name": "News-wire intelligence (labeled, never evidence)",
       "checked": true,
-      "count": 1,
+      "count": 0,
       "error": null
     },
     {
       "name": "Guideline page watcher (AAO-HNSF, NICE)",
       "checked": true,
-      "count": 1,
+      "count": 0,
       "error": null
     }
   ],
-  "examined": 86,
-  "newItems": 74,
+  "examined": 106,
+  "newItems": 71,
   "published": 0,
-  "rejectedDuplicates": 0,
+  "rejectedDuplicates": 1,
   "rejectedIrrelevant": 0,
   "held": 0,
   "publishedUnderEvaluation": 0,
-  "heldAwaitingEvaluation": 247,
-  "trialStatusUpdates": 1,
+  "heldAwaitingEvaluation": 242,
+  "trialStatusUpdates": 2,
   "errors": [],
   "listings": {
-    "listed": 41,
-    "screenedOut": 30,
-    "ownerHeld": 1,
+    "ownerHeld": 3,
+    "listed": 42,
+    "screenedOut": 26,
     "updated": 1,
-    "total": 119
+    "total": 161
   },
   "evaluation": {
-    "state": "disabled",
-    "reason": "automated evaluation is switched off in engine/eval_settings.json (it runs only when \"enabled\" is true)",
-    "disabledSince": "2026-10-21",
+    "state": "ok",
+    "attempted": 72,
+    "succeeded": 72,
+    "failed": 0,
+    "parseErrors": 0,
+    "failureKinds": {},
+    "nearMisses": 0,
+    "maxOutputTokens": 4976,
+    "errorClasses": {},
+    "fatal": null,
+    "reason": null,
+    "screenedWithoutAI": 1,
+    "recordUnavailable": 0,
+    "usage": {
+      "inputTokens": 886604,
+      "outputTokens": 214786,
+      "estimatedCostUSD": 9.803,
+      "model": "claude-opus-5"
+    },
+    "runShareUSD": 10.0,
     "mode": "staged",
     "budget": {
       "monthlyUSD": 20.0,
-      "spentUSD": 0.0,
-      "fraction": 0.0
+      "spentUSD": 9.803,
+      "fraction": 0.49
     },
-    "awaitingEvaluation": 234,
-    "paused": 8
+    "awaitingEvaluation": 228,
+    "paused": 10,
+    "backlog": {
+      "waiting": 228,
+      "priority": 68,
+      "oldestDays": 45,
+      "oldestPriorityDays": 45,
+      "oldestUnreadDays": 1,
+      "oldestPriorityUnreadDays": 1
+    }
   },
-  "retractionFindings": 3,
-  "retractionErrata": 3,
-  "paused": 8,
   "staged": {
-    "pending": 0,
-    "new": 0
+    "new": 72,
+    "pending": 72,
+    "oldestDays": 0
   },
-  "lastSuccess": "2026-12-02T12:15:30"
+  "paused": 10,
+  "archived": 1,
+  "notices": {
+    "cited": 0,
+    "uncited": 1,
+    "unresolved": 0
+  },
+  "holdMarksAwaitingOwner": 3,
+  "lastSuccess": "2026-12-16T06:53:24"
 }

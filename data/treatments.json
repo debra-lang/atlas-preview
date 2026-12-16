@@ -592,6 +592,11 @@
     ],
     "latest": [
       {
+        "date": "2026-12-16",
+        "text": "Trial status change: NCT06641999 is now 'Active, not recruiting'",
+        "url": "https://clinicaltrials.gov/study/NCT06641999"
+      },
+      {
         "date": "2026-10-01",
         "dateLabel": "October 2026",
         "added": "2026-10-20",
@@ -1247,6 +1252,11 @@
       }
     ],
     "latest": [
+      {
+        "date": "2026-12-16",
+        "text": "Trial status change: NCT07777549 is now 'Recruiting'",
+        "url": "https://clinicaltrials.gov/study/NCT07777549"
+      },
       {
         "date": "2026-04-15",
         "text": "Tortugas launches with four Phase 2-stage neuro assets including TRTL-913 for tinnitus.",

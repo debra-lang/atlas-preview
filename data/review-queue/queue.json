@@ -1,13 +1,136 @@
 {
-  "lastScan": "2026-12-02",
+  "lastScan": "2026-12-16",
   "items": [
     {
-      "id": "pubmed-43119819",
+      "id": "pubmed-43193292",
       "kind": "study",
-      "title": "Neuroinflammation and Tinnitus: Human Evidence and Clinical Implications.",
+      "title": "The Shared Pathophysiology of Tinnitus and Sound Hypersensitivity Disorders.",
       "source": "Otolaryngologic clinics of North America",
-      "date": "2026 Dec 1",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43119819/",
+      "date": "2026 Dec 16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43193292/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43193292"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43193291",
+      "kind": "study",
+      "title": "Turn the Volume Down, Please: Tinnitus and Hyperacusis.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43193291/",
+      "pubtypes": [
+        "Editorial"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 0,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": false
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43193291"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43190346",
+      "kind": "study",
+      "title": "The 'Hidden' Mental Distress of Tinnitus: A Lived Experience Narrative.",
+      "source": "Journal of psychiatric and mental health nursing",
+      "date": "2026 Dec 15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43190346/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 13,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43190346"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43183212",
+      "kind": "study",
+      "title": "Circulating Endocannabinoid Levels Association With Tinnitus.",
+      "source": "Ear and hearing",
+      "date": "2026 Dec 14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43183212/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 14,
+        "tinMesh": false,
+        "tracked": [
+          "cannabis-cbd"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43183212"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43180351",
+      "kind": "study",
+      "title": "What Shapes Response to Sound Therapy for Tinnitus? A Narrative Review of the Evidence Since 2019.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43180351/",
       "pubtypes": [
         "Journal Article",
         "Review"
@@ -20,20 +143,1607 @@
         "tinAbs": 2,
         "tinMesh": false,
         "tracked": [
-          "off-label-drugs"
+          "digital-cbt",
+          "sound-therapy"
         ],
         "safety": [],
-        "safetyWeak": [
-          "injury"
-        ],
+        "safetyWeak": [],
         "animalOnly": false,
         "hasAbstract": true
       },
       "listed": {
-        "on": "2026-12-02",
+        "on": "2026-12-16",
         "outcome": "listed",
-        "key": "PMID 43119819"
-      }
+        "key": "PMID 43180351"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43178805",
+      "kind": "study",
+      "title": "Nontuberculous Mycobacterial pulmonary disease in a patient with mitochondrial myopathy: a case report.",
+      "source": "Le infezioni in medicina",
+      "date": "2026 Dec 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43178805/",
+      "pubtypes": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [
+          "off-label-drugs"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43178361",
+      "kind": "study",
+      "title": "Mapping the triple-network reorganization in tinnitus: an integrated multimodal MRI pathway to targetable core hubs.",
+      "source": "Brain communications",
+      "date": "2026 Dec 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43178361/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 4,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43178361"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43178315",
+      "kind": "study",
+      "title": "Importance of Speech-Recognition Tests for Diagnosis of Cerebellopontine Angle Meningioma.",
+      "source": "Case reports in otolaryngology",
+      "date": "2026 Dec 10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43178315/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43175392",
+      "kind": "study",
+      "title": "Pulsatile Tinnitus, Dizziness, and Venous Outflow Physiology: A Retrospective Cohort Study and a Proposed Otology-Led Diagnostic Pathway.",
+      "source": "Journal of clinical medicine",
+      "date": "2026 Dec 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43175392/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [
+          "sswr",
+          "venous-stenting"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43175392"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43175362",
+      "kind": "study",
+      "title": "Towards Better Interpretation of Hyperacusis Assessment Questionnaire Scores: Reference Values in a Clinical Sample.",
+      "source": "Journal of clinical medicine",
+      "date": "2026 Dec 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43175362/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43173085",
+      "kind": "study",
+      "title": "Migraine, Central Sensitization, and Tinnitus: What Is the Link?",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43173085/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 3,
+        "tinMesh": false,
+        "tracked": [
+          "off-label-drugs"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43173085"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43173084",
+      "kind": "study",
+      "title": "Bimodal Neurostimulation for Tinnitus: Mechanisms, Devices, and Clinical Evidence.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43173084/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [
+          "shore-bimodal"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43173084"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43173083",
+      "kind": "study",
+      "title": "Neuromodulation for Tinnitus: Mechanistic Targets and Clinical Meaningfulness for Loudness and Suffering.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43173083/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 3,
+        "tinMesh": false,
+        "tracked": [
+          "lenire",
+          "shore-bimodal"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "topicHold": "lenire-neuromod"
+    },
+    {
+      "id": "pubmed-43172756",
+      "kind": "study",
+      "title": "Non-invasive stimulation of the greater occipital nerve paired with attention-demanding auditory perceptual learning for chronic tonal tinnitus: protocol for a double-blind, sham-controlled randomised controlled trial in Dublin, Ireland.",
+      "source": "BMJ open",
+      "date": "2026 Dec 11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43172756/",
+      "pubtypes": [
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 11,
+        "tinMesh": true,
+        "tracked": [
+          "tavns"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43172756"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43171994",
+      "kind": "study",
+      "title": "Speech-in-noise perception, cognitive performance, and auditory P300 responses in normal hearing young adults with and without chronic tinnitus.",
+      "source": "Hearing research",
+      "date": "2026 Dec 8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43171994/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 5,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43171994"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43167605",
+      "kind": "study",
+      "title": "Tinnitus revealing a multifocal tuberculosis: a case study.",
+      "source": "BMC infectious diseases",
+      "date": "2026 Sep 21",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43167605/",
+      "pubtypes": [
+        "Journal Article",
+        "Case Reports"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 4,
+        "tinMesh": true,
+        "tracked": [
+          "off-label-drugs"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43167605"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43167223",
+      "kind": "study",
+      "title": "Infra-Annular and Facial Recess Approaches for Jugular Bulb Resurfacing in Pulsatile Tinnitus.",
+      "source": "The Laryngoscope",
+      "date": "2026 Dec 10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43167223/",
+      "pubtypes": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [
+          "sswr",
+          "venous-stenting"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43167223"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43164892",
+      "kind": "study",
+      "title": "[Tinnitus intensive program-Koblenz model].",
+      "source": "HNO",
+      "date": "2026 Dec 10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43164892/",
+      "pubtypes": [
+        "English Abstract",
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43164892"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43162367",
+      "kind": "study",
+      "title": "New approaches to the management of tinnitus associated with temporomandibular and cervical dysfunction: a systematic review.",
+      "source": "European journal of physical and rehabilitation medicine",
+      "date": "2026 Dec 10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43162367/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 6,
+        "tinMesh": false,
+        "tracked": [
+          "acupuncture",
+          "digital-cbt",
+          "somatic-physio"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43162367"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43158374",
+      "kind": "study",
+      "title": "Association of GDNF-AS1 rs62360233 polymorphism with chronic tinnitus: a case-control study.",
+      "source": "The Journal of laryngology and otology",
+      "date": "2026 Dec 9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43158374/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 4,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43158374"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43157671",
+      "kind": "study",
+      "title": "Visualization of the Estimated Hypoglossal Nerve Trajectory Using 3D Roadmapping during Transvenous Embolization of an Anterior Condylar Confluence Dural Arteriovenous Fistula.",
+      "source": "Journal of neuroendovascular therapy",
+      "date": "2026 Dec 8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43157671/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [
+          "sswr",
+          "venous-stenting"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43157635",
+      "kind": "study",
+      "title": "Cavernous sinus-invading cranial base metastasis from renal clear cell carcinoma: a case report.",
+      "source": "International journal of surgery case reports",
+      "date": "2026 Nov 12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43157635/",
+      "pubtypes": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43154969",
+      "kind": "study",
+      "title": "Differentiating Tinnitus, Reactive Tinnitus, Recruitment, Sound Distortion (Dysacusis, Diplacusis) and Sound Hypersensitivity (Hyperacusis, Noxacusis, Misophonia, Phonophobia).",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 8",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43154969/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43154969"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43152505",
+      "kind": "study",
+      "title": "Neural signatures of altered adaptation to repetitive auditory stimulation in tinnitus.",
+      "source": "Scientific reports",
+      "date": "2026 Sep 6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152505/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 6,
+        "tinMesh": true,
+        "tracked": [
+          "sound-therapy"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43152505"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43152140",
+      "kind": "study",
+      "title": "Cerebellopontine Angle Epidermoid Cyst With a Focal White Component and Target-Like Appearance: A Case Report.",
+      "source": "Cureus",
+      "date": "2026 Nov 6",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43152140/",
+      "pubtypes": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43150002",
+      "kind": "study",
+      "title": "EXPRESS: 4D Flow MRI in Cerebrovascular Disease and Normal Pressure Hydrocephalus: From Flow Characterization to Clinical Translation.",
+      "source": "Journal of cerebral blood flow and metabolism : official journal of the International Society of Cerebral Blood Flow and Metabolism",
+      "date": "2026 Dec 7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43150002/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [
+          "sswr",
+          "venous-stenting"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43149442",
+      "kind": "study",
+      "title": "Cognitive Behavioral Therapy for Tinnitus: History and Update.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149442/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 3,
+        "tinMesh": false,
+        "tracked": [
+          "cbt"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43149442"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43145015",
+      "kind": "study",
+      "title": "Epstein-Barr Virus-Positive Diffuse Large B-Cell Lymphoma of the Nasopharynx Presenting With Neck Pain: A Case Report.",
+      "source": "Cancer reports (Hoboken, N.J.)",
+      "date": "2026 Dec",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43145015/",
+      "pubtypes": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [
+          "off-label-drugs"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43142303",
+      "kind": "study",
+      "title": "Nutritional metabolism regulation combined with percutaneous vagus nerve stimulation for the treatment of chronic subjective tinnitus: clinical application of personalised incisional music combined with nutritional health.",
+      "source": "Archives of physiology and biochemistry",
+      "date": "2026 Dec 5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43142303/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 3,
+        "tinMesh": false,
+        "tracked": [
+          "tavns",
+          "vns-paired"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43142303"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43141520",
+      "kind": "study",
+      "title": "Clinical Characteristics and Botulinum Toxin Treatment Outcomes in 20 Patients with Isolated Palatal Tremor.",
+      "source": "Tremor and other hyperkinetic movements (New York, N.Y.)",
+      "date": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43141520/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": true,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43141520"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43140399",
+      "kind": "study",
+      "title": "A case of objective, debilitating venous pulsatile tinnitus diagnosed and successfully treated by catheter angiography that was initially missed with CTA and MRI imaging.",
+      "source": "Radiology case reports",
+      "date": "2026 Nov 25",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43140399/",
+      "pubtypes": [
+        "Case Reports",
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 4,
+        "tinMesh": false,
+        "tracked": [
+          "sswr",
+          "venous-stenting"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43140399"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43134604",
+      "kind": "study",
+      "title": "Non-invasive Topographic Sculpting of the Mammalian Auditory Cortex with Low-intensity Focused Ultrasound: A Platform for Personalized Editing of Sensory Representations.",
+      "source": "bioRxiv : the preprint server for biology",
+      "date": "2026 Nov 27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43134604/",
+      "pubtypes": [
+        "Journal Article",
+        "Preprint"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [
+          "lenire",
+          "tus"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43133962",
+      "kind": "study",
+      "title": "Persistent Aural-Muscular Dysfunction Syndrome (PAMDS).",
+      "source": "The Laryngoscope",
+      "date": "2026 Dec 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43133962/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 0,
+        "tinMesh": false,
+        "tracked": [
+          "cbt",
+          "somatic-physio"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 0, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43130035",
+      "kind": "study",
+      "title": "Endoscopic Resection of Temporal Bone Paragangliomas: A Case Series.",
+      "source": "Otolaryngology--head and neck surgery : official journal of American Academy of Otolaryngology-Head and Neck Surgery",
+      "date": "2026 Dec 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43130035/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [
+          "sswr",
+          "venous-stenting"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43129862",
+      "kind": "study",
+      "title": "COVID-19 Silently Affects Auditory Function.",
+      "source": "International archives of otorhinolaryngology",
+      "date": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43129862/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43129847",
+      "kind": "study",
+      "title": "Can Tinnitus Patients 'Hear' Their Temporomandibular Disorder Pain? A Proof-of-Concept Study.",
+      "source": "International archives of otorhinolaryngology",
+      "date": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43129847/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 7,
+        "tinMesh": false,
+        "tracked": [
+          "lenire",
+          "somatic-physio"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43129847"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43129251",
+      "kind": "study",
+      "title": "Histamine intolerance as a food-intolerance mechanism in otorhinolaryngology: from dietary histamine load to the ENT symptom spectrum and a lifespan-aware, diet-first management.",
+      "source": "Frontiers in nutrition",
+      "date": "2026 Nov 18",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43129251/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [
+          "supplements"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43127353",
+      "kind": "study",
+      "title": "Hearing health where audiologists are scarce: a pilot hearing screening of students and school staff in rural Mississippi.",
+      "source": "BMC public health",
+      "date": "2026 Aug 25",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43127353/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 3,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43127353"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43126796",
+      "kind": "study",
+      "title": "From Algorithmic Promise to Clinical Trust: Artificial Intelligence in Tinnitus Care.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43126796/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43126796"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43126795",
+      "kind": "study",
+      "title": "Somatosensory Tinnitus: Recent Evidence, Diagnostic Controversies, and Clinical Implications.",
+      "source": "Otolaryngologic clinics of North America",
+      "date": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43126795/",
+      "pubtypes": [
+        "Journal Article",
+        "Review"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [
+          "somatic-physio"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43126795"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43126317",
+      "kind": "study",
+      "title": "Clinical and Radiographic Outcomes of Fully Covered Versus Not Fully Covered Sigmoid Sinus Diverticulum in Venous Sinus Stenting for Pulsatile Tinnitus.",
+      "source": "World neurosurgery",
+      "date": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43126317/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 2,
+        "tinMesh": false,
+        "tracked": [
+          "sswr",
+          "venous-stenting"
+        ],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43126317"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43123437",
+      "kind": "study",
+      "title": "Prevalence, Characteristics, and Associated Factors of Tinnitus in Lebanon, Jordan, and Syria: A Multinational Cross-Sectional Study.",
+      "source": "Journal of epidemiology and global health",
+      "date": "2026 Dec 2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43123437/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 8,
+        "tinMesh": true,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "PMID 43123437"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "pubmed-43108438",
+      "kind": "study",
+      "title": "Evaluating the prevalence of inner ear symptoms in spontaneous intra-cranial hypotension and accompanying co-morbidities.",
+      "source": "The Journal of laryngology and otology",
+      "date": "2026 Nov 30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43108438/",
+      "pubtypes": [
+        "Journal Article"
+      ],
+      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "triage": {
+        "tinAbs": 1,
+        "tinMesh": false,
+        "tracked": [],
+        "safety": [],
+        "safetyWeak": [],
+        "animalOnly": false,
+        "hasAbstract": true
+      },
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT06641999-2026-12-04",
+      "kind": "trial",
+      "title": "Evaluating How a Tinnitus Implant Affects Tinnitus Loudness in Adults With Chronic Tinnitus and Varying Levels of Hearing Loss",
+      "source": "Cochlear",
+      "date": "2026-12-04",
+      "url": "https://clinicaltrials.gov/study/NCT06641999",
+      "summary": "Trial update — status: ACTIVE_NOT_RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT06641999"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07970391-2026-12-08",
+      "kind": "trial",
+      "title": "Exercise Effect on Life Quality in Tinniuts Older Patients With Vitamin-D Deficiency",
+      "source": "Cairo University",
+      "date": "2026-12-08",
+      "url": "https://clinicaltrials.gov/study/NCT07970391",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07970391"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07158034-2026-12-10",
+      "kind": "trial",
+      "title": "Investigating EEG as a Biomarker for Tinnitus Improvement After Bimodal Stimulation",
+      "source": "University of Minnesota",
+      "date": "2026-12-10",
+      "url": "https://clinicaltrials.gov/study/NCT07158034",
+      "summary": "Trial update — status: ACTIVE_NOT_RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "topicHold": "lenire-neuromod"
+    },
+    {
+      "id": "ctgov-NCT07515482-2026-12-02",
+      "kind": "trial",
+      "title": "Manual Acupuncture for Acute Primary Tinnitus",
+      "source": "Dan Bing",
+      "date": "2026-12-02",
+      "url": "https://clinicaltrials.gov/study/NCT07515482",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07515482"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07711249-2026-12-09",
+      "kind": "trial",
+      "title": "Clinical Benefit of Hearing Aid Tinnitus Feature on Tinnitus-Related Annoyance in Tinnitus Patients in Belgium",
+      "source": "Sonova AG",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT07711249",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07711249"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT06726928-2026-12-09",
+      "kind": "trial",
+      "title": "SiREX-Stent for the Treatment of SymptOmatic Lateral VEnous Sinus Stenosis",
+      "source": "Acandis GmbH",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT06726928",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT06726928"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07983521-2026-12-09",
+      "kind": "trial",
+      "title": "Research on Acute Psycho-educational Interventions for Distress in Tinnitus - Targeting Early Acute Treatment",
+      "source": "University Hospital, Antwerp",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT07983521",
+      "summary": "Trial update — status: NOT_YET_RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07983521"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07988175-2026-12-11",
+      "kind": "trial",
+      "title": "Effects of Hypnosis on Speech Understanding in Adults With Tinnitus",
+      "source": "Hopital La Musse",
+      "date": "2026-12-11",
+      "url": "https://clinicaltrials.gov/study/NCT07988175",
+      "summary": "Trial update — status: NOT_YET_RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07988175"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT06085885-2026-12-09",
+      "kind": "trial",
+      "title": "Tinnitus and Cochlear Implants",
+      "source": "University of Nottingham",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT06085885",
+      "summary": "Trial update — status: ENROLLING_BY_INVITATION. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT06085885"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07731230-2026-12-11",
+      "kind": "trial",
+      "title": "Biomodulator Patch for Subjective Tinnitus",
+      "source": "Murat Erinç",
+      "date": "2026-12-11",
+      "url": "https://clinicaltrials.gov/study/NCT07731230",
+      "summary": "Trial update — status: COMPLETED. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07731230"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07994064-2026-12-15",
+      "kind": "trial",
+      "title": "Hyperacusis and Loudness Perception in Fibromyalgia",
+      "source": "Istanbul Medeniyet University",
+      "date": "2026-12-15",
+      "url": "https://clinicaltrials.gov/study/NCT07994064",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07994064"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT06500975-2026-12-09",
+      "kind": "trial",
+      "title": "Long Term Outcomes After Vestibular Implantation",
+      "source": "Johns Hopkins University",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT06500975",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (0 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT05804448-2026-12-11",
+      "kind": "trial",
+      "title": "Effect of Altitude on Postdural Puncture Headache After Caesarean Delivery",
+      "source": "B.P. Koirala Institute of Health Sciences",
+      "date": "2026-12-11",
+      "url": "https://clinicaltrials.gov/study/NCT05804448",
+      "summary": "Trial update — status: COMPLETED. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07986810-2026-12-10",
+      "kind": "trial",
+      "title": "Cholesteatoma Disease Recidivism After Canal Wall up Tympanomastoidectomy With or Without Obliteration: a Randomized Controlled Trial (CLEAR-EAR)",
+      "source": "UMC Utrecht",
+      "date": "2026-12-10",
+      "url": "https://clinicaltrials.gov/study/NCT07986810",
+      "summary": "Trial update — status: ENROLLING_BY_INVITATION. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT02725463-2026-12-09",
+      "kind": "trial",
+      "title": "Multichannel Vestibular Implant Early Feasibility Study",
+      "source": "Johns Hopkins University",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT02725463",
+      "summary": "Trial update — status: ACTIVE_NOT_RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT05674786-2026-12-09",
+      "kind": "trial",
+      "title": "Vestibular Implantation to Treat Adult-Onset Bilateral Vestibular Hypofunction",
+      "source": "Johns Hopkins University",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT05674786",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (0 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07372313-2026-12-04",
+      "kind": "trial",
+      "title": "Prediction of Hypotension and Postdural Puncture Headache by Carotid Artery Corrected Flow Time",
+      "source": "TC Erciyes University",
+      "date": "2026-12-04",
+      "url": "https://clinicaltrials.gov/study/NCT07372313",
+      "summary": "Trial update — status: ACTIVE_NOT_RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (2 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT06898645-2026-12-15",
+      "kind": "trial",
+      "title": "Efficacy of Cerebellar Transcranial Magnetic Stimulation to Treat Hereditary Spinocerebellar Ataxias",
+      "source": "Xijing Hospital",
+      "date": "2026-12-15",
+      "url": "https://clinicaltrials.gov/study/NCT06898645",
+      "summary": "Trial update — status: COMPLETED. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT07977957-2026-12-07",
+      "kind": "trial",
+      "title": "Usability of the Intracochlear Catheter INCAT",
+      "source": "Sunnybrook Health Sciences Centre",
+      "date": "2026-12-07",
+      "url": "https://clinicaltrials.gov/study/NCT07977957",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "listed",
+        "key": "NCT07977957"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT06815692-2026-12-07",
+      "kind": "trial",
+      "title": "Interdisciplinary Interventions After mTBI",
+      "source": "Rune Skovgaard Rasmussen",
+      "date": "2026-12-07",
+      "url": "https://clinicaltrials.gov/study/NCT06815692",
+      "summary": "Trial update — status: NOT_YET_RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (4 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
+    },
+    {
+      "id": "ctgov-NCT05676944-2026-12-09",
+      "kind": "trial",
+      "title": "Vestibular Implantation in Older Adults",
+      "source": "Johns Hopkins University",
+      "date": "2026-12-09",
+      "url": "https://clinicaltrials.gov/study/NCT05676944",
+      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
+      "treatment": "",
+      "proposal": "",
+      "why": "",
+      "listed": {
+        "on": "2026-12-16",
+        "outcome": "screened-out",
+        "reason": "tinnitus is a passing mention in the registry record (0 mention(s), not in the title, conditions, keywords or a primary outcome)"
+      },
+      "queuedSince": "2026-12-16"
     },
     {
       "id": "pubmed-43119466",
@@ -62,38 +1772,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43119463",
-      "kind": "study",
-      "title": "Differentiating Vestibular Migraine from Ménière Disease: A Prospective Study of Clinical, Audiometric, Vestibular, and Delayed Contrast-Enhanced MRI Features.",
-      "source": "AJNR. American journal of neuroradiology",
-      "date": "2026 Dec 1",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43119463/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "harm"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43119167",
@@ -124,7 +1804,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43118809",
@@ -156,7 +1837,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43118809"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43118232",
@@ -185,7 +1867,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 0, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43118205",
@@ -218,7 +1901,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43118205"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43117900",
@@ -247,7 +1931,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43115693",
@@ -281,7 +1966,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43113859",
@@ -310,42 +1996,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43113859"
-      }
-    },
-    {
-      "id": "pubmed-43113436",
-      "kind": "study",
-      "title": "Safety and efficacy of SPI-1005 for prevention of tobramycin-induced ototoxicity in cystic fibrosis: A phase 2 trial.",
-      "source": "Journal of cystic fibrosis : official journal of the European Cystic Fibrosis Society",
-      "date": "2026 Nov 30",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43113436/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "off-label-drugs",
-          "spi-1005"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "ototoxic",
-          "ototoxicity"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43110859",
@@ -374,7 +2026,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43110859"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43106317",
@@ -405,7 +2058,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43105973",
@@ -438,7 +2092,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43105973"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43105840",
@@ -467,7 +2122,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43105840"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43105466",
@@ -500,7 +2156,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43103890",
@@ -529,7 +2186,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43103890"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43103889",
@@ -562,7 +2220,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43103889"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43103888",
@@ -599,7 +2258,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43103888"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43103887",
@@ -632,7 +2292,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43103887"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43102899",
@@ -664,7 +2325,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43102899"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43101906",
@@ -693,7 +2355,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43101906"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43099541",
@@ -724,7 +2387,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43099541"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43089286",
@@ -755,7 +2419,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43088323",
@@ -785,7 +2450,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43088323"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43088159",
@@ -814,39 +2480,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43081804",
-      "kind": "study",
-      "title": "How Safe Is Microsuction? A Systematic Review.",
-      "source": "Clinical otolaryngology : official journal of ENT-UK ; official journal of Netherlands Society for Oto-Rhino-Laryngology & Cervico-Facial Surgery",
-      "date": "2026 Nov 25",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43081804/",
-      "pubtypes": [
-        "Journal Article",
-        "Review"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "adverse events"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43081437",
@@ -877,7 +2512,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43081432",
@@ -907,73 +2543,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43081174",
-      "kind": "study",
-      "title": "Clarithromycin-Associated Carbamazepine Toxicity Presenting as a Posterior Circulation Stroke Mimic.",
-      "source": "Cureus",
-      "date": "2026 Oct 25",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43081174/",
-      "pubtypes": [
-        "Case Reports",
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "stroke"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43079678",
-      "kind": "study",
-      "title": "The real-world analysis of tinnitus-related adverse events across systemic medications: a pharmacovigilance study based on the FAERS and WHO-VigiAccess databases.",
-      "source": "BMC pharmacology & toxicology",
-      "date": "2026 Sep 1",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43079678/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 7,
-        "tinMesh": true,
-        "tracked": [
-          "off-label-drugs"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "adverse event",
-          "adverse events"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "listed",
-        "key": "PMID 43079678"
-      }
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43078704",
@@ -1003,7 +2574,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43078704"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43078703",
@@ -1036,7 +2608,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43078703"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43078702",
@@ -1069,7 +2642,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43078702"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43078701",
@@ -1101,7 +2675,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43078701"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43077426",
@@ -1130,7 +2705,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43077426"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43075205",
@@ -1159,7 +2735,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43075205"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43074150",
@@ -1190,7 +2767,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43074150"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43073879",
@@ -1221,7 +2799,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 0, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43069175",
@@ -1253,7 +2832,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43069175"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43066750",
@@ -1282,42 +2862,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43066750"
-      }
-    },
-    {
-      "id": "pubmed-43065663",
-      "kind": "study",
-      "title": "10 Hz repetitive transcranial magnetic stimulation for nitrous oxide dependence: a case report.",
-      "source": "Frontiers in psychiatry",
-      "date": "2026 Nov 6",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43065663/",
-      "pubtypes": [
-        "Case Reports",
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "rtms",
-          "supplements"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "hospitalization"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43063399",
@@ -1346,7 +2892,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43061343",
@@ -1375,7 +2922,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43061343"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43061221",
@@ -1404,7 +2952,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43056775",
@@ -1434,7 +2983,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43050753",
@@ -1464,72 +3014,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43050753"
-      }
-    },
-    {
-      "id": "pubmed-43046497",
-      "kind": "study",
-      "title": "Teprotumumab for dysthyroid optic neuropathy: a systematic review and pooled analysis of 81 eyes evaluating outcomes, safety, and durability.",
-      "source": "Orbit (Amsterdam, Netherlands)",
-      "date": "2026 Nov 17",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43046497/",
-      "pubtypes": [
-        "Journal Article",
-        "Review"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "adverse events"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43041836",
-      "kind": "study",
-      "title": "Immune heterogeneity and the immune-barrier-hydrops framework in Ménière's disease: current evidence, uncertainties, and testable hypotheses.",
-      "source": "Frontiers in immunology",
-      "date": "2026 Nov 2",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43041836/",
-      "pubtypes": [
-        "Journal Article",
-        "Review",
-        "Research Support, Non-U.S. Gov't"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "injury"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43039844",
@@ -1563,7 +3049,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43037541",
@@ -1594,39 +3081,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43037541"
-      }
-    },
-    {
-      "id": "pubmed-43037245",
-      "kind": "study",
-      "title": "The Inner Ear Enigma: Microvascular Occlusions as a Mechanism for Sudden Audiovestibular Dysfunction.",
-      "source": "The Laryngoscope",
-      "date": "2026 Nov 16",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43037245/",
-      "pubtypes": [
-        "Case Reports",
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "injury"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "pubmed-43037022",
@@ -1655,7 +3111,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "PMID 43037022"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT05963542-2026-11-16",
@@ -1672,7 +3129,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT05963542"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07558837-2026-11-25",
@@ -1689,7 +3147,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT07558837"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07941648-2026-11-17",
@@ -1706,41 +3165,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT07941648"
-      }
-    },
-    {
-      "id": "ctgov-NCT07950033-2026-11-20",
-      "kind": "trial",
-      "title": "A Study to Evaluate the Effects of the EMF Harmony Products on Health Parameters Associated With EMF Radiation Exposure",
-      "source": "Life Harmony Energies, Inc.",
-      "date": "2026-11-20",
-      "url": "https://clinicaltrials.gov/study/NCT07950033",
-      "summary": "Trial update — status: ACTIVE_NOT_RECRUITING. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "listed",
-        "key": "NCT07950033"
-      }
-    },
-    {
-      "id": "ctgov-NCT04172766-2026-11-16",
-      "kind": "trial",
-      "title": "Apple Hearing Study",
-      "source": "Apple Inc.",
-      "date": "2026-11-16",
-      "url": "https://clinicaltrials.gov/study/NCT04172766",
-      "summary": "Trial update — status: TERMINATED. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "listed",
-        "key": "NCT04172766"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT03511807-2026-11-17",
@@ -1757,7 +3183,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT03511807"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07092033-2026-11-30",
@@ -1774,7 +3201,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT07092033"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07960667-2026-11-27",
@@ -1791,7 +3219,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT07960667"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07393880-2026-11-30",
@@ -1808,7 +3237,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT07393880"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT05434637-2026-11-18",
@@ -1825,7 +3255,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT05434637"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT06776705-2026-11-27",
@@ -1842,7 +3273,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT06776705"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07961525-2026-11-27",
@@ -1859,7 +3291,8 @@
         "on": "2026-12-02",
         "outcome": "listed",
         "key": "NCT07961525"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07757984-2026-11-19",
@@ -1876,7 +3309,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07702071-2026-11-30",
@@ -1893,24 +3327,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
-    },
-    {
-      "id": "ctgov-NCT07967843-2026-12-01",
-      "kind": "trial",
-      "title": "Safety, Feasibility, and Preliminary Efficacy of a Topical Chinese Herbal Medicine as an Adjunctive Therapy for Sudden Sensorineural Hearing Loss",
-      "source": "China Medical University Hospital",
-      "date": "2026-12-01",
-      "url": "https://clinicaltrials.gov/study/NCT07967843",
-      "summary": "Trial update — status: NOT_YET_RECRUITING. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-12-02",
-        "outcome": "listed",
-        "key": "NCT07967843"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07946315-2026-11-18",
@@ -1927,7 +3345,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (3 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT04069312-2026-11-23",
@@ -1944,7 +3363,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (0 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "ctgov-NCT07372313-2026-11-20",
@@ -1978,7 +3398,8 @@
         "on": "2026-12-02",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-12-02"
     },
     {
       "id": "newsintel-cilcare-cilcare-expands-therapeutic-pipeline-with-two-new-exclusive-licensing-agreements-with-sanofi-the-heari",
@@ -1991,19 +3412,8 @@
       "summary": "Company/news-wire intelligence item. NOT evidence — publishable only as a labeled company-reported development after verification.",
       "treatment": "",
       "proposal": "",
-      "why": ""
-    },
-    {
-      "id": "pagewatch-aao-hnsf-clinical-practice-guideline-tinnitus-2026-12-02",
-      "kind": "news",
-      "title": "Guideline page changed: AAO-HNSF Clinical Practice Guideline: Tinnitus",
-      "source": "Page watcher (content hash)",
-      "date": "2026-12-02",
-      "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/tinnitus/",
-      "summary": "The watched guideline page's content changed since the last scan. Review what changed — a guideline update is a potentially major evidence event.",
-      "treatment": "",
-      "proposal": "",
-      "why": ""
+      "why": "",
+      "queuedSince": "2026-12-16"
     },
     {
       "id": "pubmed-43034687",
@@ -2032,38 +3442,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43034687"
-      }
-    },
-    {
-      "id": "pubmed-43031718",
-      "kind": "study",
-      "title": "Head and neck symptoms during prolonged simulated weightlessness.",
-      "source": "Frontiers in physiology",
-      "date": "2026 Oct 30",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43031718/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "adverse events"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43025907",
@@ -2095,7 +3475,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43020593",
@@ -2124,7 +3505,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43020593"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43018965",
@@ -2157,7 +3539,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43018965"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43018463",
@@ -2190,7 +3573,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43018463"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43018247",
@@ -2219,7 +3603,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 0, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43014443",
@@ -2252,7 +3637,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43014443"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43014404",
@@ -2282,7 +3668,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43014072",
@@ -2311,7 +3698,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43014072"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43013507",
@@ -2342,7 +3730,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43010816",
@@ -2372,105 +3761,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43008911",
-      "kind": "study",
-      "title": "Transcriptional dynamics of glutamate excitotoxicity in the mammalian cochlea.",
-      "source": "Brain research",
-      "date": "2026 Nov 10",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43008911/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "regenerative"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "injury"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43008526",
-      "kind": "study",
-      "title": "Combining transcranial electrical and magnetic stimulation: a scoping review of neurophysiological and clinical studies.",
-      "source": "Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology",
-      "date": "2026 Oct 14",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43008526/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "rtms",
-          "tdcs"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "stroke"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-43008457",
-      "kind": "study",
-      "title": "Post-trauma acoustic environment and tinnitus susceptibility: Evidence for acoustic enrichment as a treatment strategy.",
-      "source": "Hearing research",
-      "date": "2026 Nov 4",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43008457/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 9,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "injury"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "listed",
-        "key": "PMID 43008457"
-      }
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43006214",
@@ -2500,44 +3792,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43006214"
-      }
-    },
-    {
-      "id": "pubmed-43005821",
-      "kind": "study",
-      "title": "Aberrant internal carotid artery as a pulsatile mass in the posterior pharyngeal wall: a case report.",
-      "source": "International journal of surgery case reports",
-      "date": "2026 Sep 24",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43005821/",
-      "pubtypes": [
-        "Case Reports",
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 3,
-        "tinMesh": false,
-        "tracked": [
-          "somatic-physio",
-          "sswr",
-          "venous-stenting"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "fatal",
-          "injury"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "listed",
-        "key": "PMID 43005821"
-      }
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43005404",
@@ -2566,7 +3822,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 43005404"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-43000552",
@@ -2597,39 +3854,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42996158",
-      "kind": "study",
-      "title": "Development and temporal validation of an explainable machine-learning model for identifying anxiety symptoms in adults with sudden sensorineural hearing loss.",
-      "source": "Frontiers in public health",
-      "date": "2026 Oct 23",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42996158/",
-      "pubtypes": [
-        "Journal Article",
-        "Validation Study"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "hospitalized"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42993801",
@@ -2664,7 +3890,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42993801"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42993024",
@@ -2693,7 +3920,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42993024"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42992588",
@@ -2756,7 +3984,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42983479",
@@ -2786,7 +4015,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42983344",
@@ -2815,7 +4045,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42982521",
@@ -2846,7 +4077,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42981592",
@@ -2875,7 +4107,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42979911",
@@ -2909,7 +4142,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42979911"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42979115",
@@ -2941,39 +4175,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42978578",
-      "kind": "study",
-      "title": "Case Report: Bilateral vestibulopathy associated with leptomeningeal metastasis.",
-      "source": "Frontiers in oncology",
-      "date": "2026 Oct 20",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42978578/",
-      "pubtypes": [
-        "Case Reports",
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "died"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42976031",
@@ -3002,7 +4205,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42976031"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42976027",
@@ -3032,7 +4236,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42976027"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42976020",
@@ -3061,7 +4266,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42976020"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42976014",
@@ -3091,7 +4297,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42976014"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42973638",
@@ -3120,7 +4327,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42973638"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42973397",
@@ -3150,7 +4358,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "PMID 42973397"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42970718",
@@ -3179,7 +4388,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42969307",
@@ -3210,7 +4420,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42967653",
@@ -3240,7 +4451,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07877701-2026-11-06",
@@ -3257,7 +4469,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "NCT07877701"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07893860-2026-11-10",
@@ -3274,24 +4487,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "NCT07893860"
-      }
-    },
-    {
-      "id": "ctgov-NCT04172766-2026-11-02",
-      "kind": "trial",
-      "title": "Apple Hearing Study",
-      "source": "Apple Inc.",
-      "date": "2026-11-02",
-      "url": "https://clinicaltrials.gov/study/NCT04172766",
-      "summary": "Trial update — status: TERMINATED. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "listed",
-        "key": "NCT04172766"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT05618002-2026-11-02",
@@ -3308,7 +4505,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "NCT05618002"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT05172011-2026-11-12",
@@ -3325,7 +4523,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (0 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07897318-2026-11-12",
@@ -3342,24 +4541,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "NCT07897318"
-      }
-    },
-    {
-      "id": "ctgov-NCT06249919-2026-11-02",
-      "kind": "trial",
-      "title": "A Phase 1b/2a, Study Evaluating the Safety, PK/PD and Efficacy of NS101 in Healthy Volunteers and SSNHL Patients",
-      "source": "Neuracle Science Co., LTD.",
-      "date": "2026-11-02",
-      "url": "https://clinicaltrials.gov/study/NCT06249919",
-      "summary": "Trial update — status: COMPLETED. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-15",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention in the registry record (2 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07526285-2026-11-13",
@@ -3376,7 +4559,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (4 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07915453-2026-11-10",
@@ -3393,7 +4577,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "NCT07915453"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07224711-2026-11-02",
@@ -3410,7 +4595,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (2 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07658521-2026-11-02",
@@ -3427,7 +4613,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07936825-2026-11-13",
@@ -3444,7 +4631,8 @@
         "on": "2026-11-15",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "ctgov-NCT07902414-2026-11-12",
@@ -3461,19 +4649,8 @@
         "on": "2026-11-15",
         "outcome": "listed",
         "key": "NCT07902414"
-      }
-    },
-    {
-      "id": "pagewatch-aao-hnsf-clinical-practice-guideline-tinnitus-2026-11-15",
-      "kind": "news",
-      "title": "Guideline page changed: AAO-HNSF Clinical Practice Guideline: Tinnitus",
-      "source": "Page watcher (content hash)",
-      "date": "2026-11-15",
-      "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/tinnitus/",
-      "summary": "The watched guideline page's content changed since the last scan. Review what changed — a guideline update is a potentially major evidence event.",
-      "treatment": "",
-      "proposal": "",
-      "why": ""
+      },
+      "queuedSince": "2026-11-15"
     },
     {
       "id": "pubmed-42964830",
@@ -3503,7 +4680,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42964702",
@@ -3537,42 +4715,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42960292",
-      "kind": "study",
-      "title": "Seronegative Propylthiouracil-Induced Reversible Bilateral Sensory Neural Hearing Loss Without Systemic Vasculitis: A Case Report and Review of Literature.",
-      "source": "Clinical case reports",
-      "date": "2026 Oct 29",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42960292/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "off-label-drugs"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "adverse event",
-          "ototoxic",
-          "ototoxicity"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42956687",
@@ -3601,39 +4745,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42956687"
-      }
-    },
-    {
-      "id": "pubmed-42956331",
-      "kind": "study",
-      "title": "Importance of Audiologist Screening for Suicidal Ideation in Individuals With Hearing Loss.",
-      "source": "American journal of audiology",
-      "date": "2026 Oct 29",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42956331/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [
-          "suicidal",
-          "suicide"
-        ],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42951068",
@@ -3662,7 +4775,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42951056",
@@ -3693,7 +4807,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42951056"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42946148",
@@ -3722,7 +4837,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42946148"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42942426",
@@ -3754,7 +4870,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42942176",
@@ -3787,101 +4904,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42942176"
-      }
-    },
-    {
-      "id": "pubmed-42941506",
-      "kind": "study",
-      "title": "Six-Month Trajectories of Symptoms, Perceived Recovery, and Functional Health in Ecuadorian Adults with COVID-19.",
-      "source": "Journal of clinical medicine",
-      "date": "2026 Oct 15",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42941506/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "hospitalized"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42937203",
-      "kind": "study",
-      "title": "The hidden burden of \"Telefono\" torture: A case series among People on the Move arriving in Agrigento, Italy.",
-      "source": "Torture : quarterly journal on rehabilitation of torture victims and prevention of torture",
-      "date": "2026 Oct 1",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42937203/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 11,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "injuries",
-          "injury"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42937203"
-      }
-    },
-    {
-      "id": "pubmed-42936426",
-      "kind": "study",
-      "title": "Model-Based Normal Tissue Complication Probability Comparison Between Proton and Photon Therapies for Brain Tumors Complying With Planning Study Guidelines.",
-      "source": "Advances in radiation oncology",
-      "date": "2026 Oct 19",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42936426/",
-      "pubtypes": [
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [
-          "adverse event"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42933001",
@@ -3913,7 +4937,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42932401",
@@ -3945,7 +4970,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42932401"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42930348",
@@ -3974,7 +5000,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42930341",
@@ -4003,7 +5030,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42930178",
@@ -4036,43 +5064,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42930151",
-      "kind": "study",
-      "title": "Cisplatin-Induced Ototoxicity in Head and Neck Cancer: A Systematic Review of Current Evidence, Clinical Implications, and the Need for Standardized Monitoring.",
-      "source": "Current oncology (Toronto, Ont.)",
-      "date": "2026 Sep 29",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42930151/",
-      "pubtypes": [
-        "Journal Article",
-        "Systematic Review",
-        "Review"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "off-label-drugs",
-          "supplements"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "ototoxicity"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42929767",
@@ -4101,7 +5094,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42928824",
@@ -4131,7 +5125,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 0, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42927347",
@@ -4160,41 +5155,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42927347"
-      }
-    },
-    {
-      "id": "pubmed-42925574",
-      "kind": "study",
-      "title": "Amygdala: Function and neural basis.",
-      "source": "Hearing research",
-      "date": "2026 Oct 16",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42925574/",
-      "pubtypes": [
-        "Journal Article",
-        "Review"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "lenire"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "harm"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42925295",
@@ -4224,40 +5186,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42924231",
-      "kind": "study",
-      "title": "Stereotactic Radiosurgery for an Unresectable Jugulotympanic Paraganglioma: Clinical Response and Acute Toxicity in a 70-Year-Old Patient.",
-      "source": "Cureus",
-      "date": "2026 Sep 22",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42924231/",
-      "pubtypes": [
-        "Case Reports",
-        "Journal Article"
-      ],
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 2,
-        "tinMesh": false,
-        "tracked": [
-          "sswr",
-          "venous-stenting"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42922877",
@@ -4289,7 +5219,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42922877"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42920682",
@@ -4318,7 +5249,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42913618",
@@ -4347,7 +5279,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42913618"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42910382",
@@ -4381,7 +5314,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42910382"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42910120",
@@ -4413,7 +5347,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42910120"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42906956",
@@ -4445,7 +5380,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42903802",
@@ -4474,7 +5410,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42903802"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT05618002-2026-10-28",
@@ -4508,7 +5445,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT07887932"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07211711-2026-10-22",
@@ -4525,24 +5463,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT07211711"
-      }
-    },
-    {
-      "id": "ctgov-NCT06799169-2026-10-27",
-      "kind": "trial",
-      "title": "Management of Acute Tinnitus With Migraine Medications",
-      "source": "University of California, Irvine",
-      "date": "2026-10-27",
-      "url": "https://clinicaltrials.gov/study/NCT06799169",
-      "summary": "Trial update — status: SUSPENDED. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "NCT06799169"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT06646302-2026-10-27",
@@ -4559,7 +5481,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT06646302"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07895004-2026-10-26",
@@ -4576,7 +5499,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT07895004"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT05650645-2026-10-27",
@@ -4593,7 +5517,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT05650645"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07893860-2026-10-26",
@@ -4661,7 +5586,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07658521-2026-10-28",
@@ -4681,57 +5607,6 @@
       }
     },
     {
-      "id": "ctgov-NCT05936034-2026-10-22",
-      "kind": "trial",
-      "title": "Comparative Study of the Quality of Life of Patients Suffering From OTOTOXICITY Due to Chemotherapy Based on Platinum Salts Fitted With a Hearing Aid Compared to Those Not Fitted.",
-      "source": "Institut de Cancérologie de Lorraine",
-      "date": "2026-10-22",
-      "url": "https://clinicaltrials.gov/study/NCT05936034",
-      "summary": "Trial update — status: ACTIVE_NOT_RECRUITING. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "NCT05936034"
-      }
-    },
-    {
-      "id": "ctgov-NCT06467526-2026-10-22",
-      "kind": "trial",
-      "title": "Efficacy and Safety of Hydroxychloroquine in the Treatment of Sudden Sensorineural Hearing Loss",
-      "source": "Chang Gung Memorial Hospital",
-      "date": "2026-10-22",
-      "url": "https://clinicaltrials.gov/study/NCT06467526",
-      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention in the registry record (4 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
-    },
-    {
-      "id": "ctgov-NCT04826237-2026-10-29",
-      "kind": "trial",
-      "title": "Oral Statins and Protection From Hearing Loss",
-      "source": "Northwestern University",
-      "date": "2026-10-29",
-      "url": "https://clinicaltrials.gov/study/NCT04826237",
-      "summary": "Trial update — status: TERMINATED. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "NCT04826237"
-      }
-    },
-    {
       "id": "newsintel-tinnitus-trial-toplines-lenire-now-included-in-u-s-ent-clinical-practice-guidelines-first-new-treatment-added-",
       "kind": "news",
       "title": "Lenire Now Included in U.S. ENT Clinical Practice Guidelines - First New Treatment Added by American Academy of Otolaryngology Since Establishment of the Academy's Tinnitus Guidelines - Yahoo Finance",
@@ -4740,18 +5615,6 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTVFucFg2WkdzWlJkRXdxXzYyTS1rOHljZzNLS25WTmtRcmRJWHp5RGhsQnBRQlZFWm5tS1k0WXdRU2dpT2t1Sno4WWJONG5BSnJ4RzVSVTl5SGdUSzhNX0E2RUFaX1NHQTFjY0JWN0tGSVhuajZoalVoNkZGb1FYUjRzZU9taVUtYVd0ZUZ1OA?oc=5",
       "intelligenceOnly": true,
       "summary": "Company/news-wire intelligence item. NOT evidence — publishable only as a labeled company-reported development after verification.",
-      "treatment": "",
-      "proposal": "",
-      "why": ""
-    },
-    {
-      "id": "pagewatch-aao-hnsf-clinical-practice-guideline-tinnitus-2026-11-01",
-      "kind": "news",
-      "title": "Guideline page changed: AAO-HNSF Clinical Practice Guideline: Tinnitus",
-      "source": "Page watcher (content hash)",
-      "date": "2026-11-01",
-      "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/tinnitus/",
-      "summary": "The watched guideline page's content changed since the last scan. Review what changed — a guideline update is a potentially major evidence event.",
       "treatment": "",
       "proposal": "",
       "why": ""
@@ -4774,54 +5637,6 @@
       }
     },
     {
-      "id": "ctgov-NCT07885176-2026-10-21",
-      "kind": "trial",
-      "title": "Deep Repetitive Transcranial Magnetic Stimulation in the Treatment of Tinnitus",
-      "source": "University of Regensburg",
-      "date": "2026-10-21",
-      "url": "https://clinicaltrials.gov/study/NCT07885176",
-      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "NCT07885176"
-      }
-    },
-    {
-      "id": "pubmed-42900640",
-      "kind": "study",
-      "title": "Application of cervical epidural blood patch for spontaneous cerebrospinal fluid leaks: Two case reports.",
-      "source": "Agri : Agri (Algoloji) Dernegi'nin Yayin organidir = The journal of the Turkish Society of Algology",
-      "date": "2026 Sep 25",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42900640/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "somatic-physio"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "injuries",
-          "injury"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
       "id": "ctgov-NCT06929468-2026-10-20",
       "kind": "trial",
       "title": "Cisplatin-induced Cochlear and Vestibular Damage in Head and Neck Cancer",
@@ -4836,7 +5651,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT06929468"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "newsintel-neuromod-lenire-lenire-tinnitus-device-joins-u-s-ent-guidelines-as-an-option-doctors-may-offer-for-bothersome-",
@@ -4850,34 +5666,6 @@
       "treatment": "",
       "proposal": "",
       "why": ""
-    },
-    {
-      "id": "pubmed-42894823",
-      "kind": "study",
-      "title": "Inner Ear Schwannoma Treated With Intratympanic Gentamicin for Recurrent Ménière's Disease-Like Vertigo: A Case Report.",
-      "source": "Cureus",
-      "date": "2026 Sep 18",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42894823/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "intratympanic"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
     },
     {
       "id": "pubmed-42891425",
@@ -4903,7 +5691,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42883790",
@@ -4929,36 +5718,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42883790"
-      }
-    },
-    {
-      "id": "pubmed-42880154",
-      "kind": "study",
-      "title": "Clinical practice guidance for imaging selection in pulsatile tinnitus: an evidence-based expert consensus.",
-      "source": "European journal of radiology",
-      "date": "2026 Oct 9",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42880154/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "sswr",
-          "venous-stenting"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42880154"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42879410",
@@ -4984,7 +5745,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42878672",
@@ -5010,7 +5772,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42878672"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42878662",
@@ -5036,94 +5799,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42877239",
-      "kind": "study",
-      "title": "Adjunctive Acorus tatarinowii essential-oil ear-canal packing for idiopathic sudden sensorineural hearing loss: study protocol for a single-center, randomized, double-blind, placebo-controlled clinical trial.",
-      "source": "Frontiers in pharmacology",
-      "date": "2026 Sep 30",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42877239/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "off-label-drugs"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "adverse events"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42877219",
-      "kind": "study",
-      "title": "Effects of individualized phase-amplitude-coupled transcranial alternating current stimulation on tinnitus and cognition.",
-      "source": "Frontiers in neuroscience",
-      "date": "2026 Sep 30",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42877219/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 6,
-        "tinMesh": false,
-        "tracked": [
-          "tdcs"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42877219"
-      }
-    },
-    {
-      "id": "pubmed-42876536",
-      "kind": "study",
-      "title": "Differential mechanisms of continuous theta burst stimulation and low-frequency repetitive transcranial magnetic stimulation for chronic tinnitus: preliminary efficacy dissociation by local focalization vs. network dispersion.",
-      "source": "Frontiers in neurology",
-      "date": "2026 Sep 30",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42876536/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 9,
-        "tinMesh": true,
-        "tracked": [
-          "lenire",
-          "rtms"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42876536"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42874295",
@@ -5149,7 +5826,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42871923",
@@ -5178,7 +5856,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42871297",
@@ -5204,7 +5883,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42870902",
@@ -5230,7 +5910,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42869734",
@@ -5259,153 +5940,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42867651",
-      "kind": "study",
-      "title": "The history of tinnitus: from ancient interpretations to contemporary neuroscience and neuromodulation.",
-      "source": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
-      "date": "2026 Oct 13",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42867651/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 6,
-        "tinMesh": false,
-        "tracked": [
-          "lenire",
-          "rtms",
-          "shore-bimodal"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42867651"
-      }
-    },
-    {
-      "id": "pubmed-42867646",
-      "kind": "study",
-      "title": "Audiovestibular adverse event reporting profiles of GLP-1 receptor agonists: A case-case pharmacovigilance study using FDA AEMS data.",
-      "source": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
-      "date": "2026 Oct 13",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42867646/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 2,
-        "tinMesh": false,
-        "tracked": [
-          "off-label-drugs"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "adverse event"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42867641",
-      "kind": "study",
-      "title": "Effect of the vagus nerve stimulation combined with sound therapy for tinnitus treatment: a systematic review and meta-analysis.",
-      "source": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
-      "date": "2026 Oct 13",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42867641/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 5,
-        "tinMesh": false,
-        "tracked": [
-          "sound-therapy",
-          "vns-paired"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42867641"
-      }
-    },
-    {
-      "id": "pubmed-42867355",
-      "kind": "study",
-      "title": "Ten-Year Experience with Combined Hyperbaric Oxygen and Steroid Therapy for Idiopathic Sudden Sensorineural Hearing Loss: A Retrospective Cohort of 332 Patients.",
-      "source": "The journal of international advanced otology",
-      "date": "2026 Oct 12",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42867355/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 3,
-        "tinMesh": false,
-        "tracked": [
-          "hbot"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42867355"
-      }
-    },
-    {
-      "id": "pubmed-42865451",
-      "kind": "study",
-      "title": "Tinnitus outcomes after cochlear implantation in single-sided deafness: an exploratory prospective multicenter study.",
-      "source": "Frontiers in neurology",
-      "date": "2026 Sep 28",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42865451/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 15,
-        "tinMesh": true,
-        "tracked": [
-          "cochlear-implants",
-          "sound-therapy"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42865451"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42862891",
@@ -5431,7 +5967,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42862891"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07877701-2026-10-16",
@@ -5482,7 +6019,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT03795675-2026-10-16",
@@ -5499,7 +6037,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (3 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07875374-2026-10-15",
@@ -5516,7 +6055,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (0 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07878559-2026-10-16",
@@ -5533,7 +6073,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT07878559"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT04918745-2026-10-13",
@@ -5550,7 +6091,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "newsintel-neuromod-lenire-lenire-now-included-in-u-s-ent-clinical-practice-guidelines-first-new-treatment-added-by-ameri",
@@ -5559,19 +6101,6 @@
       "source": "News wire watch: Neuromod / Lenire",
       "date": "2026-10-19",
       "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPcHIzc25tVTAtdy1abzB0WG5ocUFzNk56MDZpRzlDS3pVZWY5Y0k3UGdVdFhDQzFyZDVqcWhUTTlaTEhfeEdPT2dMazYxNGFucDU5QWF0M1FKbHBmd3dUQUtOSmowb2VaMzI5WGR3cDBXWGtNSWxPMm1EUFRUR1pqenJTZXlDNzJ5UXphdHliaE02a1BMU2JNcmpXdkF3RTIweXAyQ3FTM2Jhek1KUVJmeWNmVk9fM3pUNTVIYWtfUElUQ05mVWlId0lZWnZVZGxISFBLSUloS0pyeTUxYVVYSDk5SEU1Z1hxWVQtT3R0QXJRSnpranZGVHVfamhQbERfSHlCQmNrcVBMQ2kxQXdSbzJRc1NxbjhXRzQzdVBkTmxIbmhISzhvWEFNSEFJTGNTNXdMUlBSVG9KdGJadFlnbTByemFsWl8zam1JRWpVOGNVRndIT2c?oc=5",
-      "intelligenceOnly": true,
-      "summary": "Company/news-wire intelligence item. NOT evidence — publishable only as a labeled company-reported development after verification.",
-      "treatment": "",
-      "proposal": "",
-      "why": ""
-    },
-    {
-      "id": "newsintel-cilcare-cilcare-opens-tokyo-subsidiary-to-drive-asia-pacific-hearing-health-expansion-the-hearing-review",
-      "kind": "news",
-      "title": "Cilcare Opens Tokyo Subsidiary to Drive Asia-Pacific Hearing Health Expansion - The Hearing Review",
-      "source": "News wire watch: Cilcare",
-      "date": "2026-10-19",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbE1hY1NhSm82cGotZWpKMTJNcDQ4b3pObENSdkhRZHdDR3ZYejVvWTlQUHZoYXpHMVViYUdpdC14NC1JY2VuQzZkRVdhbzZTT2g2TkZzdWdudE15UVY2c292V0VPeWRDUVluUWl0OGdoSTM3c2VpZzlOb1V2OHk5T0dNeE1iSHd2R3lwaU1wZHM5N2doeWRla3JsVUFGeHA5THZoUVl3VmZIcktoNWtubXVVOHREZkZvQlRlaFF4TlNMSEtGb3BsNnl6bkM?oc=5",
       "intelligenceOnly": true,
       "summary": "Company/news-wire intelligence item. NOT evidence — publishable only as a labeled company-reported development after verification.",
       "treatment": "",
@@ -5710,35 +6239,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42861109"
-      }
-    },
-    {
-      "id": "pubmed-42860782",
-      "kind": "study",
-      "title": "Tinnitus and inhibitory control in adults with bilateral hearing loss: A Stroop study in hearing aid users.",
-      "source": "Applied neuropsychology. Adult",
-      "date": "2026 Oct 11",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42860782/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 10,
-        "tinMesh": false,
-        "tracked": [
-          "hearing-aids"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42860782"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42860223",
@@ -5764,7 +6266,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42860223"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42857850",
@@ -5790,7 +6293,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42857294",
@@ -5816,93 +6320,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42855334",
-      "kind": "study",
-      "title": "Endovascular management of labyrintho-vascular otic capsule dehiscence (type II): A different therapeutical approach.",
-      "source": "European annals of otorhinolaryngology, head and neck diseases",
-      "date": "2026 Oct 9",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42855334/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 2,
-        "tinMesh": false,
-        "tracked": [
-          "sswr",
-          "venous-stenting"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42854672",
-      "kind": "study",
-      "title": "Learning Perspectives in the Management of Sigmoid Sinus Diverticulum in the Absence of Pulsatile Tinnitus.",
-      "source": "Ear, nose, & throat journal",
-      "date": "2026 Oct 9",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42854672/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 3,
-        "tinMesh": false,
-        "tracked": [
-          "sswr",
-          "venous-stenting"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42854672"
-      }
-    },
-    {
-      "id": "pubmed-42839938",
-      "kind": "study",
-      "title": "Efficacy of acupuncture for tinnitus with anxiety: a systematic review and meta-analysis.",
-      "source": "Frontiers in neurology",
-      "date": "2026 Sep 22",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42839938/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 7,
-        "tinMesh": true,
-        "tracked": [
-          "acupuncture"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42839938"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42832425",
@@ -5928,24 +6347,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "ctgov-NCT07272473-2026-10-06",
-      "kind": "trial",
-      "title": "Effects of Cervical Mobilization on Dizziness, Balance, and Joint Position Sense in Patients With Meniere's Disease",
-      "source": "Abant Izzet Baysal University",
-      "date": "2026-10-06",
-      "url": "https://clinicaltrials.gov/study/NCT07272473",
-      "summary": "Trial update — status: COMPLETED. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "NCT07272473"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07230236-2026-10-06",
@@ -5962,7 +6365,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "NCT07230236"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT03181464-2026-10-08",
@@ -5979,7 +6383,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (3 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07784192-2026-10-08",
@@ -5996,7 +6401,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07867223-2026-10-09",
@@ -6013,7 +6419,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention in the registry record (1 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT06898515-2026-10-08",
@@ -6046,19 +6453,6 @@
       "why": ""
     },
     {
-      "id": "newsintel-cilcare-cilcare-appoints-kevin-franck-as-head-of-us-general-manager-north-america-the-hearing-review",
-      "kind": "news",
-      "title": "Cilcare Appoints Kevin Franck as Head of US, General Manager North America - The Hearing Review",
-      "source": "News wire watch: Cilcare",
-      "date": "2026-10-12",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ0llNlFfdUc4TmRnNGl4Ums1TVZxczE2S2dRcDdDQjJLUjlnRzM4ZDVEWGFCWFB5UHlLSFJUZG8zZXFvVFk1UHlHSDRzem5VeUwtMGZjRDF5T2toakdGUWRRSnJlVXRTUWM5T0JCSFp2RUVTOFByOEh2WndVaDdKaEJsS2NLajZzZ0x4MU5TdnlWSThNR0F1bVRQZi1RaDhpSFFNbzJ0bGdDZ0N2RFA5aUdNWEtBeGtoODBuTFdn?oc=5",
-      "intelligenceOnly": true,
-      "summary": "Company/news-wire intelligence item. NOT evidence — publishable only as a labeled company-reported development after verification.",
-      "treatment": "",
-      "proposal": "",
-      "why": ""
-    },
-    {
       "id": "pubmed-42829578",
       "kind": "study",
       "title": "Jugulotympanic paraganglioma, preoperative embolization, and transmastoid retrolabyrinthine approach: Two-dimensional operative video.",
@@ -6082,7 +6476,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42829573",
@@ -6111,37 +6506,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42827440",
-      "kind": "study",
-      "title": "Study protocol for a randomized controlled trial comparing penetrating needling and cognitive behavioral therapy for subjective tinnitus.",
-      "source": "Frontiers in neurology",
-      "date": "2026 Sep 18",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42827440/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 5,
-        "tinMesh": true,
-        "tracked": [
-          "acupuncture",
-          "cbt",
-          "lenire"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42827440"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42827162",
@@ -6167,36 +6533,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42825490",
-      "kind": "study",
-      "title": "Tinnitus and Tinnitus-Like Symptoms in Cerebral Venous Outflow Disorders: A Critical Review.",
-      "source": "Journal of visualized experiments : JoVE",
-      "date": "2026 Oct 1",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42825490/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 7,
-        "tinMesh": true,
-        "tracked": [
-          "sswr",
-          "venous-stenting"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42825490"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42824399",
@@ -6225,7 +6563,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      },
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42824127",
@@ -6251,32 +6590,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42821511",
-      "kind": "study",
-      "title": "Correction: Objective measurement of tinnitus using functional near-infrared spectroscopy and machine learning.",
-      "source": "PloS one",
-      "date": "2026 Oct 1",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42821511/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 0,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": false
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "notice"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42822231",
@@ -6302,120 +6617,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42822231"
-      }
-    },
-    {
-      "id": "pubmed-42822221",
-      "kind": "study",
-      "title": "Efficacy and safety of intracochlear corticosteroid delivery as salvage therapy for complete sudden sensorineural hearing loss.",
-      "source": "Hearing research",
-      "date": "2026 Sep 19",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42822221/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 2,
-        "tinMesh": false,
-        "tracked": [
-          "intratympanic",
-          "off-label-drugs"
-        ],
-        "safety": [],
-        "safetyWeak": [
-          "adverse events"
-        ],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 2, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42818758",
-      "kind": "study",
-      "title": "Validating the Gap-Startle Paradigm for Tinnitus Detection: A Machine Learning Approach in CBA/CaJ Mice.",
-      "source": "bioRxiv : the preprint server for biology",
-      "date": "2026 Sep 9",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42818758/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 9,
-        "tinMesh": false,
-        "tracked": [
-          "off-label-drugs"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42818758"
-      }
-    },
-    {
-      "id": "pubmed-42812179",
-      "kind": "study",
-      "title": "Long-term mental health and quality of life in patients after cervical artery dissection.",
-      "source": "Frontiers in neurology",
-      "date": "2026 Sep 15",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42812179/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "somatic-physio"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42810932",
-      "kind": "study",
-      "title": "Audiologic Assessment of Tinnitus: Integrating Contemporary Clinical Practice and International Guideline Recommendations.",
-      "source": "Otolaryngologic clinics of North America",
-      "date": "2026 Sep 29",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42810932/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 5,
-        "tinMesh": false,
-        "tracked": [],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
-      },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42810932"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "pubmed-42806960",
@@ -6441,69 +6644,8 @@
         "on": "2026-11-01",
         "outcome": "screened-out",
         "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
-    },
-    {
-      "id": "pubmed-42806132",
-      "kind": "study",
-      "title": "Tinnitus in urban settings: insights into lifestyle and medical factors from the Hamburg City Health Study.",
-      "source": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
-      "date": "2026 Sep 29",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42806132/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 9,
-        "tinMesh": false,
-        "tracked": [
-          "off-label-drugs"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "PMID 42806132"
-      }
-    },
-    {
-      "id": "ctgov-NCT05245318-2026-10-01",
-      "kind": "trial",
-      "title": "The CATT Trial: Cost-effectiveness of a Smartphone Application for Tinnitus Treatment",
-      "source": "Hasselt University",
-      "date": "2026-10-01",
-      "url": "https://clinicaltrials.gov/study/NCT05245318",
-      "summary": "Trial update — status: COMPLETED. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "listed",
-        "key": "NCT05245318"
-      }
-    },
-    {
-      "id": "ctgov-NCT05730283-2026-10-01",
-      "kind": "trial",
-      "title": "Prevention of Ototoxicity in NTM Patients Treated With IV Amikacin",
-      "source": "Kevin Winthrop",
-      "date": "2026-10-01",
-      "url": "https://clinicaltrials.gov/study/NCT05730283",
-      "summary": "Trial update — status: RECRUITING. Check what changed (status, results, dates).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention in the registry record (2 mention(s), not in the title, conditions, keywords or a primary outcome)"
-      }
+      "queuedSince": "2026-11-01"
     },
     {
       "id": "ctgov-NCT07784192-2026-10-05",
@@ -6597,35 +6739,8 @@
         "on": "2026-11-01",
         "outcome": "listed",
         "key": "PMID 42793632"
-      }
-    },
-    {
-      "id": "pubmed-42791858",
-      "kind": "study",
-      "title": "An Explainable Machine Learning Framework for Predicting Hearing Aid Satisfaction: Integrating the HATASS Instrument and Clinical Insights.",
-      "source": "Bioengineering (Basel, Switzerland)",
-      "date": "2026 Aug 26",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42791858/",
-      "summary": "New PubMed item — needs evaluation (design, N, outcomes, COI, loudness vs distress).",
-      "treatment": "",
-      "proposal": "",
-      "why": "",
-      "triage": {
-        "tinAbs": 1,
-        "tinMesh": false,
-        "tracked": [
-          "hearing-aids"
-        ],
-        "safety": [],
-        "safetyWeak": [],
-        "animalOnly": false,
-        "hasAbstract": true
       },
-      "listed": {
-        "on": "2026-11-01",
-        "outcome": "screened-out",
-        "reason": "tinnitus is a passing mention (abstract mentions: 1, not a MeSH heading, not in the title)"
-      }
+      "queuedSince": "2026-11-01"
     }
   ]
 }
